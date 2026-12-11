@@ -686,9 +686,11 @@ QString SystemProvider::collectDiagnostics(std::function<void(QJsonObject)> done
         CommandOptions options;
         options.timeoutMs = 30000; options.maxOutputBytes = 1024 * 1024;
         // The wrapper is constant shell code; paths and flags remain separate argv.
-        // Its limit also bounds the helper's private raw file, and prevents core dumps.
+        // Its limit also bounds the helper's private raw file. Ignore SIGXFSZ as well:
+        // otherwise a helper that reaches the limit is killed mid-write, and
+        // systemd-coredump reports that as a crash instead of a failed write.
         m_runner->run({"env", "OMARCHY_CONTROL_DIAGNOSTICS_LOG=" + staging->path() + "/raw.log", "bash", "-c",
-                      "umask 077 && ulimit -c 0 && ulimit -f 2048 && exec bash \"$@\"", "omarchy-control-diagnostics", privateHelper, "--no-sudo", "--print"},
+                      "umask 077 && ulimit -c 0 && ulimit -f 2048 && trap '' XFSZ && exec bash \"$@\"", "omarchy-control-diagnostics", privateHelper, "--no-sudo", "--print"},
                      options, this, [this, file, path, staging, done](const CommandResult &result) {
             Q_UNUSED(staging); // Keeps both the private helper and raw log alive until completion.
             const bool complete = result.ok() && !result.truncated && !result.outText().isEmpty();
