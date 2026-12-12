@@ -62,7 +62,7 @@ Column {
                     width: tile.width
                     height: Math.round(tile.width * 10 / 16)
                     radius: theme.panelRadius
-                    color: tile.look.background || theme.deep
+                    color: tile.look.background || theme.window
 
                     // Drawn underneath, so a theme without a picture still shows itself
                     // and a slow one is never a blank box.
@@ -119,7 +119,7 @@ Column {
                     Image {
                         anchors.fill: parent
                         visible: status === Image.Ready
-                        source: theme.thumbnail(tile.look.image || "", frame.radius * Screen.devicePixelRatio)
+                        source: appearance.thumbnail(tile.look.image || "", frame.radius * Screen.devicePixelRatio)
                         asynchronous: true
                         cache: true
                         sourceSize.width: Math.round(frame.width * Screen.devicePixelRatio)

@@ -1,8 +1,14 @@
 # What has and has not been verified
 
-The plan requires recording what was actually tested. As of November 6, 2026.
+## Omarchy UI on main
 
-## Verified
+On December 12, 2026, the Qt 6.12.1 build on Arch Linux x86_64 passed 973 Control tests, 41 Python tests and 11 package checks. The pinned kit passed 86 Qt checks including first theme creation, live palette replacement, reduced motion and simulated Hyprland reconnection. The offscreen suite visits every page and checks for QML warnings. The screenshot harness uses fictional data.
+
+Repeat the [source checks](../README.md#development) after kit changes. A physical desktop session is still needed to verify compositor behavior and hardware. The nested-session results below predate this interface.
+
+## November 6, 2026 baseline
+
+### Verified
 
 | Check | Evidence |
 | --- | --- |

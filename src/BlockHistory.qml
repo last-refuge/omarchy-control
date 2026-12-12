@@ -323,7 +323,6 @@ AppPanel {
                         Layout.alignment: Qt.AlignVCenter
                         visible: !!entry.record.undoable
                         enabled: !root.pendingUndo.length
-                        busy: root.pendingUndo === entry.recordId
                         text: qsTr("Undo")
                         iconName: "undo"
                         Accessible.name: qsTr("Undo %1").arg(qsTranslate("catalog", entry.record.label))
