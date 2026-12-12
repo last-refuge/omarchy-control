@@ -6,7 +6,7 @@ Omarchy UI ships inside the same `omarchy-control` package. Upgrade in place to 
 
 Open **About** and look under **Updates**. If you see **Check for updates**, follow the GitHub steps. If you see **Update Omarchy**, use the package repository steps. If you run Control from a Git checkout, follow the source instructions.
 
-Version 0.6.0 uses the previous interface. The new interface is already on `main`. Until a newer package is published, the updater can correctly report that 0.6.0 is current.
+[Version 0.7.0](https://github.com/last-refuge/omarchy-control/releases/tag/v0.7.0) is the first release with Omarchy UI. If you use 0.6.0, you can upgrade directly. Package repositories may offer the new version later than GitHub.
 
 ### GitHub release or curl installer
 

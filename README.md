@@ -25,7 +25,7 @@ Omarchy Control is a native Qt Quick app built with [Omarchy UI](https://github.
 
 ## Install
 
-Already have Control? [Upgrade in place](#upgrade). The screenshots show the Omarchy UI version on `main`. The installer downloads the latest published release. Version 0.6.0 still has the previous interface.
+Already have Control? [Upgrade in place](#upgrade). Version 0.7.0 introduces the Omarchy UI interface shown here. The installer downloads the latest published release.
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/last-refuge/omarchy-control/main/install.sh | bash
@@ -46,7 +46,7 @@ The first change to a Hyprland setting asks before adding one marked line to `hy
 
 **Keep your installation and preferences.** The new interface comes with Control. You don't need to uninstall anything, import settings, or install Omarchy UI separately.
 
-**Installed with the curl command or a GitHub release?** Follow these steps once the [latest release](https://github.com/last-refuge/omarchy-control/releases/latest) includes Omarchy UI. Until then, the updater may report that 0.6.0 is current.
+**Installed with the curl command or a GitHub release?** Use the built-in updater to move from 0.6.0 to [0.7.0](https://github.com/last-refuge/omarchy-control/releases/tag/v0.7.0) or later.
 
 1. Open **About → Check for updates**.
 2. Choose **Install update** and confirm the package installation in the terminal.
@@ -151,7 +151,7 @@ Every public Omarchy command and menu row in the 4.5 inventory has a destination
 - **Passwords are never collected.** Joining a secured network goes to Omarchy's panel, and installing an update leaves the password prompt to `sudo`.
 
 > [!NOTE]
-> **Version 0.6.0, built against Omarchy 4.5 and Hyprland 0.56.** The earlier 76-writer catalog has real-hardware read evidence and 60 verified writers, plus display recovery and window checks against real Hyprland, the shell and Omarchy scripts in an isolated nested session. The new background-introduction writer and agent/CLI additions have separate local evidence, with physical acceptance still pending ([readiness](docs/CLI-AGENT-READINESS.md)). The checklist of changes on a real desktop session is still open. [What has and has not been verified](docs/LIVE-CHECKS.md) has the details. My Omarchy, introduced in 0.5.0, is tested with fake commands, real git, and real pacman in a disposable root; a restore onto a fresh installation is still to be checked ([details](docs/MY-OMARCHY.md)).
+> **Version 0.7.0 uses Omarchy UI.** The desktop compatibility baseline is Omarchy 4.5 and Hyprland 0.56. The earlier 76-writer catalog has real-hardware read evidence and 60 verified writers, plus display recovery and window checks against real Hyprland, the shell and Omarchy scripts in an isolated nested session. The new background-introduction writer and agent/CLI additions have separate local evidence, with physical acceptance still pending ([readiness](docs/CLI-AGENT-READINESS.md)). The checklist of changes on a real desktop session is still open. [What has and has not been verified](docs/LIVE-CHECKS.md) has the details. My Omarchy, introduced in 0.5.0, is tested with fake commands, real git, and real pacman in a disposable root; a restore onto a fresh installation is still to be checked ([details](docs/MY-OMARCHY.md)).
 
 ## Keyboard shortcuts
 
@@ -304,10 +304,10 @@ To check a layout for translation, write `en-XA` to the sandbox's `~/.config/oma
 **Releasing:** pushing a version tag tests the code, builds the package, and publishes it.
 
 ```sh
-tools/set-version.sh 0.6.0
-git commit -am "Release 0.6.0"
-git tag v0.6.0
-git push origin main v0.6.0
+tools/set-version.sh 0.7.0
+git commit -am "Release 0.7.0"
+git tag v0.7.0
+git push origin main v0.7.0
 ```
 
 Project documents: [upgrade guide](docs/UPGRADING.md), [plan](docs/PLAN.md), [coverage](docs/COVERAGE.md), [P0 findings](docs/P0-FINDINGS.md), [live checks](docs/LIVE-CHECKS.md).
