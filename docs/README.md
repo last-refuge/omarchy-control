@@ -4,6 +4,7 @@ A native control center for Omarchy: one searchable place to understand the mach
 
 The application on `main` uses the embedded Omarchy UI Qt Quick kit. See the [source build instructions](../README.md#development) and [verification record](LIVE-CHECKS.md) for the current UI and earlier desktop checks.
 
+- [Upgrading to Omarchy UI](UPGRADING.md) covers existing GitHub, package repository, and source installations.
 - [Implementation plan](PLAN.md): product direction, native design, architecture, change handling, milestones, and acceptance criteria.
 - [CLI and agent integration plan](CLI-AGENT-PLAN.md): CLI coverage, machine-readable discovery, stock Omarchy skill routing, automatic per-user installation, and verification gates.
 - [CLI and agent readiness](CLI-AGENT-READINESS.md): current implementation scope, passing evidence and remaining desktop acceptance gates.
