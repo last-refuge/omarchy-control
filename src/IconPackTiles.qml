@@ -201,7 +201,7 @@ Column {
                             width: tile.width
                             height: Math.round(theme.fontSize * 5.4)
                             radius: theme.panelRadius
-                            color: theme.deep
+                            color: theme.window
                             Row {
                                 anchors.centerIn: parent
                                 spacing: Math.round(theme.fontSize * 0.4)

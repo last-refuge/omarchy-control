@@ -67,7 +67,7 @@ Rectangle {
                 implicitWidth: Math.round(theme.fontSize * 2.8)
                 implicitHeight: implicitWidth
                 radius: theme.controlRadius
-                color: theme.deep
+                color: theme.window
                 Image {
                     id: preview
                     anchors.fill: parent

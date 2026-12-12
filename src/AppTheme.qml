@@ -25,11 +25,8 @@ QtObject {
 
     readonly property color canvas: window
     readonly property color sidebar: Kit.Color.mixColor(window, foreground, 0.035)
-    readonly property color rail: sidebar
-    readonly property color deep: window
     readonly property color raised: Qt.alpha(Kit.Color.popups.background, 1)
     readonly property color surfaceTop: Kit.Color.mixColor(raised, foreground, 0.045)
-    readonly property color surfaceBottom: raised
     readonly property color hairline: Kit.Color.track
     readonly property color divider: hairline
     readonly property color controlBorder: Kit.Border.color(Kit.Border.controlSpec("normal", foreground, accent, danger))

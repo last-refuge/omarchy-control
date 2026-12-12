@@ -2,7 +2,6 @@ import QtQuick
 import Omarchy.Ui as O
 
 O.TextField {
-    id: root
     property string label: ""
 
     font.family: theme.uiFont

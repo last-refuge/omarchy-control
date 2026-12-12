@@ -21,9 +21,11 @@
 
 <br>
 
-Omarchy Control is a native app that puts your settings behind one search box. It follows your Omarchy theme and language, in all 50 of the languages Omarchy ships, reuses Omarchy's own commands, and confirms each change by reading the value back. Anything that can be undone has an undo.
+Omarchy Control is a native Qt Quick app built with [Omarchy UI](https://github.com/omacom/omarchy-ui). It puts your settings behind one search box. It follows your Omarchy theme and language, in all 50 of the languages Omarchy ships, reuses Omarchy's own commands, and confirms each change by reading the value back. Anything that can be undone has an undo.
 
 ## Install
+
+The screenshots show the Omarchy UI version on `main`. The installer follows published releases. Version 0.6.0 predates this interface. To run the current source, follow the [development steps](#development).
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/last-refuge/omarchy-control/main/install.sh | bash
@@ -252,13 +254,21 @@ gates. See
 
 ## Development
 
-Building from source needs `qt6-base`, `qt6-declarative`, `qt6-svg`, and `qt6-wayland`.
-Clone with `--recurse-submodules` or run `git submodule update --init third_party/omarchy-ui`
-from an existing checkout. Each build embeds the pinned Qt Quick kit in the binary.
-[Omarchy UI](https://github.com/omacom/omarchy-ui) · [Upstream findings](docs/OMARCHY-UI-UPSTREAM.md)
+On Arch Linux, install the build dependencies and clone the repository with its pinned UI kit.
 
 ```sh
-bin/build                  # build/omarchy-control
+sudo pacman -S --needed base-devel git python libarchive qt6-base qt6-declarative qt6-svg qt6-wayland
+git clone --recurse-submodules https://github.com/last-refuge/omarchy-control.git
+cd omarchy-control
+```
+
+For an existing checkout, run `git submodule update --init third_party/omarchy-ui` after switching branches or pulling changes. Control embeds the Qt Quick kit in the binary. A separate Omarchy UI installation is unnecessary. GitHub's source archives omit submodule contents.
+
+The [UI integration guide](docs/OMARCHY-UI-UPSTREAM.md) explains how to update the kit and check the interface.
+
+```sh
+bin/build
+build/omarchy-control open # Run the local build
 bin/install                # Build the Arch package from this checkout and install it
 bin/test                   # Sandboxed tests; never touches the real desktop
 tools/nested-check.py      # Real Hyprland and Omarchy scripts in an isolated session

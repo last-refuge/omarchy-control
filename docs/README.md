@@ -2,7 +2,7 @@
 
 A native control center for Omarchy: one searchable place to understand the machine, change its settings, and open the right specialist tool.
 
-Version 0.5.0 is built, tested, and verified on real Hyprland in an isolated nested session, but has not yet changed anything on a real desktop session. See [what has and has not been verified](LIVE-CHECKS.md). The plan is grounded in a read-only audit of the local Omarchy 4.5 installation on November 5, 2026.
+The application on `main` uses the embedded Omarchy UI Qt Quick kit. See the [source build instructions](../README.md#development) and [verification record](LIVE-CHECKS.md) for the current UI and earlier desktop checks.
 
 - [Implementation plan](PLAN.md): product direction, native design, architecture, change handling, milestones, and acceptance criteria.
 - [CLI and agent integration plan](CLI-AGENT-PLAN.md): CLI coverage, machine-readable discovery, stock Omarchy skill routing, automatic per-user installation, and verification gates.
@@ -13,7 +13,7 @@ Version 0.5.0 is built, tested, and verified on real Hyprland in an isolated nes
 - [CLI automation API](CLI-API.md): API v1 settings, devices, services/startup, apps/MIME, system facts, diagnostics, shortcuts/rules, plugins/bar/dock, outcomes, and current gaps.
 - [Network previews](NETWORK-PREVIEWS.md): protected CLI activation/disconnection, durable token status/keep/revert, ownership, expiry and recovery limits.
 - [Icon theme plan](ICON-THEMES-PLAN.md): installed icon pack selection, previews, persistent overrides, local folder import, and verification gates.
-- [Omarchy UI Qt Quick findings](OMARCHY-UI-UPSTREAM.md) records upstream bugs and component gaps with steps to reproduce them.
+- [Omarchy UI integration](OMARCHY-UI-UPSTREAM.md) covers the kit revision, shared controls, local behavior and upstream fixes.
 - [Blur plan](BLUR-PLAN.md): dedicated blur controls, why their values load after Omarchy's toggles, and what upstream is changing.
 - [Coverage map](COVERAGE.md): configuration domains, integration choices, helper availability, and the process for keeping coverage complete.
 - [P0 findings](P0-FINDINGS.md): what each Omarchy command actually does, the write strategy for each provider, and what was tried and rejected.
@@ -24,6 +24,6 @@ Version 0.5.0 is built, tested, and verified on real Hyprland in an isolated nes
 - [Discovery inventory](inventory-2026-11-05.json): installed versions, command metadata, stock menu entries, plugin manifests, configuration paths, and source fingerprints.
 - [Overview concept image](../branding/omarchy-control-overview.png): an illustrative mockup using the current charcoal-and-amber theme, with fictional status values. Generated with the built-in image tool from [this prompt](../branding/overview-prompt.txt).
 
-Recommended implementation: C++ and Qt 6 Quick/QML, built with qmake6 and make, packaged as `omarchy-control`. It follows the active Omarchy theme and language, reuses existing Omarchy commands and system services, and preserves settings managed outside the application.
+Control uses C++ and Qt 6 Quick/QML, builds with qmake6 and make, and ships as `omarchy-control`. It follows the active Omarchy theme and language, reuses existing Omarchy commands and system services, and preserves settings managed outside the application.
 
 The [project README](../README.md) covers installing and using it.

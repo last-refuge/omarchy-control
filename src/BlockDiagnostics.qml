@@ -283,7 +283,6 @@ AppPanel {
                     text: qsTr("Save report")
                     leadingIcon: "download"
                     Accessible.description: qsTr("Saves a report on this computer with secrets removed. Nothing is uploaded.")
-                    busy: root.exporting
                     enabled: !root.exporting
                     onClicked: {
                         root.exportText = ""

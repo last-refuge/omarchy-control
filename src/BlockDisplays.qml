@@ -147,7 +147,6 @@ ColumnLayout {
                 Layout.alignment: Qt.AlignVCenter
                 style: "primary"
                 enabled: !displays.busy
-                busy: root.checking
                 text: root.checking ? qsTr("Checking…") : root.checkFailed ? qsTr("Run check again") : qsTr("Run check")
                 onClicked: displays.runRecoveryCheck()
             }
@@ -173,7 +172,7 @@ ColumnLayout {
             Layout.fillHeight: !root.narrow
             Layout.minimumHeight: Math.round(theme.fontSize * (root.narrow ? 14 : 17))
             Layout.preferredHeight: root.narrow ? Math.round(theme.fontSize * 15) : Math.max(inspector.implicitHeight, Math.round(theme.fontSize * 17))
-            color: theme.deep
+            color: theme.window
             radius: theme.panelRadius
             border.width: 1
             border.color: theme.hairline

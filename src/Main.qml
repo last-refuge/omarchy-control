@@ -359,7 +359,7 @@ ApplicationWindow {
                 Rectangle {
                     Layout.fillHeight: true
                     Layout.preferredWidth: win.sidebarWidth
-                    color: theme.rail
+                    color: theme.sidebar
                     ColumnLayout {
                         anchors.fill: parent
                         anchors.margins: 8

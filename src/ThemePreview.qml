@@ -11,7 +11,7 @@ Rectangle {
     radius: theme.controlRadius
     gradient: Gradient {
         GradientStop { position: 0; color: Qt.alpha(theme.accent, 0.35) }
-        GradientStop { position: 1; color: theme.deep }
+        GradientStop { position: 1; color: theme.window }
     }
     Accessible.role: Accessible.Graphic
     Accessible.name: qsTr("Preview of the %1 theme").arg(appearance.themeName)
@@ -87,7 +87,7 @@ Rectangle {
         width: palette.implicitWidth + 12
         height: palette.implicitHeight + 10
         radius: theme.controlRadius
-        color: Qt.alpha(theme.deep, 0.72)
+        color: Qt.alpha(theme.window, 0.72)
         border.width: 1
         border.color: theme.hairline
         Row {

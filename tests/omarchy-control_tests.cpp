@@ -1391,6 +1391,13 @@ private slots:
         QVERIFY(!theme->property("dark").toBool());
         QVERIFY(!theme->property("animate").toBool());
 
+        // A partial palette must not inherit the previous theme's accent.
+        writeFile(themeDir + "/colors.toml", "background = \"#202020\"\n");
+        QTRY_COMPARE(theme->property("window").value<QColor>(), QColor("#202020"));
+        QCOMPARE(theme->property("accent").value<QColor>(), QColor("#cacccc"));
+        QVERIFY(theme->property("dark").toBool());
+        QCOMPARE(theme->property("fontSize").toInt(), 16);
+
         // Return the process-wide SDK source to a dark fixture for the page tests.
         qputenv("OMARCHY_UI_ROUNDING", "0");
         qputenv("OMARCHY_UI_REDUCE_MOTION", "0");

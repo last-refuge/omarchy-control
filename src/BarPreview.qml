@@ -93,7 +93,7 @@ Item {
         width: parent.width
         height: Math.round(theme.fontSize * 2.5)
         radius: theme.controlRadius
-        color: theme.deep
+        color: theme.window
         border.width: 1
         border.color: theme.divider
         Row {

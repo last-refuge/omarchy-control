@@ -1,6 +1,6 @@
 # Omarchy Control — implementation plan
 
-Status: P0–P5 implemented, with 60 of 76 writable settings, display recovery, and the real window verified on real Hyprland and the real shell in an isolated nested session. No write has been made on a real desktop session yet. See [LIVE-CHECKS.md](LIVE-CHECKS.md). Baseline: local machine, November 5, 2026.
+Historical baseline before the Omarchy UI integration. P0–P5 implemented, with 60 of 76 writable settings, display recovery, and the real window verified on real Hyprland and the real shell in an isolated nested session. No write has been made on a real desktop session yet. See [LIVE-CHECKS.md](LIVE-CHECKS.md). Baseline: local machine, November 5, 2026.
 
 ## 1. Product direction
 
@@ -94,7 +94,7 @@ Search indexes setting names, descriptions, synonyms, device types, helper names
 
 ## 4. Make it look and feel distributed with Omarchy
 
-Use **C++ with Qt 6 Quick/QML**, built with **qmake6 and make**, following the local Omarchy app conventions. C++ owns state, filesystem work, services, and processes. QML owns layout and interaction. Use the Omarchy UI Qt Quick kit for the live palette, tokens, and shared components, with Qt Quick Controls in the Basic style for native input behavior. [Upstream integration findings](OMARCHY-UI-UPSTREAM.md)
+Use **C++ with Qt 6 Quick/QML**, built with **qmake6 and make**, following the local Omarchy app conventions. C++ owns state, filesystem work, services, and processes. QML owns layout and interaction. Use the Omarchy UI Qt Quick kit for the live palette, tokens, and shared components, with Qt Quick Controls in the Basic style for native input behavior. [UI integration guide](OMARCHY-UI-UPSTREAM.md)
 
 The design must follow more than the accent color:
 
@@ -107,7 +107,7 @@ The design must follow more than the accent color:
 - Use a small, consistent bundled icon set with proper attribution and accessible labels. Keep branding restrained and avoid claiming official distribution until accepted upstream.
 - Follow `~/.config/omarchy/language`; translate whole strings with placeholders, support locale-aware numbers/dates and RTL, and fall back to English per string. Track actual translation coverage separately from language-switch support.
 
-Use the installed shell's `Commons/Color.qml`, `Commons/Style.qml`, and UI components as local design references. The Omarchy app skill and [Hype's source project](https://github.com/omacom/hype) provide native app references; runtime integration must be verified against the installed version.
+The embedded kit owns live theme resolution and compositor updates. `AppTheme.qml` maps its tokens to Control surfaces and readable text colors. `ThemePreviewSource` handles inactive theme previews, wallpaper changes and contrast calculations.
 
 Package it as an Arch package with a desktop entry, icon, license, version, and only the Qt/system dependencies it uses. Multimedia dependencies from other app templates are unnecessary unless a feature needs them. Launcher keywords should include Settings, Control Panel, and Preferences. Add an Omarchy menu entry through the user extension mechanism, preserving existing entries. Global keybindings are optional and require collision detection.
 
@@ -173,6 +173,8 @@ src/backend.h / backend.cpp
 src/catalog.h / catalog.cpp
 src/capabilities.h / capabilities.cpp
 src/provider.h
+third_party/omarchy-ui/qt/
+src/AppTheme.qml
 src/theme.h / theme.cpp
 src/translator.h / translator.cpp
 src/commandrunner.h / commandrunner.cpp

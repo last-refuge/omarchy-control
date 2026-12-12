@@ -21,6 +21,8 @@ The recipe is kept here, beside the code it builds, and copied into a fork of `o
 for the pull request. It follows `pkgbuilds/hype` there, another Qt 6 app built with
 `./bin/build`.
 
+The recipe currently targets the published 0.6.0 archive, which predates Omarchy UI. Its preparation step detects the submodule declaration in newer tags and stages the pinned Qt kit and MIT notice. For a build of `main`, use [the checkout instructions](../../README.md#development) and `bin/install`.
+
 ## Submit it
 
 1. Tag the release the recipe names (`pkgver`), and let the release workflow publish it.

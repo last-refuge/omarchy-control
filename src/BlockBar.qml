@@ -445,7 +445,7 @@ ColumnLayout {
                                 }
                                 background: Rectangle {
                                     radius: theme.rounded ? width / 2 : 2
-                                    color: removeButton.hovered ? theme.raised : theme.surfaceBottom
+                                    color: theme.raised
                                     border.width: removeButton.visualFocus ? 2 : 1
                                     border.color: removeButton.visualFocus ? theme.accent : theme.controlBorder
                                 }

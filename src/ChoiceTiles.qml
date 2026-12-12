@@ -62,7 +62,7 @@ Column {
                     width: tile.width
                     height: Math.round(tile.width * 10 / 16)
                     radius: theme.panelRadius
-                    color: tile.look.background || theme.deep
+                    color: tile.look.background || theme.window
 
                     // Drawn underneath, so a theme without a picture still shows itself
                     // and a slow one is never a blank box.

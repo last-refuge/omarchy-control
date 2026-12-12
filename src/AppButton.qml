@@ -11,7 +11,6 @@ AbstractButton {
     property string leadingIcon: ""
     property real iconRotation: 0
     property string style: "outline" // outline, flat, primary, danger, link
-    property bool busy: false
     // A leading icon that turns while the work it starts is under way.
     property bool spinning: false
     // A larger label for the one action a panel is about.

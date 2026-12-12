@@ -5,7 +5,7 @@ Rectangle {
     id: root
     signal closeRequested()
     anchors.fill: parent
-    color: Qt.alpha(theme.deep, 0.75)
+    color: Qt.alpha(theme.window, 0.75)
     MouseArea { anchors.fill: parent; onClicked: root.closeRequested() }
     Rectangle {
         anchors.centerIn: parent

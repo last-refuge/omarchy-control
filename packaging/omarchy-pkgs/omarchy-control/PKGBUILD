@@ -31,11 +31,11 @@ optdepends=(
   'pipewire-pulse: sound settings'
 )
 makedepends=('gcc' 'make')
-_omarchy_ui_commit=2f35eaef42d333c59bbfde146e4139ad4ff034c9
+_omarchy_ui_commit=9d853abd78c1f34fb9fa6de6b03cc3ca550266cf
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
         "omarchy-ui-$_omarchy_ui_commit.tar.gz::https://github.com/omacom/omarchy-ui/archive/$_omarchy_ui_commit.tar.gz")
 sha256sums=('1e5d5fb5416c3e4cc28862f02afac19b16909acffdd560160a056699867a47d9'
-            '306f087aa56bda23235c60a12fca9b83ff67919635bcb563e357baef3251affe')
+            'e7e2f6447b06d34ae9a8b7200495727a9811dcc5a54ef356681716f8fd0f9600')
 
 prepare() {
   local root="$srcdir/$pkgname-$pkgver"
