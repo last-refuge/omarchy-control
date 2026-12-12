@@ -11,7 +11,7 @@
 [![Qt 6](https://img.shields.io/badge/Qt-6-ff9f0a?style=flat-square&labelColor=1c1c1e)](https://www.qt.io)
 [![MIT License](https://img.shields.io/badge/license-MIT-ff9f0a?style=flat-square&labelColor=1c1c1e)](LICENSE)
 
-[Install](#install) · [Features](#features) · [Safety](#how-changes-stay-safe) · [Shortcuts](#keyboard-shortcuts) · [Command line](#command-line) · [Development](#development)
+[Install](#install) · [Upgrade](#upgrade) · [Features](#features) · [Safety](#how-changes-stay-safe) · [Shortcuts](#keyboard-shortcuts) · [Command line](#command-line) · [Development](#development)
 
 <br>
 
@@ -25,7 +25,7 @@ Omarchy Control is a native Qt Quick app built with [Omarchy UI](https://github.
 
 ## Install
 
-The screenshots show the Omarchy UI version on `main`. The installer follows published releases. Version 0.6.0 predates this interface. To run the current source, follow the [development steps](#development).
+Already have Control? [Upgrade in place](#upgrade). The screenshots show the Omarchy UI version on `main`. The installer downloads the latest published release. Version 0.6.0 still has the previous interface.
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/last-refuge/omarchy-control/main/install.sh | bash
@@ -42,17 +42,33 @@ omarchy-control integrate menu   # Optional: adds it to the Omarchy menu
 
 The first change to a Hyprland setting asks before adding one marked line to `hyprland.lua`.
 
-<details>
-<summary><b>Update, uninstall, and other install options</b></summary>
+## Upgrade
 
-<br>
+**Keep your installation and preferences.** The new interface comes with Control. You don't need to uninstall anything, import settings, or install Omarchy UI separately.
 
-**Update:** open **About** and choose **Check for updates**, or use the command line. The app only contacts GitHub when you ask it to.
+**Installed with the curl command or a GitHub release?** Follow these steps once the [latest release](https://github.com/last-refuge/omarchy-control/releases/latest) includes Omarchy UI. Until then, the updater may report that 0.6.0 is current.
+
+1. Open **About → Check for updates**.
+2. Choose **Install update** and confirm the package installation in the terminal.
+3. Return to **About**, select **Restart now**, and check the installed version.
+
+You can also update from a terminal.
 
 ```sh
 omarchy-control update            # Is a newer version out?
 omarchy-control update install    # Download, verify, and install it
 ```
+
+After a terminal upgrade, press **Ctrl+Q** in Control and reopen it. Closing the window can leave the old version running in the tray.
+
+**Installed from a package repository?** Choose **About → Update Omarchy** or run your usual system update once the repository offers the new package.
+
+**Building from source or still seeing 0.6.0?** See the [upgrade guide](docs/UPGRADING.md) for checkout commands, release availability, and troubleshooting.
+
+<details>
+<summary><b>Uninstall and other install options</b></summary>
+
+<br>
 
 **Uninstall:**
 
@@ -294,7 +310,7 @@ git tag v0.6.0
 git push origin main v0.6.0
 ```
 
-Project documents: [plan](docs/PLAN.md), [coverage](docs/COVERAGE.md), [P0 findings](docs/P0-FINDINGS.md), [live checks](docs/LIVE-CHECKS.md).
+Project documents: [upgrade guide](docs/UPGRADING.md), [plan](docs/PLAN.md), [coverage](docs/COVERAGE.md), [P0 findings](docs/P0-FINDINGS.md), [live checks](docs/LIVE-CHECKS.md).
 
 ## License
 
