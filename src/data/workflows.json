@@ -12,7 +12,7 @@
    "about"
   ],
   "sources": [
-   "about",
+   "system.about",
    "omarchy launch about"
   ],
   "launch": {
@@ -311,7 +311,6 @@
    "arch"
   ],
   "sources": [
-   "learn.arch",
    "omarchy launch webapp"
   ],
   "launch": {
@@ -332,7 +331,6 @@
    "neovim"
   ],
   "sources": [
-   "learn.neovim",
    "omarchy launch webapp"
   ],
   "launch": {
@@ -353,7 +351,6 @@
    "bash"
   ],
   "sources": [
-   "learn.bash",
    "omarchy launch webapp"
   ],
   "launch": {
@@ -374,7 +371,6 @@
    "tmux"
   ],
   "sources": [
-   "learn.tmux-keybindings",
    "omarchy menu tmux keybindings"
   ],
   "launch": {
@@ -1205,7 +1201,6 @@
    "monitors"
   ],
   "sources": [
-   "setup.monitors",
    "omarchy launch config editor"
   ],
   "launch": {
@@ -1226,7 +1221,7 @@
    "keybindings"
   ],
   "sources": [
-   "setup.keybindings",
+   "setup.keyboard.keybindings",
    "omarchy launch config editor"
   ],
   "launch": {
@@ -1268,7 +1263,7 @@
    "keyboard layouts"
   ],
   "sources": [
-   "setup.typing.keyboard",
+   "setup.keyboard.inputs",
    "omarchy setup keyboard"
   ],
   "launch": {
@@ -1296,7 +1291,7 @@
    "input methods"
   ],
   "sources": [
-   "setup.typing.input",
+   "setup.keyboard.input-methods",
    "omarchy setup input"
   ],
   "launch": {
@@ -1345,7 +1340,6 @@
    "amp"
   ],
   "sources": [
-   "setup.default.agent.amp",
    "omarchy default agent"
   ],
   "launch": {
@@ -1376,7 +1370,6 @@
    "antigravity"
   ],
   "sources": [
-   "setup.default.agent.agy",
    "omarchy default agent"
   ],
   "launch": {
@@ -1407,7 +1400,6 @@
    "claude"
   ],
   "sources": [
-   "setup.default.agent.claude",
    "omarchy default agent"
   ],
   "launch": {
@@ -1438,7 +1430,6 @@
    "codex"
   ],
   "sources": [
-   "setup.default.agent.codex",
    "omarchy default agent"
   ],
   "launch": {
@@ -1469,7 +1460,6 @@
    "command code"
   ],
   "sources": [
-   "setup.default.agent.commandcode",
    "omarchy default agent"
   ],
   "launch": {
@@ -1500,7 +1490,6 @@
    "copilot"
   ],
   "sources": [
-   "setup.default.agent.copilot",
    "omarchy default agent"
   ],
   "launch": {
@@ -1531,7 +1520,6 @@
    "crush"
   ],
   "sources": [
-   "setup.default.agent.crush",
    "omarchy default agent"
   ],
   "launch": {
@@ -1562,7 +1550,6 @@
    "cursor cli"
   ],
   "sources": [
-   "setup.default.agent.cursor-agent",
    "omarchy default agent"
   ],
   "launch": {
@@ -1593,7 +1580,6 @@
    "deepseek harness"
   ],
   "sources": [
-   "setup.default.agent.dsh",
    "omarchy default agent"
   ],
   "launch": {
@@ -1624,7 +1610,6 @@
    "devin cli"
   ],
   "sources": [
-   "setup.default.agent.devin",
    "omarchy default agent"
   ],
   "launch": {
@@ -1655,7 +1640,6 @@
    "freebuff"
   ],
   "sources": [
-   "setup.default.agent.freebuff",
    "omarchy default agent"
   ],
   "launch": {
@@ -1686,7 +1670,6 @@
    "grok"
   ],
   "sources": [
-   "setup.default.agent.grok",
    "omarchy default agent"
   ],
   "launch": {
@@ -1717,7 +1700,6 @@
    "hermes"
   ],
   "sources": [
-   "setup.default.agent.hermes",
    "omarchy default agent"
   ],
   "launch": {
@@ -1748,7 +1730,6 @@
    "kilo"
   ],
   "sources": [
-   "setup.default.agent.kilo",
    "omarchy default agent"
   ],
   "launch": {
@@ -1779,7 +1760,6 @@
    "kimi"
   ],
   "sources": [
-   "setup.default.agent.kimi",
    "omarchy default agent"
   ],
   "launch": {
@@ -1810,7 +1790,6 @@
    "kiro cli"
   ],
   "sources": [
-   "setup.default.agent.kiro-cli",
    "omarchy default agent"
   ],
   "launch": {
@@ -1841,7 +1820,6 @@
    "minimax code"
   ],
   "sources": [
-   "setup.default.agent.mcode",
    "omarchy default agent"
   ],
   "launch": {
@@ -1872,7 +1850,6 @@
    "muse code"
   ],
   "sources": [
-   "setup.default.agent.muse",
    "omarchy default agent"
   ],
   "launch": {
@@ -1903,7 +1880,6 @@
    "omp"
   ],
   "sources": [
-   "setup.default.agent.omp",
    "omarchy default agent"
   ],
   "launch": {
@@ -1934,7 +1910,6 @@
    "openclaw"
   ],
   "sources": [
-   "setup.default.agent.openclaw",
    "omarchy default agent"
   ],
   "launch": {
@@ -1965,7 +1940,6 @@
    "opencode"
   ],
   "sources": [
-   "setup.default.agent.opencode",
    "omarchy default agent"
   ],
   "launch": {
@@ -1996,7 +1970,6 @@
    "ori"
   ],
   "sources": [
-   "setup.default.agent.ori",
    "omarchy default agent"
   ],
   "launch": {
@@ -2027,7 +2000,6 @@
    "pi"
   ],
   "sources": [
-   "setup.default.agent.pi",
    "omarchy default agent"
   ],
   "launch": {
@@ -2058,7 +2030,6 @@
    "qwen code"
   ],
   "sources": [
-   "setup.default.agent.qwen",
    "omarchy default agent"
   ],
   "launch": {
@@ -2374,7 +2345,7 @@
    "git"
   ],
   "sources": [
-   "setup.config.git",
+   "setup.git",
    "omarchy setup git"
   ],
   "launch": {
@@ -2419,7 +2390,6 @@
    "direct boot"
   ],
   "sources": [
-   "setup.direct-boot",
    "omarchy setup direct boot"
   ],
   "launch": {
@@ -2442,7 +2412,7 @@
    "reset computer"
   ],
   "sources": [
-   "setup.reset",
+   "remove.factory-reset",
    "omarchy setup factory reset"
   ],
   "launch": {
@@ -3019,7 +2989,6 @@
    "chromium account"
   ],
   "sources": [
-   "install.service.chromium-account",
    "omarchy install chromium google account"
   ],
   "launch": {
@@ -3213,7 +3182,6 @@
    "spotify"
   ],
   "sources": [
-   "install.service.spotify",
    "omarchy install service spotify"
   ],
   "launch": {
@@ -3526,7 +3494,7 @@
    "amp desktop"
   ],
   "sources": [
-   "install.ai.amp",
+   "install.ai.desktop.amp",
    "omarchy install and launch"
   ],
   "launch": {
@@ -3554,7 +3522,7 @@
    "chatgpt desktop"
   ],
   "sources": [
-   "install.ai.chatgpt",
+   "install.ai.desktop.chatgpt",
    "omarchy install ai chatgpt"
   ],
   "launch": {
@@ -3577,7 +3545,7 @@
    "claude desktop"
   ],
   "sources": [
-   "install.ai.claude",
+   "install.ai.desktop.claude",
    "omarchy install ai claude"
   ],
   "launch": {
@@ -3600,7 +3568,7 @@
    "grok bot"
   ],
   "sources": [
-   "install.ai.grok-bot",
+   "install.ai.desktop.grok-bot",
    "omarchy install and launch"
   ],
   "launch": {
@@ -3628,7 +3596,7 @@
    "hermes desktop"
   ],
   "sources": [
-   "install.ai.hermes",
+   "install.ai.desktop.hermes",
    "omarchy install ai hermes"
   ],
   "launch": {
@@ -3651,7 +3619,7 @@
    "lm studio"
   ],
   "sources": [
-   "install.ai.lm-studio",
+   "install.ai.desktop.lm-studio",
    "omarchy install app"
   ],
   "launch": {
@@ -3678,7 +3646,7 @@
    "openclaw"
   ],
   "sources": [
-   "install.ai.openclaw",
+   "install.ai.desktop.openclaw",
    "omarchy install ai openclaw"
   ],
   "launch": {
@@ -3701,7 +3669,7 @@
    "perplexity"
   ],
   "sources": [
-   "install.ai.perplexity",
+   "install.ai.desktop.perplexity",
    "omarchy install and launch"
   ],
   "launch": {
@@ -3729,7 +3697,7 @@
    "t3 code"
   ],
   "sources": [
-   "install.ai.t3-code",
+   "install.ai.desktop.t3-code",
    "omarchy install ai t3 code"
   ],
   "launch": {
@@ -4691,7 +4659,7 @@
    "hermes desktop"
   ],
   "sources": [
-   "remove.ai.hermes",
+   "remove.ai.desktop.hermes",
    "omarchy remove ai hermes"
   ],
   "launch": {
@@ -4991,7 +4959,7 @@
    "amp desktop"
   ],
   "sources": [
-   "remove.ai.amp",
+   "remove.ai.desktop.amp",
    "omarchy remove ai amp"
   ],
   "launch": {
@@ -5016,7 +4984,7 @@
    "chatgpt desktop"
   ],
   "sources": [
-   "remove.ai.chatgpt",
+   "remove.ai.desktop.chatgpt",
    "omarchy remove ai chatgpt"
   ],
   "launch": {
@@ -5041,7 +5009,7 @@
    "claude desktop"
   ],
   "sources": [
-   "remove.ai.claude",
+   "remove.ai.desktop.claude",
    "omarchy remove ai claude"
   ],
   "launch": {
@@ -5116,7 +5084,7 @@
    "grok bot"
   ],
   "sources": [
-   "remove.ai.grok-bot",
+   "remove.ai.desktop.grok-bot",
    "omarchy remove ai grok bot"
   ],
   "launch": {
@@ -5141,7 +5109,7 @@
    "lm studio"
   ],
   "sources": [
-   "remove.ai.lm-studio",
+   "remove.ai.desktop.lm-studio",
    "omarchy remove ai lm studio"
   ],
   "launch": {
@@ -5166,7 +5134,7 @@
    "ollama"
   ],
   "sources": [
-   "remove.ai.ollama",
+   "remove.ai.cli.ollama",
    "omarchy remove ai ollama"
   ],
   "launch": {
@@ -5191,7 +5159,7 @@
    "openclaw"
   ],
   "sources": [
-   "remove.ai.openclaw",
+   "remove.ai.desktop.openclaw",
    "omarchy remove ai openclaw"
   ],
   "launch": {
@@ -5216,7 +5184,7 @@
    "perplexity"
   ],
   "sources": [
-   "remove.ai.perplexity",
+   "remove.ai.desktop.perplexity",
    "omarchy remove ai perplexity"
   ],
   "launch": {
@@ -5241,7 +5209,7 @@
    "t3 code"
   ],
   "sources": [
-   "remove.ai.t3-code",
+   "remove.ai.desktop.t3-code",
    "omarchy remove ai t3 code"
   ],
   "launch": {
@@ -6011,7 +5979,7 @@
    "timezone"
   ],
   "sources": [
-   "update.timezone",
+   "setup.region.timezone",
    "omarchy menu timezone"
   ],
   "launch": {
@@ -6259,7 +6227,6 @@
    "plymouth"
   ],
   "sources": [
-   "update.config.plymouth",
    "omarchy refresh plymouth"
   ],
   "launch": {
@@ -6426,7 +6393,7 @@
    "drive encryption"
   ],
   "sources": [
-   "update.password.drive",
+   "update.password",
    "omarchy drive password"
   ],
   "launch": {
@@ -6450,7 +6417,7 @@
    "user"
   ],
   "sources": [
-   "update.password.user"
+   "update.password"
   ],
   "launch": {
    "kind": "terminal",
@@ -6626,7 +6593,6 @@
    "boot splash"
   ],
   "sources": [
-   "appearance.unlock",
    "omarchy plymouth switcher",
    "omarchy plymouth set",
    "omarchy plymouth set by theme",
@@ -6675,7 +6641,7 @@
    "local models"
   ],
   "sources": [
-   "install.ai.ollama"
+   "install.ai.cli.ollama"
   ],
   "launch": {
    "kind": "terminal",
@@ -10300,6 +10266,32 @@
    "page": "about",
    "focus": "block.about"
   }
+ },
+ {
+  "id": "system.region.edition",
+  "page": "system",
+  "section": "Region",
+  "label": "Region edition",
+  "description": "Set this machine's edition: China or global. Needs sudo and hands off to an update.",
+  "keywords": [
+   "region",
+   "edition",
+   "china",
+   "global",
+   "set"
+  ],
+  "sources": [
+   "setup.region.edition",
+   "omarchy region set"
+  ],
+  "launch": {
+   "kind": "terminal",
+   "command": "omarchy-region-set",
+   "automationStatus": "handoff",
+   "handoffReason": "Region edition change needs elevated access and hands off to an update. The guided workflow is owned by the upstream helper; Control does not expose a native plan/write/readback adapter."
+  },
+  "recovery": "auto-undo",
+  "scope": "per-user"
  },
  {
   "id": "app.website",

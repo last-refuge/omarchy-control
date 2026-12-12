@@ -204,9 +204,9 @@
    "yaru"
   ],
   "sources": [
-   "gsettings get org.gnome.desktop.interface icon-theme",
-   "gsettings set org.gnome.desktop.interface icon-theme",
-   "omarchy-theme-set-gnome",
+   "omarchy icons current",
+   "omarchy icons list",
+   "omarchy icons set",
    "appearance.icons"
   ],
   "read": {
@@ -1980,53 +1980,119 @@
   }
  },
  {
-  "id": "desktop.dock.autohide",
+  "id": "desktop.dock.visibility",
   "page": "desktop",
   "section": "Dock",
-  "label": "Hide the dock automatically",
-  "type": "toggle",
+  "label": "Dock visibility",
+  "type": "choice",
   "domain": "C02",
   "integration": "native",
-  "description": "The dock stays hidden until the pointer reaches its edge.",
+  "description": "When the dock appears on floating workspaces.",
   "keywords": [
-   "auto hide"
+   "auto hide",
+   "always on"
   ],
   "sources": [
-   "appearance.dock.autohide",
-   "appearance.dock.always-on"
+   "appearance.dock.visibility*"
   ],
   "read": {
    "kind": "cmd",
    "argv": [
     "omarchy",
     "dock",
-    "autohide"
-   ],
-   "map": {
-    "on": "true",
-    "off": "false"
-   }
+    "visibility"
+   ]
   },
   "write": {
    "kind": "cmd",
    "argv": [
     "omarchy",
     "dock",
-    "autohide",
+    "visibility",
     "{value}"
-   ],
-   "map": {
-    "true": "on",
-    "false": "off"
-   }
+   ]
   },
+  "choices": [
+   {
+    "value": "always",
+    "label": "Hidden always"
+   },
+   {
+    "value": "first-app",
+    "label": "Hide until a window opens"
+   },
+   {
+    "value": "hidden",
+    "label": "Show only at the screen edge"
+   },
+   {
+    "value": "off",
+    "label": "Always visible"
+   }
+  ],
   "recovery": "auto-undo",
   "note": "customdock",
   "scope": "per-user",
   "profile": {
    "portability": "portable",
    "category": "desktop",
-   "stock": "false"
+   "stock": "first-app"
+  }
+ },
+ {
+  "id": "desktop.dock.background",
+  "page": "desktop",
+  "section": "Dock",
+  "label": "Dock background",
+  "type": "choice",
+  "domain": "C02",
+  "integration": "native",
+  "description": "The background behind the dock.",
+  "keywords": [
+   "blur",
+   "transparent"
+  ],
+  "sources": [
+   "appearance.dock.background*"
+  ],
+  "read": {
+   "kind": "cmd",
+   "argv": [
+    "omarchy",
+    "dock",
+    "background"
+   ]
+  },
+  "write": {
+   "kind": "cmd",
+   "argv": [
+    "omarchy",
+    "dock",
+    "background",
+    "{value}"
+   ]
+  },
+  "choices": [
+   {
+    "value": "auto",
+    "label": "Automatic"
+   },
+   {
+    "value": "glassy",
+    "label": "Glassy"
+   },
+   {
+    "value": "none",
+    "label": "No background"
+   }
+  ],
+  "recovery": "auto-undo",
+  "note": "customdock",
+  "scope": "per-user",
+  "profile": {
+   "portability": "portable",
+   "category": "desktop",
+   "stock": "auto"
   }
  },
  {
@@ -4738,7 +4804,7 @@
   "type": "choice",
   "domain": "C15",
   "integration": "native",
-  "description": "The language of Omarchy and of apps opened from now on.",
+  "description": "Sets the interface language. Date, number, and currency formats are set in Region formats.",
   "keywords": [
    "locale",
    "translate",
@@ -4746,7 +4812,7 @@
   ],
   "sources": [
    "omarchy language",
-   "setup.language"
+   "setup.region.language"
   ],
   "read": {
    "kind": "filetext",
@@ -4781,6 +4847,92 @@
     "restarts-shell"
    ]
   }
+ },
+ {
+  "id": "system.region.formats",
+  "page": "system",
+  "section": "Region",
+  "label": "Region formats",
+  "type": "choice",
+  "domain": "C02",
+  "integration": "native",
+  "description": "Date, number, and currency formats for your region.",
+  "keywords": [
+   "locale",
+   "formats",
+   "region"
+  ],
+  "sources": [
+   "setup.region.formats*"
+  ],
+  "read": {
+   "kind": "cmd",
+   "argv": [
+    "omarchy",
+    "region",
+    "formats"
+   ]
+  },
+  "write": {
+   "kind": "cmd",
+   "argv": [
+    "omarchy",
+    "region",
+    "formats",
+    "{value}"
+   ]
+  },
+  "choicesFrom": {
+   "kind": "cmd",
+   "argv": [
+    "omarchy",
+    "region",
+    "formats",
+    "list"
+   ],
+   "delimiter": "\\t",
+   "valueField": 0,
+   "labelField": 1
+  },
+  "recovery": "best-effort",
+  "scope": "per-user",
+  "profile": {
+   "portability": "portable",
+   "category": "language"
+  }
+ },
+ {
+  "id": "system.region",
+  "page": "system",
+  "section": "Region",
+  "label": "Region",
+  "type": "status",
+  "description": "The edition this machine was installed for.",
+  "keywords": [
+   "region",
+   "edition",
+   "china",
+   "global"
+  ],
+  "sources": [
+   "setup.region.edition.cn",
+   "setup.region.edition.global"
+  ],
+  "read": {
+   "kind": "cmd",
+   "argv": [
+    "omarchy",
+    "region"
+   ]
+  },
+  "tones": {
+   "cn": "danger",
+   "global": "neutral"
+  },
+  "scope": "per-user",
+  "integration": "native",
+  "recovery": "no-undo",
+  "domain": "C15"
  },
  {
   "id": "system.timezone",

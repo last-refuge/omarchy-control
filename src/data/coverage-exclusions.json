@@ -301,8 +301,200 @@
    "reason": "Reached through Branding."
   },
   {
-   "pattern": "omarchy screensaver",
-   "reason": "The screensaver itself; reached through Screensaver."
+   "pattern": "omarchy agent usage",
+   "reason": "Agent usage helper; not a setting."
+  },
+  {
+   "pattern": "omarchy agent account exec",
+   "reason": "Agent account helper; not a setting."
+  },
+  {
+   "pattern": "omarchy agent account dispatch",
+   "reason": "Agent account helper; not a setting."
+  },
+  {
+   "pattern": "omarchy agent account state",
+   "reason": "Agent account helper; not a setting."
+  },
+  {
+   "pattern": "omarchy agent account home",
+   "reason": "Agent account helper; not a setting."
+  },
+  {
+   "pattern": "omarchy agent account transfer",
+   "reason": "Agent account helper; not a setting."
+  },
+  {
+   "pattern": "omarchy boot sync",
+   "reason": "Boot sync helper; not a setting."
+  },
+  {
+   "pattern": "omarchy boot cmdline",
+   "reason": "Boot cmdline helper; not a setting."
+  },
+  {
+   "pattern": "omarchy boot partitions",
+   "reason": "Boot partitions helper; not a setting."
+  },
+  {
+   "pattern": "omarchy camera relay",
+   "reason": "Camera relay helper; not a setting."
+  },
+  {
+   "pattern": "omarchy update lock",
+   "reason": "Update lock helper; not a setting."
+  },
+  {
+   "pattern": "omarchy update status",
+   "reason": "Update status helper; not a setting."
+  },
+  {
+   "pattern": "omarchy theme set",
+   "reason": "Theme set internals."
+  },
+  {
+   "pattern": "omarchy games retro cores",
+   "reason": "Retro cores helper; not a setting."
+  },
+  {
+   "pattern": "omarchy games retro install",
+   "reason": "Retro install helper; not a setting."
+  },
+  {
+   "pattern": "omarchy models warmup",
+   "reason": "Model warmup helper; not a setting."
+  },
+  {
+   "pattern": "omarchy models launchers",
+   "reason": "Model launcher helper; not a setting."
+  },
+  {
+   "pattern": "omarchy locale generate",
+   "reason": "Locale generate helper; not a setting."
+  },
+  {
+   "pattern": "omarchy locale session",
+   "reason": "Locale session helper; not a setting."
+  },
+  {
+   "pattern": "omarchy agent account threshold",
+   "reason": "Agent account helper; not a setting."
+  },
+  {
+   "pattern": "omarchy agent instructions",
+   "reason": "Agent instructions helper; not a setting."
+  },
+  {
+   "pattern": "omarchy agent look app",
+   "reason": "Agent look helper; not a setting."
+  },
+  {
+   "pattern": "omarchy agent look page",
+   "reason": "Agent look helper; not a setting."
+  },
+  {
+   "pattern": "omarchy agent look plugin",
+   "reason": "Agent look helper; not a setting."
+  },
+  {
+   "pattern": "omarchy agent look theme",
+   "reason": "Agent look helper; not a setting."
+  },
+  {
+   "pattern": "omarchy agent make",
+   "reason": "Agent make helper; not a setting."
+  },
+  {
+   "pattern": "omarchy agent resume",
+   "reason": "Agent resume helper; not a setting."
+  },
+  {
+   "pattern": "omarchy audio mv7plus",
+   "reason": "Audio mv7plus helper (status); not a setting."
+  },
+  {
+   "pattern": "omarchy battery limit",
+   "reason": "Battery limit helper; not a setting."
+  },
+  {
+   "pattern": "omarchy bluetooth",
+   "reason": "Bluetooth helper (status); not a setting."
+  },
+  {
+   "pattern": "omarchy boot secure",
+   "reason": "Boot secure helper; not a setting."
+  },
+  {
+   "pattern": "omarchy boot switch",
+   "reason": "Boot switch helper; not a setting."
+  },
+  {
+   "pattern": "omarchy camera",
+   "reason": "Camera helper (status); not a setting."
+  },
+  {
+   "pattern": "omarchy camera tuning",
+   "reason": "Camera tuning helper; not a setting."
+  },
+  {
+   "pattern": "omarchy control",
+   "reason": "Control panel helper; not a setting."
+  },
+  {
+   "pattern": "omarchy device gpu hybrid",
+   "reason": "Device GPU helper; not a setting."
+  },
+  {
+   "pattern": "omarchy device keyboard toprow",
+   "reason": "Device keyboard helper; not a setting."
+  },
+  {
+   "pattern": "omarchy dictation hex",
+   "reason": "Dictation hex helper; not a setting."
+  },
+  {
+   "pattern": "omarchy hibernation encrypted",
+   "reason": "Hibernation helper; not a setting."
+  },
+  {
+   "pattern": "omarchy hyprland monitor resolution",
+   "reason": "Hyprland monitor helper; not a setting."
+  },
+  {
+   "pattern": "omarchy hyprland monitor rotate",
+   "reason": "Hyprland monitor helper; not a setting."
+  },
+  {
+   "pattern": "omarchy local ai",
+   "reason": "Local AI helper; not a setting."
+  },
+  {
+   "pattern": "omarchy menu region",
+   "reason": "Menu region helper; not a setting."
+  },
+  {
+   "pattern": "omarchy network ethernet",
+   "reason": "Network ethernet helper; not a setting."
+  },
+  {
+   "pattern": "omarchy network wifi",
+   "reason": "Network wifi helper; not a setting."
+  },
+  {
+   "pattern": "omarchy region set",
+   "reason": "Region set helper; not a setting."
+  },
+  {
+   "pattern": "omarchy rollcall",
+   "reason": "Rollcall helper; not a setting."
+  },
+  {
+   "pattern": "omarchy runs browser",
+   "reason": "Runs browser helper; not a setting."
+  },
+  {
+   "pattern": "omarchy task manager",
+   "reason": "Task manager helper; not a setting."
   },
   {
    "pattern": "omarchy pkg aur accessible",
@@ -385,16 +577,68 @@
    "reason": "Reached through Install Web App and Remove Web App."
   },
   {
-   "pattern": "omarchy plymouth *",
-   "reason": "Reached through Choose boot and unlock theme."
-  },
-  {
    "pattern": "omarchy font *",
    "reason": "Fonts are a typed setting; reached through Install Font."
   },
   {
    "pattern": "omarchy brightness *",
    "reason": "Used by the Screen brightness setting and backlight action."
+  },
+  {
+   "pattern": "omarchy device touchpad",
+   "reason": "Touchpad action used by keyboard shortcuts."
+  },
+  {
+   "pattern": "omarchy device touchscreen",
+   "reason": "Touchscreen action used by keyboard shortcuts."
+  },
+  {
+   "pattern": "omarchy games vibes copy",
+   "reason": "Vibes game action."
+  },
+  {
+   "pattern": "omarchy games vibes install",
+   "reason": "Vibes game action."
+  },
+  {
+   "pattern": "omarchy games vibes launch",
+   "reason": "Vibes game action."
+  },
+  {
+   "pattern": "omarchy games vibes remove",
+   "reason": "Vibes game action."
+  },
+  {
+   "pattern": "omarchy games vibes update",
+   "reason": "Vibes game action."
+  },
+  {
+   "pattern": "omarchy icons extras",
+   "reason": "Icon pack helper."
+  },
+  {
+   "pattern": "omarchy icons install",
+   "reason": "Icon pack helper."
+  },
+  {
+   "pattern": "omarchy icons remove",
+   "reason": "Icon pack helper."
+  },
+  {
+   "pattern": "omarchy icons switcher",
+   "reason": "Icon pack helper."
+  },
+  {
+   "pattern": "omarchy icons update",
+   "reason": "Icon pack helper."
+  },
+  {
+   "pattern": "omarchy models",
+   "reason": "AI model helper; not a setting."
+  },
+  {
+   "pattern": "omarchy region",
+   "reason": "Region command; read-only."
   }
  ],
  "menu": [
@@ -405,6 +649,346 @@
   {
    "pattern": "setup.default.agent",
    "reason": "Submenu; the agents are catalogued."
+  },
+  {
+   "pattern": "system.snapshots",
+   "reason": "Submenu; the levels are catalogued."
+  },
+  {
+   "pattern": "system.snapshots.restore",
+   "reason": "Submenu; the levels are catalogued."
+  },
+  {
+   "pattern": "system.firmware",
+   "reason": "Submenu; the levels are catalogued."
+  },
+  {
+   "pattern": "setup.default.dictation.hex",
+   "reason": "Submenu; the dictation levels are catalogued."
+  },
+  {
+   "pattern": "setup.security.passwordless-login",
+   "reason": "Submenu; the security levels are catalogued."
+  },
+  {
+   "pattern": "setup.security.secure-boot",
+   "reason": "Submenu; the security levels are catalogued."
+  },
+  {
+   "pattern": "setup.region.language",
+   "reason": "Submenu; the region levels are catalogued."
+  },
+  {
+   "pattern": "setup.region.edition.global",
+   "reason": "Submenu; the region levels are catalogued."
+  },
+  {
+   "pattern": "setup.region.edition.cn",
+   "reason": "Submenu; the region levels are catalogued."
+  },
+  {
+   "pattern": "setup.network.hostname",
+   "reason": "Submenu; the network levels are catalogued."
+  },
+  {
+   "pattern": "install.style.icons",
+   "reason": "Submenu; the install levels are catalogued."
+  },
+  {
+   "pattern": "install.style.font.maple",
+   "reason": "Submenu; the install levels are catalogued."
+  },
+  {
+   "pattern": "install.browser.chromium",
+   "reason": "Submenu; the install levels are catalogued."
+  },
+  {
+   "pattern": "install.browser.ladybird",
+   "reason": "Submenu; the install levels are catalogued."
+  },
+  {
+   "pattern": "install.service.dingtalk",
+   "reason": "Submenu; the install levels are catalogued."
+  },
+  {
+   "pattern": "install.service.wechat",
+   "reason": "Submenu; the install levels are catalogued."
+  },
+  {
+   "pattern": "install.ai.desktop.antigravity",
+   "reason": "Submenu; the install levels are catalogued."
+  },
+  {
+   "pattern": "install.ai.desktop.herdr",
+   "reason": "Submenu; the install levels are catalogued."
+  },
+  {
+   "pattern": "install.ai.cli.claude",
+   "reason": "Submenu; the install levels are catalogued."
+  },
+  {
+   "pattern": "install.ai.cli.codex",
+   "reason": "Submenu; the install levels are catalogued."
+  },
+  {
+   "pattern": "install.ai.cli.opencode",
+   "reason": "Submenu; the install levels are catalogued."
+  },
+  {
+   "pattern": "install.ai.cli.amp",
+   "reason": "Submenu; the install levels are catalogued."
+  },
+  {
+   "pattern": "install.ai.cli.antigravity",
+   "reason": "Submenu; the install levels are catalogued."
+  },
+  {
+   "pattern": "install.ai.cli.copilot",
+   "reason": "Submenu; the install levels are catalogued."
+  },
+  {
+   "pattern": "install.ai.cli.crush",
+   "reason": "Submenu; the install levels are catalogued."
+  },
+  {
+   "pattern": "install.ai.cli.cursor",
+   "reason": "Submenu; the install levels are catalogued."
+  },
+  {
+   "pattern": "install.ai.cli.deepseek",
+   "reason": "Submenu; the install levels are catalogued."
+  },
+  {
+   "pattern": "install.ai.cli.devin",
+   "reason": "Submenu; the install levels are catalogued."
+  },
+  {
+   "pattern": "install.ai.cli.freebuff",
+   "reason": "Submenu; the install levels are catalogued."
+  },
+  {
+   "pattern": "install.ai.cli.grok",
+   "reason": "Submenu; the install levels are catalogued."
+  },
+  {
+   "pattern": "install.ai.cli.kilo",
+   "reason": "Submenu; the install levels are catalogued."
+  },
+  {
+   "pattern": "install.ai.cli.kimi",
+   "reason": "Submenu; the install levels are catalogued."
+  },
+  {
+   "pattern": "install.ai.cli.minimax",
+   "reason": "Submenu; the install levels are catalogued."
+  },
+  {
+   "pattern": "install.ai.cli.muse",
+   "reason": "Submenu; the install levels are catalogued."
+  },
+  {
+   "pattern": "install.ai.cli.oh-my-pi",
+   "reason": "Submenu; the install levels are catalogued."
+  },
+  {
+   "pattern": "install.ai.cli.ori",
+   "reason": "Submenu; the install levels are catalogued."
+  },
+  {
+   "pattern": "install.ai.cli.qwen",
+   "reason": "Submenu; the install levels are catalogued."
+  },
+  {
+   "pattern": "install.cli.basecamp",
+   "reason": "Submenu; the install levels are catalogued."
+  },
+  {
+   "pattern": "install.cli.cloudflare",
+   "reason": "Submenu; the install levels are catalogued."
+  },
+  {
+   "pattern": "install.cli.github",
+   "reason": "Submenu; the install levels are catalogued."
+  },
+  {
+   "pattern": "install.cli.hey",
+   "reason": "Submenu; the install levels are catalogued."
+  },
+  {
+   "pattern": "install.cli.hunk",
+   "reason": "Submenu; the install levels are catalogued."
+  },
+  {
+   "pattern": "install.ai.desktop.opencode",
+   "reason": "Submenu; the install levels are catalogued."
+  },
+  {
+   "pattern": "install.gaming.epic",
+   "reason": "Submenu; the install levels are catalogued."
+  },
+  {
+   "pattern": "install.gaming.vibes",
+   "reason": "Submenu; the install levels are catalogued."
+  },
+  {
+   "pattern": "install.gaming.moonlight",
+   "reason": "Submenu; the install levels are catalogued."
+  },
+  {
+   "pattern": "install.gaming.tools",
+   "reason": "Submenu; the install levels are catalogued."
+  },
+  {
+   "pattern": "remove.icons",
+   "reason": "Submenu; the remove levels are catalogued."
+  },
+  {
+   "pattern": "remove.browser.chromium",
+   "reason": "Submenu; the remove levels are catalogued."
+  },
+  {
+   "pattern": "remove.browser.ladybird",
+   "reason": "Submenu; the remove levels are catalogued."
+  },
+  {
+   "pattern": "remove.ai.desktop.antigravity",
+   "reason": "Submenu; the remove levels are catalogued."
+  },
+  {
+   "pattern": "remove.dictation.hex",
+   "reason": "Submenu; the remove levels are catalogued."
+  },
+  {
+   "pattern": "remove.ai.cli.claude",
+   "reason": "Submenu; the remove levels are catalogued."
+  },
+  {
+   "pattern": "remove.ai.cli.codex",
+   "reason": "Submenu; the remove levels are catalogued."
+  },
+  {
+   "pattern": "remove.ai.cli.opencode",
+   "reason": "Submenu; the remove levels are catalogued."
+  },
+  {
+   "pattern": "remove.ai.cli.amp",
+   "reason": "Submenu; the remove levels are catalogued."
+  },
+  {
+   "pattern": "remove.ai.cli.antigravity",
+   "reason": "Submenu; the remove levels are catalogued."
+  },
+  {
+   "pattern": "remove.ai.cli.copilot",
+   "reason": "Submenu; the remove levels are catalogued."
+  },
+  {
+   "pattern": "remove.ai.cli.crush",
+   "reason": "Submenu; the remove levels are catalogued."
+  },
+  {
+   "pattern": "remove.ai.cli.cursor",
+   "reason": "Submenu; the remove levels are catalogued."
+  },
+  {
+   "pattern": "remove.ai.cli.deepseek",
+   "reason": "Submenu; the remove levels are catalogued."
+  },
+  {
+   "pattern": "remove.ai.cli.devin",
+   "reason": "Submenu; the remove levels are catalogued."
+  },
+  {
+   "pattern": "remove.ai.cli.freebuff",
+   "reason": "Submenu; the remove levels are catalogued."
+  },
+  {
+   "pattern": "remove.ai.cli.grok",
+   "reason": "Submenu; the remove levels are catalogued."
+  },
+  {
+   "pattern": "remove.ai.cli.kilo",
+   "reason": "Submenu; the remove levels are catalogued."
+  },
+  {
+   "pattern": "remove.ai.cli.kimi",
+   "reason": "Submenu; the remove levels are catalogued."
+  },
+  {
+   "pattern": "remove.ai.cli.minimax",
+   "reason": "Submenu; the remove levels are catalogued."
+  },
+  {
+   "pattern": "remove.ai.cli.muse",
+   "reason": "Submenu; the remove levels are catalogued."
+  },
+  {
+   "pattern": "remove.ai.cli.oh-my-pi",
+   "reason": "Submenu; the remove levels are catalogued."
+  },
+  {
+   "pattern": "remove.ai.cli.ori",
+   "reason": "Submenu; the remove levels are catalogued."
+  },
+  {
+   "pattern": "remove.ai.cli.qwen",
+   "reason": "Submenu; the remove levels are catalogued."
+  },
+  {
+   "pattern": "remove.cli.basecamp",
+   "reason": "Submenu; the remove levels are catalogued."
+  },
+  {
+   "pattern": "remove.cli.cloudflare",
+   "reason": "Submenu; the remove levels are catalogued."
+  },
+  {
+   "pattern": "remove.cli.github",
+   "reason": "Submenu; the remove levels are catalogued."
+  },
+  {
+   "pattern": "remove.cli.hey",
+   "reason": "Submenu; the remove levels are catalogued."
+  },
+  {
+   "pattern": "remove.cli.hunk",
+   "reason": "Submenu; the remove levels are catalogued."
+  },
+  {
+   "pattern": "remove.ai.desktop.opencode",
+   "reason": "Submenu; the remove levels are catalogued."
+  },
+  {
+   "pattern": "remove.gaming.epic",
+   "reason": "Submenu; the remove levels are catalogued."
+  },
+  {
+   "pattern": "remove.gaming.moonlight",
+   "reason": "Submenu; the remove levels are catalogued."
+  },
+  {
+   "pattern": "remove.gaming.vibes",
+   "reason": "Submenu; the remove levels are catalogued."
+  },
+  {
+   "pattern": "remove.gaming.tools",
+   "reason": "Submenu; the remove levels are catalogued."
+  },
+  {
+   "pattern": "update.icons",
+   "reason": "Submenu; the update levels are catalogued."
+  },
+  {
+   "pattern": "update.games",
+   "reason": "Submenu; the update levels are catalogued."
+  },
+  {
+   "pattern": "update.process.browser",
+   "reason": "Submenu; the update levels are catalogued."
+  },
+  {
+   "pattern": "update.config.dock",
+   "reason": "Submenu; the update levels are catalogued."
   }
  ]
 }
