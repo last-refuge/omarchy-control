@@ -261,6 +261,31 @@ void SettingsEngine::readFiles(const CatalogEntry &entry, ReadCallback callback)
         else
             result.value = entry.read.value("default").toString();
         result.value = mapped(entry.read.value("map").toObject(), result.value);
+    } else if (kind == QLatin1String("filekv")) {
+        // key=value lines, such as /var/lib/omarchy/login/colors. Only the named key is
+        // read, so a file that grows new lines keeps working.
+        const QString key = entry.read.value("key").toString();
+        QByteArray contents;
+        QString value;
+        bool found = false;
+        if (!key.isEmpty() && FileOps::readFile(file, &contents)) {
+            for (const QString &line : QString::fromUtf8(contents).split('\n')) {
+                const qsizetype equals = line.indexOf('=');
+                if (equals > 0 && line.left(equals).trimmed() == key) {
+                    value = line.mid(equals + 1).trimmed();
+                    found = true;
+                    break;
+                }
+            }
+        }
+        if (found)
+            result.value = mapped(entry.read.value("map").toObject(), value);
+        else if (entry.read.contains("default"))
+            result.value = entry.read.value("default").toString();
+        else {
+            result.status = "unknown";
+            result.reason = QCoreApplication::translate("SettingsEngine", "No value was found for this setting.");
+        }
     } else if (kind == QLatin1String("symlink")) {
         const QFileInfo info(file);
         if (info.isSymLink())
@@ -508,11 +533,28 @@ void SettingsEngine::readChoices(const QString &id, ChoicesCallback callback) {
         for (const auto &part : entry->choicesFrom.value("argv").toArray())
             argv << part.toString();
         const QJsonObject labels = entry->choicesFrom.value("labels").toObject();
-        m_runner->run(argv, CommandOptions{5000}, this, [callback, choices, labels](const CommandResult &result) mutable {
+        // A tab-separated command (region formats, for example) can name the columns that
+        // hold the value and the readable label; plain one-per-line output stays the default.
+        const QString delimiter = entry->choicesFrom.value("delimiter").toString();
+        const int valueField = entry->choicesFrom.value("valueField").toInt(0);
+        const int labelField = entry->choicesFrom.value("labelField").toInt(-1);
+        m_runner->run(argv, CommandOptions{5000}, this, [callback, choices, labels, delimiter, valueField, labelField](const CommandResult &result) mutable {
             if (result.ok()) {
                 for (const auto &line : QString::fromUtf8(result.out).split('\n', Qt::SkipEmptyParts)) {
-                    const QString value = line.trimmed();
-                    choices << QVariantMap{{"value", value}, {"label", labels.value(value).toString(value)}};
+                    QString value;
+                    QString label;
+                    if (delimiter.isEmpty()) {
+                        value = line.trimmed();
+                        label = labels.value(value).toString(value);
+                    } else {
+                        const QStringList fields = line.split(delimiter);
+                        value = fields.value(valueField).trimmed();
+                        label = labelField >= 0 ? fields.value(labelField).trimmed() : value;
+                        if (label.isEmpty())
+                            label = value;
+                    }
+                    if (!value.isEmpty())
+                        choices << QVariantMap{{"value", value}, {"label", label}};
                 }
             }
             callback(choices);

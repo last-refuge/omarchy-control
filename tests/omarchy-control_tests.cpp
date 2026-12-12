@@ -793,18 +793,23 @@ struct IconDesk {
     }
 };
 
-// Omarchy's launcher as the layer expects it, the launchers it shows, and an app whose only
-// icon is its own PNG in hicolor.
+// Omarchy 4.6's launcher as the layer expects it: a bash array for the index command and
+// an iconSource() that asks the index before the themed lookup.
 const char kAppLibrary[] =
     "  function iconSource(icon) {\n"
-    "    var found = root.iconIndex[value]\n"
-    "    var themed = Quickshell.iconPath(value, true)\n"
+    "    function indexedUrl(name) {\n"
+    "      var path = root.iconIndex && Object.prototype.hasOwnProperty.call(root.iconIndex, name) ? root.iconIndex[name] : \"\"\n"
+    "      return path ? Util.fileUrl(path) : \"\"\n"
+    "    }\n"
+    "    var found = indexedUrl(String(icon || \"\"))\n"
+    "    if (found) return found\n"
+    "    return Quickshell.iconPath(value, true)\n"
     "  }\n"
     "  function iconIndexScanCommand() {\n"
     "    return [\n"
-    "      'dirs=\"$HOME/.icons $HOME/.local/share/icons\";',\n"
-    "      'find \"$base\" -path \"*/apps/*\" -o -path \"*/devices/*\"',\n"
-    "      'awk /.svg$/ { print; next } { png[++n] = $0 }'\n"
+    "      'dirs=(\"$HOME/.icons\" \"${XDG_DATA_HOME:-$HOME/.local/share}/icons\");',\n"
+    "      '[[ -d $base ]] && find \"$base\" -path \"*/apps/*\" -o -path \"*/devices/*\"',\n"
+    "      'awk \"{ is_png = !/\\\\.svg$/; }\"'\n"
     "    ].join(' ')\n"
     "  }\n";
 
@@ -2733,13 +2738,13 @@ private slots:
     // ---- Coverage -------------------------------------------------------------
     void everyDiscoveredEntryHasADestination() {
         // The release definition: zero unclassified first-party entries.
-        const auto inventory = QJsonDocument::fromJson(readAll(PROJECT_ROOT "/docs/inventory-2026-11-05.json")).object();
+        const auto inventory = QJsonDocument::fromJson(readAll(PROJECT_ROOT "/docs/inventory-2026-12-09.json")).object();
         QVERIFY(!inventory.isEmpty());
         Catalog catalog;
         const auto result = Coverage::reconcile(catalog, inventory);
         QVERIFY2(result.unclassifiedCommands.isEmpty(), qPrintable(result.unclassifiedCommands.join(", ")));
         QVERIFY2(result.unclassifiedMenu.isEmpty(), qPrintable(result.unclassifiedMenu.join(", ")));
-        QCOMPARE(result.claimedCommands + result.excludedCommands, 433);
+        QCOMPARE(result.claimedCommands + result.excludedCommands, 480);
         QVERIFY(result.claimedMenu > 300);
     }
     void aNewCommandFailsCoverage() {
@@ -3890,8 +3895,8 @@ esac)SH");
             else
                 expected << entry->id;
         }
-        QCOMPARE(expected.size() + natives.size(), 68);
-        QCOMPARE(expected.size(), 65);
+        QCOMPARE(expected.size() + natives.size(), 72);
+        QCOMPARE(expected.size(), 69);
         QCOMPARE(placed.size(), QSet<QString>(placed.begin(), placed.end()).size());
         placed.sort();
         expected.sort();
@@ -3899,11 +3904,12 @@ esac)SH");
         natives.sort();
         QCOMPARE(natives, QStringList({"block.services", "block.startup", "block.storage"}));
         QCOMPARE(blocks, QStringList({"storage", "services", "startup"}));
-        // Seven groups, counted from the catalog, the resets set apart.
-        QCOMPARE(library.size(), 7);
+        // Eight groups, counted from the catalog, the resets set apart.
+        QCOMPARE(library.size(), 8);
         QCOMPARE(library.value("This computer"), 6);
         QCOMPARE(library.value("Updates"), 13);
         QCOMPARE(library.value("Language and time"), 8);
+        QCOMPARE(library.value("Region"), 3);
         QCOMPARE(library.value("Snapshots and recovery"), 6);
         QCOMPARE(library.value("Boot and firmware"), 6);
         QCOMPARE(library.value("Restart components"), 10);
@@ -5287,11 +5293,11 @@ esac
         Compat compat(s.env);
         Catalog catalog;
         const auto *entry = catalog.find("input.repeat_rate");
-        QVERIFY(compat.changedFor(*entry, "0.56.2").isEmpty());
-        QVERIFY(!compat.changedFor(*entry, "0.57.0").isEmpty());
-        compat.acceptAll("0.57.0");
         QVERIFY(compat.changedFor(*entry, "0.57.0").isEmpty());
         QVERIFY(!compat.changedFor(*entry, "0.58.0").isEmpty());
+        compat.acceptAll("0.58.0");
+        QVERIFY(compat.changedFor(*entry, "0.58.0").isEmpty());
+        QVERIFY(!compat.changedFor(*entry, "0.59.0").isEmpty());
     }
     void everyPinnedCommandMatchesTheInventoriedOnes() {
         QFile file(":/data/compat.json");
@@ -5311,7 +5317,7 @@ esac
                 required << key.toString();
         for (const QString &key : required)
             QVERIFY2(adapters.contains(key), qPrintable(key));
-        const auto inventory = QJsonDocument::fromJson(readAll(PROJECT_ROOT "/docs/inventory-2026-11-05.json")).object();
+        const auto inventory = QJsonDocument::fromJson(readAll(PROJECT_ROOT "/docs/inventory-2026-12-09.json")).object();
         QSet<QString> binaries;
         for (const auto &row : inventory.value("commands").toArray())
             binaries.insert(row.toObject().value("binary").toString());
@@ -9898,7 +9904,7 @@ esac)SH");
         s.env.enforceCompat = true;
         desktopFixture(s);
         // A Hyprland newer than the one tested pauses its overrides until accepted.
-        writeFile(s.bin("hyprctl"), readAll(s.bin("hyprctl")).replace("0.56.2", "0.57.0"));
+        writeFile(s.bin("hyprctl"), readAll(s.bin("hyprctl")).replace("0.56.2", "0.58.0"));
         DesktopPage page(s);
         QVERIFY(QTest::qWaitForWindowActive(page.window, 3000));
         page.open("advanced", "block.hooks");
@@ -9906,7 +9912,7 @@ esac)SH");
         QVERIFY(page.named("historyFilter").isEmpty());
         QTRY_COMPARE(page.named("hooksEmpty").size(), 1);
         QTRY_COMPARE(page.named("compatWarning").size(), 1);
-        QCOMPARE(page.named("compatCommand").first()->property("text").toString(), QString("Hyprland 0.57.0"));
+        QCOMPARE(page.named("compatCommand").first()->property("text").toString(), QString("Hyprland 0.58.0"));
         auto *dialog = page.window->findChild<QObject *>("confirmDialog");
         QMetaObject::invokeMethod(page.named("compatResume").first(), "clicked");
         QTRY_VERIFY(dialog->property("visible").toBool());

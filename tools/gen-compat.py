@@ -8,11 +8,11 @@ and confirming its adapter still fits. It is the reviewer's signature.
 import hashlib, json, os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-inventory = json.load(open(ROOT + "/docs/inventory-2026-11-05.json"))
+inventory = json.load(open(ROOT + "/docs/inventory-2026-12-09.json"))
 routes = sorted(((c["route"], c["binary"]) for c in inventory["commands"]), key=lambda r: -len(r[0]))
 settings = json.load(open(ROOT + "/src/data/settings.json"))
 
-out = {"omarchy": subprocess.run(["omarchy", "version"], capture_output=True, text=True).stdout.strip(), "hyprland": "0.56", "settings": {}, "commands": {}}
+out = {"omarchy": subprocess.run(["omarchy", "version"], capture_output=True, text=True).stdout.strip(), "hyprland": "0.57", "settings": {}, "commands": {}}
 for entry in settings:
     write = entry.get("write") or {}
     if write.get("kind") != "cmd":
