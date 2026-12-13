@@ -793,6 +793,7 @@ CliApi::Response displayCommand(const Env &env, const Arguments &args) {
     if (action == "status") return result("display.inspect", snapshot, "read", {}, {}, true);
     const QString pending = DisplayPreview::pendingReason(env);
     if (!pending.isEmpty() || provider.busy()) return failure("display.layout", "preview_pending", pending.isEmpty() ? "A display operation is running." : pending, snapshot);
+    if (!provider.layoutConflict().isEmpty()) return failure("display.layout", "configuration_conflict", provider.layoutConflict(), snapshot);
     if (action == "check") {
         if (args.dryRun) return result("display.recovery-check", QJsonObject{{"seconds", 3}, {"nudgePixels", 8}, {"effect", "Briefly move one enabled output, let the independent watchdog restore it, then record reported recovery for this Hyprland version."}}, "planned");
         if (!args.yes) return failure("display.recovery-check", "confirmation_required", "The recovery check briefly moves a display. Use --yes after explaining this to the person.");
@@ -828,9 +829,11 @@ CliApi::Response displayCommand(const Env &env, const Arguments &args) {
         row["width"] = size.value(0).toInt(); row["height"] = size.value(1).toInt(); v = row;
     }
     HyprModule module(env); QString moduleError;
-    if (!module.load(&moduleError) || (!module.importInstalled() && !module.canInstallImport())) return failure("display.layout", "ownership_conflict", moduleError.isEmpty() ? "The owned module import cannot be safely installed." : moduleError);
-    QJsonObject data{{"layout", QJsonArray::fromVariantList(layout)}, {"seconds", 15}, {"editingUnlocked", provider.editingUnlocked()}, {"filesOnKeep", QJsonArray{module.path(), module.hyprlandPath()}},
-        {"effects", QJsonArray{"Apply the full output arrangement under an independent timer; timeout restores reported original outputs that remain present.", "Keep persists the owned layout and may add its marked import; --yes on Keep acknowledges the person's confirmation of usability."}}, {"physicalAppearanceVerified", false}};
+    if (!provider.physicalLayout() && (!module.load(&moduleError) || (!module.importInstalled() && !module.canInstallImport()))) return failure("display.layout", "ownership_conflict", moduleError.isEmpty() ? "The owned module import cannot be safely installed." : moduleError);
+    const auto files = provider.physicalLayout() ? QJsonArray{DisplayPreview::settingsPath(env)} : QJsonArray{module.path(), module.hyprlandPath()};
+    const auto persistence = provider.physicalLayout() ? "Keep saves Omarchy settings for the connected physical monitors." : "Keep persists the owned layout and may add its marked import.";
+    QJsonObject data{{"layout", QJsonArray::fromVariantList(layout)}, {"seconds", 15}, {"editingUnlocked", provider.editingUnlocked()}, {"filesOnKeep", files},
+        {"effects", QJsonArray{"Apply the full output arrangement under an independent timer. Timeout restores reported original outputs that remain present.", persistence, "--yes on Keep acknowledges the person's confirmation of usability."}}, {"physicalAppearanceVerified", false}};
     if (args.dryRun) return result("display.layout", data, "planned");
     if (!provider.editingUnlocked()) return failure("display.layout", "recovery_check_required", "Run display check --yes for this Hyprland version before previewing.", data);
     if (!args.yes) return failure("display.layout", "confirmation_required", "The preview changes output modes, scale and positions. Use --yes after explaining the timed preview and user-confirmed Keep.", data);
@@ -939,7 +942,7 @@ QJsonObject describe(const CatalogEntry &entry, const Env &env) {
             {"confirmation", QJsonObject{{"always", entry.confirmAlways}, {"when", entry.confirmWhen},
                                            {"message", entry.confirmText}, {"kind", entry.confirm}}},
             {"requirements", QJsonObject{{"commands", strings(entry.requiresCommands)}, {"services", strings(entry.requiresCaps)},
-                                           {"hardware", strings(entry.requiresHardware)}}},
+                                           {"hardware", strings(entry.requiresHardware)}, {"omarchySeries", entry.omarchySeries}}},
             {"availability", QJsonObject{{"status", "not_checked"}}},
             {"target", QJsonObject{{"supported", !entry.target.isEmpty()}, {"id", Catalog::targetOf(entry.id)},
                                     {"syntax", entry.target.isEmpty() ? entry.id : entry.id.section('@', 0, 0) + "@<device>"},

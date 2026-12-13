@@ -45,16 +45,44 @@ the GUI can adopt the same token. The preview countdown uses the original deadli
 
 Keep requires the person's confirmation that the preview is visible and usable.
 An agent must not infer that from a successful geometry read. Keep's `--yes`
-acknowledges that confirmation and persistence of the owned module/import. The
+acknowledges that confirmation and persistence to the files listed in the layout
+dry run under `filesOnKeep`. The
 watchdog checks reported hardware identity, session/version, geometry and original
 file fingerprints before saving. It performs persistence itself, then verifies
 file bytes and reported geometry before recording `kept`. Another caller cannot
 reuse a reverted or expired token to keep a different layout.
 
+## Where Keep saves a layout
+
+On **Omarchy 4.6**, use **Displays → Arrangement** for mode, position, scale and
+rotation. Scale changes join the preview so the timer can restore the whole
+layout. Control matches each connected output to Omarchy's physical identity
+in `$XDG_STATE_HOME/omarchy/monitors/workspaces` (default state root
+`~/.local/state`). It checks the reported description and respects Omarchy's
+numbered suffixes for identical monitors. Keep replaces the connected monitors'
+rows in the adjacent `settings` file in one atomic write. Disconnected rows
+stay in place. Control then requests a GTK scale refresh for new applications.
+It leaves `monitors.lua`, `hyprland.lua` and the Control module untouched.
+
+Check `display status` for `physicalLayout` and `layoutConflict`. An ambiguous
+identity, modified Control module, existing Control monitor rules, custom panel
+persistence or unrecognized state pauses saving. Control also pauses for
+disabled or mirrored displays and rejects variable refresh changes in this
+format. Choose **Open panel** to manage displays through Omarchy. When upgrading,
+keep a backup of your Hyprland configuration before reconciling old rules.
+Control does not automatically remove or migrate legacy rules. A changed
+workspace assignment, panel file or Hyprland configuration during preview
+prevents Keep from replacing the newer settings.
+
+On **Omarchy 4.5**, Keep continues to save the layout in Control's Hyprland
+module and can install its marked import. The 4.6 panel state is unused.
+
+## Recovery
+
 Receipts live in the private `display-previews` directory below Control's state
 root. Runtime plans, control files and results live under
 `$XDG_RUNTIME_DIR/omarchy-control`. Tokens bind the Hyprland instance signature,
-reported identity, original layout, requested layout, deadline and owned-file
+reported identity, original layout, requested layout, deadline and configuration
 fingerprints. A shared change lock excludes competing writers; unresolved previews
 also exclude coordinated changes and profile restore leases. Unrelated read-only
 discovery remains available. Terminal receipts/results are retained, with 100

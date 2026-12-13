@@ -14,6 +14,11 @@
 class Compat {
 public:
     explicit Compat(const Env &env, const QString &directory = QStringLiteral(":/data"));
+    static bool supportsOmarchy(const QString &version);
+    static bool isOmarchy46(const QString &version);
+    static QString supportedVersions();
+    bool matches46(const QString &binary) const;
+    bool reviewedSource(const QString &binary, const QByteArray &source) const;
 
     // Empty if this entry may write; otherwise what changed.
     QString changedFor(const CatalogEntry &entry, const QString &hyprlandVersion) const;
@@ -27,13 +32,16 @@ public:
 private:
     QString currentHash(const QString &binary) const;
     bool isAccepted(const QString &key, const QString &value) const;
+    QStringList changedDependencies(const QString &binary) const;
     bool hyprlandDiffers(const QString &version) const;
     void loadAccepted();
 
     Env m_env;
     QHash<QString, QStringList> m_settingToBinaries;
     QHash<QString, QString> m_reviewed;
+    QHash<QString, QStringList> m_reviewed46;
+    QHash<QString, QStringList> m_delegates46;
     QHash<QString, QString> m_accepted;
-    QString m_baselineOmarchy, m_baselineHyprland;
+    QString m_baselineHyprland;
     mutable QHash<QString, QString> m_hashes;
 };

@@ -11,6 +11,7 @@
 #include <QSysInfo>
 #include <memory>
 
+#include "compat.h"
 #include "fileops.h"
 
 Capabilities::Capabilities(CommandRunner *runner, QObject *parent) : QObject(parent), m_runner(runner) {
@@ -198,6 +199,31 @@ void Capabilities::scanServicesBlocking() {
 Capabilities::Availability Capabilities::availability(const CatalogEntry &entry) const {
     Availability result;
     const auto tr = [](const char *text) { return QCoreApplication::translate("Capabilities", text); };
+    if (!entry.omarchySeries.isEmpty()) {
+        const QString version = m_versions.value("omarchy").toString();
+        const bool modern = Compat::isOmarchy46(version);
+        const bool matches = (entry.omarchySeries == "4.5" && !modern && Compat::supportsOmarchy(version))
+                          || (entry.omarchySeries == "4.6" && modern);
+        if (!matches) {
+            if (entry.id == "desktop.dock.autohide")
+                return {false, "version", tr("Automatic hiding is a 4.5 setting. On Omarchy 4.6, use Dock visibility instead.")};
+            if (entry.id == "desktop.dock.visibility" || entry.id == "desktop.dock.background")
+                return {false, "version", tr("This dock setting requires Omarchy 4.6.")};
+            if (modern && entry.id == "agent.account.mode")
+                return {false, "version", tr("Automatic switching was replaced by account thresholds. Open the Agents panel to review your accounts.")};
+            if (modern && (entry.id == "appearance.plymouth" || entry.id.startsWith("appearance.unlock") || entry.id == "update.config.plymouth"))
+                return {false, "version", tr("Omarchy 4.6 styles the boot screen with the active theme. Choose a theme in Appearance.")};
+            if (modern && entry.id == "setup.direct-boot")
+                return {false, "version", tr("Direct boot setup was retired. See Omarchy's Security menu for boot options.")};
+            return {false, "version", tr("This destination requires Omarchy %1.").arg(entry.omarchySeries)};
+        }
+    }
+    // The 4.6 visibility modes cannot round-trip through the old Boolean. Keep
+    // the original ID discoverable for saved searches, undo and profile plans.
+    if (entry.id.startsWith(QLatin1String("desktop.dock."))) {
+        if (has("customdock"))
+            return {false, "service", tr("The built-in Omarchy dock is disabled. Configure your custom dock separately.")};
+    }
     for (const auto &hardware : entry.requiresHardware) {
         if (!has(hardware)) {
             result.available = false;

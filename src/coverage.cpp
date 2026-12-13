@@ -1,4 +1,5 @@
 #include "coverage.h"
+#include "compat.h"
 
 #include <QRegularExpression>
 #include <QSet>
@@ -121,7 +122,9 @@ QJsonArray ledger(const Catalog &catalog, const QJsonObject &evidence) {
             semantics << entry.restart;
         row["apply_restart_semantics"] = semantics.join(' ');
         row["recovery_class"] = entry.recovery;
-        row["supported_versions"] = QStringLiteral("omarchy 4.5.x");
+        const auto versions = entry.omarchySeries.isEmpty() ? Compat::supportedVersions()
+            : Compat::supportedVersions().split(", ").filter(QRegularExpression("^" + QRegularExpression::escape(entry.omarchySeries) + "\\.")).join(", ");
+        row["supported_versions"] = QStringLiteral("omarchy ") + versions;
         const QJsonObject proof = evidence.value(entry.id).toObject();
         // Nothing is called verified without a recorded live check. Fixture tests
         // and a resolvable route are evidence too, but they are named as such.

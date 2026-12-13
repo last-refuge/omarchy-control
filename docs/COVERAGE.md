@@ -1,6 +1,6 @@
 # Omarchy Control — coverage map
 
-Planning baseline: November 5, 2026. Implementation state: November 6, 2026. Refer to [the implementation plan](PLAN.md) for the P0–P5 milestones and release gates.
+The v0.7.1 catalog below includes version-specific destinations. The command and menu inventory remains the November 5, 2026 Omarchy 4.5 snapshot. See the [4.6 audit](OMARCHY-4.6-AUDIT.md) for gaps outside that inventory.
 
 ## Current coverage
 
@@ -8,19 +8,19 @@ Generated from the catalog by `bin/coverage` into the [ledger](coverage-ledger.j
 
 | Route | Count |
 | --- | --- |
-| Native typed settings and pages | 98 |
-| Omarchy panels | 22 |
-| Guided setup routes | 334 |
-| Specialist apps and links | 19 |
+| Native typed settings and pages | 118 |
+| Omarchy panels | 23 |
+| Guided setup routes | 335 |
+| Specialist apps and links | 22 |
 | Advanced config files | 22 |
-| **Total destinations** | **495** |
+| **Total destinations** | **520** |
 
 | Inventory | Routed | Excluded with a reason | Unclassified |
 | --- | --- | --- | --- |
-| 433 public commands | 301 | 132 | 0 |
+| 433 public commands | 302 | 131 | 0 |
 | 356 actionable menu rows | 356 | 0 | 0 |
 
-| Validation | Count |
+| Historical validation on the original 4.5 baseline | Count |
 | --- | --- |
 | Writable settings verified on real Hyprland, the real shell, and real scripts, in an isolated nested session | 50 of 65 |
 | Settings with a live read on real hardware | 77 of 77 |

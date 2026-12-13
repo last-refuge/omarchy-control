@@ -8,7 +8,7 @@
 
 // What decides blur on Omarchy, read without running anything: which of Omarchy's
 // toggles are on, and the values its glass sets when one of them is. Omarchy's
-// defaults turn blur off; Glassy windows and the Glassy bar turn it on through
+// defaults turn blur off; Glassy windows, the bar and dock turn it on through
 // default/hypr/glass.lua; Animations and blur off turns it off again, though the
 // toggles load in name order, so Glassy windows, loading last, keep theirs.
 namespace Blur {
@@ -16,6 +16,7 @@ namespace Blur {
 struct Toggles {
     bool windows = false;       // window-glassy.lua: every see-through window and shell surface.
     bool bar = false;           // bar-glassy.lua: the bar only.
+    bool dock = false;          // dock-glassy.lua: the dock shelf on 4.6.
     bool noAnimations = false;  // no-animations.lua: no animations, blur, or shadows.
 };
 
@@ -27,7 +28,7 @@ QHash<QString, QString> glassValues(const Env &env);
 QHash<QString, QString> parseGlass(const QByteArray &lua);
 
 // Where blur shows, from the toggles and Hyprland's live switch: "windows" (behind
-// Glassy windows and the shell's surfaces), "bar", "on" (turned on by the user's own
+// Glassy windows and the shell's surfaces), "bar", "dock", "bar-dock", "on" (user's own
 // config), or "off".
 QString status(const Toggles &toggles, bool enabled);
 // A sentence for the status row, or nothing when the status says it all.

@@ -13,7 +13,8 @@
   ],
   "sources": [
    "about",
-   "omarchy launch about"
+   "omarchy launch about",
+   "system.about"
   ],
   "launch": {
    "kind": "exec",
@@ -1200,13 +1201,14 @@
   "type": "action",
   "domain": "C04",
   "integration": "advanced-config",
-  "description": "",
+  "description": "User monitor rules. On Omarchy 4.6, use Displays for saved settings tied to each physical monitor.",
   "keywords": [
    "monitors"
   ],
   "sources": [
    "setup.monitors",
-   "omarchy launch config editor"
+   "omarchy launch config editor",
+   "omarchy launch editor"
   ],
   "launch": {
    "kind": "config",
@@ -1227,7 +1229,9 @@
   ],
   "sources": [
    "setup.keybindings",
-   "omarchy launch config editor"
+   "omarchy launch config editor",
+   "setup.keyboard.keybindings",
+   "omarchy launch editor"
   ],
   "launch": {
    "kind": "config",
@@ -1248,7 +1252,8 @@
   ],
   "sources": [
    "setup.input",
-   "omarchy launch config editor"
+   "omarchy launch config editor",
+   "omarchy launch editor"
   ],
   "launch": {
    "kind": "config",
@@ -1269,7 +1274,8 @@
   ],
   "sources": [
    "setup.typing.keyboard",
-   "omarchy setup keyboard"
+   "omarchy setup keyboard",
+   "setup.keyboard.inputs"
   ],
   "launch": {
    "kind": "exec",
@@ -1297,7 +1303,8 @@
   ],
   "sources": [
    "setup.typing.input",
-   "omarchy setup input"
+   "omarchy setup input",
+   "setup.keyboard.input-methods"
   ],
   "launch": {
    "kind": "exec",
@@ -1485,7 +1492,8 @@
   "confirmText": "Setting the default agent also starts Command Code, and installs it first if it is missing.",
   "files": [
    "~/.config/omarchy/defaults/agent"
-  ]
+  ],
+  "omarchySeries": "4.5"
  },
  {
   "id": "setup.default.agent.copilot",
@@ -1826,7 +1834,8 @@
   "confirmText": "Setting the default agent also starts Kiro CLI, and installs it first if it is missing.",
   "files": [
    "~/.config/omarchy/defaults/agent"
-  ]
+  ],
+  "omarchySeries": "4.5"
  },
  {
   "id": "setup.default.agent.mcode",
@@ -2239,7 +2248,10 @@
    "automationStatus": "handoff",
    "handoffReason": "Security enrollment, authentication or privilege-policy setup belongs to its guided administrator workflow. Control does not collect credentials or treat terminal launch as verified enrollment/policy installation."
   },
-  "icon": "fingerprint"
+  "icon": "fingerprint",
+  "requiresCommands": [
+   "omarchy-setup-security-fingerprint"
+  ]
  },
  {
   "id": "setup.security.fido2",
@@ -2375,7 +2387,8 @@
   ],
   "sources": [
    "setup.config.git",
-   "omarchy setup git"
+   "omarchy setup git",
+   "setup.git"
   ],
   "launch": {
    "kind": "terminal",
@@ -2399,7 +2412,8 @@
   ],
   "sources": [
    "setup.config.hyprland",
-   "omarchy launch config editor"
+   "omarchy launch config editor",
+   "omarchy launch editor"
   ],
   "launch": {
    "kind": "config",
@@ -2427,7 +2441,11 @@
    "command": "omarchy-setup-direct-boot",
    "automationStatus": "handoff",
    "handoffReason": "Guided installation, system maintenance or application setup. Some underlying helpers accept parameters; Control exposes the reviewed static destination, not an arbitrary administration interface or verified completion of the whole workflow."
-  }
+  },
+  "requiresCommands": [
+   "omarchy-setup-direct-boot"
+  ],
+  "omarchySeries": "4.5"
  },
  {
   "id": "setup.reset",
@@ -2443,7 +2461,8 @@
   ],
   "sources": [
    "setup.reset",
-   "omarchy setup factory reset"
+   "omarchy setup factory reset",
+   "remove.factory-reset"
   ],
   "launch": {
    "kind": "terminal",
@@ -3027,7 +3046,10 @@
    "command": "omarchy-install-chromium-google-account",
    "automationStatus": "handoff",
    "handoffReason": "Package, resource or application installation/removal is a guided lifecycle workflow. Some helpers accept noninteractive parameters; Control exposes this static destination without claiming a native package/resource plan, rollback or verified end-to-end completion."
-  }
+  },
+  "requiresCommands": [
+   "omarchy-install-chromium-google-account"
+  ]
  },
  {
   "id": "install.service.dropbox",
@@ -3221,7 +3243,10 @@
    "command": "omarchy-install-service-spotify",
    "automationStatus": "handoff",
    "handoffReason": "Package, resource or application installation/removal is a guided lifecycle workflow. Some helpers accept noninteractive parameters; Control exposes this static destination without claiming a native package/resource plan, rollback or verified end-to-end completion."
-  }
+  },
+  "requiresCommands": [
+   "omarchy-install-service-spotify"
+  ]
  },
  {
   "id": "install.service.tailscale",
@@ -6012,7 +6037,8 @@
   ],
   "sources": [
    "update.timezone",
-   "omarchy menu timezone"
+   "omarchy menu timezone",
+   "setup.region.timezone"
   ],
   "launch": {
    "kind": "exec",
@@ -6269,7 +6295,11 @@
    "handoffReason": "System, repository, firmware, package or configuration maintenance remains a guided workflow. It may accept noninteractive arguments and may replace files or require privilege; a static launch does not verify all of its effects."
   },
   "confirm": "destructive",
-  "confirmText": "Overwrite the user config for the Plymouth drive decryption and boot sequence with the Omarchy default and rebuild it."
+  "confirmText": "Overwrite the user config for the Plymouth drive decryption and boot sequence with the Omarchy default and rebuild it.",
+  "requiresCommands": [
+   "omarchy-refresh-plymouth"
+  ],
+  "omarchySeries": "4.5"
  },
  {
   "id": "update.config.tmux",
@@ -6436,6 +6466,38 @@
    "handoffReason": "System, repository, firmware, package or configuration maintenance remains a guided workflow. It may accept noninteractive arguments and may replace files or require privilege; a static launch does not verify all of its effects."
   },
   "icon": "disk"
+ },
+ {
+  "id": "update.password.combined",
+  "page": "accounts",
+  "section": "Password and sign-in",
+  "label": "Change login and disk password together",
+  "type": "action",
+  "domain": "C17",
+  "integration": "omarchy-wizard",
+  "description": "Omarchy changes the system disk password and then your login password. On an unencrypted system it changes only your login password.",
+  "keywords": [
+   "password",
+   "login",
+   "encryption"
+  ],
+  "sources": [
+   "update.password",
+   "omarchy drive password"
+  ],
+  "launch": {
+   "kind": "terminal",
+   "command": "omarchy-drive-password --login",
+   "automationStatus": "handoff",
+   "handoffReason": "System, repository, firmware, package or configuration maintenance remains a guided workflow. It may accept noninteractive arguments and may replace files or require privilege; a static launch does not verify all of its effects."
+  },
+  "icon": "disk",
+  "requiresCommands": [
+   "omarchy-drive-password"
+  ],
+  "omarchySeries": "4.6",
+  "confirm": "confirm",
+  "confirmText": "Open the Omarchy password tool to change your login password and, if encrypted, the system disk password to the same value?"
  },
  {
   "id": "update.password.user",
@@ -6637,7 +6699,13 @@
    "command": "unlock=$(omarchy-plymouth-switcher); if [[ $unlock == default ]]; then omarchy-launch-floating-terminal-with-presentation omarchy-plymouth-reset; elif [[ -n $unlock ]]; then omarchy-launch-floating-terminal-with-presentation \"omarchy-plymouth-set-by-theme $(printf %q \"$unlock\")\"; fi",
    "automationStatus": "handoff",
    "handoffReason": "Hardware recovery, GPU or boot/sleep configuration is a guided system workflow. Its prerequisite, privilege and recovery behavior is owned by the upstream helper; Control does not expose a native plan/write/readback adapter."
-  }
+  },
+  "requiresCommands": [
+   "omarchy-plymouth-switcher",
+   "omarchy-plymouth-reset",
+   "omarchy-plymouth-set-by-theme"
+  ],
+  "omarchySeries": "4.5"
  },
  {
   "id": "appearance.unlock.reset",
@@ -6659,7 +6727,11 @@
    "handoffReason": "Hardware recovery, GPU or boot/sleep configuration is a guided system workflow. Its prerequisite, privilege and recovery behavior is owned by the upstream helper; Control does not expose a native plan/write/readback adapter."
   },
   "confirm": "confirm",
-  "confirmText": "Restores the default Omarchy boot and login screens. This needs administrator access."
+  "confirmText": "Restores the default Omarchy boot and login screens. This needs administrator access.",
+  "requiresCommands": [
+   "omarchy-plymouth-reset"
+  ],
+  "omarchySeries": "4.5"
  },
  {
   "id": "install.ai.ollama",
@@ -6698,7 +6770,8 @@
   ],
   "sources": [
    "setup.config.hyprsunset",
-   "omarchy restart hyprsunset"
+   "omarchy restart hyprsunset",
+   "omarchy launch editor"
   ],
   "launch": {
    "kind": "config",
@@ -6719,7 +6792,8 @@
   ],
   "sources": [
    "setup.config.xcompose",
-   "omarchy restart xcompose"
+   "omarchy restart xcompose",
+   "omarchy launch editor"
   ],
   "launch": {
    "kind": "config",
@@ -6845,7 +6919,9 @@
   "description": "Browse and start installed apps.",
   "keywords": [
    "start menu",
-   "launcher"
+   "launcher",
+   "app grid",
+   "super alt space"
   ],
   "sources": [
    "apps"
@@ -8149,7 +8225,39 @@
    "command": "omarchy-agent-account-mode",
    "automationStatus": "handoff",
    "handoffReason": "Agent account lifecycle and rotation policy are owned by the account tools. Some helpers accept noninteractive parameters, but Control has no account/credential schema or verified account-management adapter."
-  }
+  },
+  "requiresCommands": [
+   "omarchy-agent-account-mode"
+  ],
+  "omarchySeries": "4.5"
+ },
+ {
+  "id": "panel.agents",
+  "page": "apps",
+  "section": "Accounts for AI tools",
+  "label": "Open Agents panel",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-panel",
+  "description": "Manage agents, accounts and local models in Omarchy.",
+  "keywords": [
+   "account switching",
+   "threshold",
+   "local models"
+  ],
+  "sources": [
+   "omarchy.agents"
+  ],
+  "launch": {
+   "kind": "panel",
+   "target": "omarchy.agents",
+   "verb": "toggle"
+  },
+  "requiresCaps": [
+   "shell"
+  ],
+  "omarchySeries": "4.6",
+  "icon": "external"
  },
  {
   "id": "agent.account.rename",
@@ -9056,7 +9164,11 @@
    "handoffReason": "System, repository, firmware, package or configuration maintenance remains a guided workflow. It may accept noninteractive arguments and may replace files or require privilege; a static launch does not verify all of its effects."
   },
   "confirm": "destructive",
-  "confirmText": "Restores the SDDM theme from the default."
+  "confirmText": "Restores the SDDM theme from the default.",
+  "requiresCommands": [
+   "omarchy-refresh-sddm"
+  ],
+  "omarchySeries": "4.5"
  },
  {
   "id": "refresh.config",
@@ -9309,7 +9421,8 @@
   ],
   "sources": [
    "omarchy webapp handler hey",
-   "omarchy webapp handler zoom"
+   "omarchy webapp handler zoom",
+   "omarchy launch editor"
   ],
   "launch": {
    "kind": "config",
@@ -9573,7 +9686,9 @@
    "blur",
    "shadow"
   ],
-  "sources": [],
+  "sources": [
+   "omarchy launch editor"
+  ],
   "launch": {
    "kind": "config",
    "file": "~/.config/hypr/looknfeel.lua"
@@ -9592,7 +9707,9 @@
    "startup",
    "login"
   ],
-  "sources": [],
+  "sources": [
+   "omarchy launch editor"
+  ],
   "launch": {
    "kind": "config",
    "file": "~/.config/hypr/autostart.lua"
@@ -9611,7 +9728,9 @@
    "screen share",
    "portal"
   ],
-  "sources": [],
+  "sources": [
+   "omarchy launch editor"
+  ],
   "launch": {
    "kind": "config",
    "file": "~/.config/hypr/xdph.conf"
@@ -9627,7 +9746,9 @@
   "integration": "advanced-config",
   "description": "Bar, dock, plugins, and idle settings.",
   "keywords": [],
-  "sources": [],
+  "sources": [
+   "omarchy launch editor"
+  ],
   "launch": {
    "kind": "config",
    "file": "~/.config/omarchy/shell.json"
@@ -9645,7 +9766,9 @@
   "keywords": [
    "style"
   ],
-  "sources": [],
+  "sources": [
+   "omarchy launch editor"
+  ],
   "launch": {
    "kind": "config",
    "file": "~/.config/omarchy/shell.toml"
@@ -9663,7 +9786,9 @@
   "keywords": [
    "custom menu"
   ],
-  "sources": [],
+  "sources": [
+   "omarchy launch editor"
+  ],
   "launch": {
    "kind": "config",
    "file": "~/.config/omarchy/extensions/omarchy-menu.jsonc"
@@ -9681,7 +9806,9 @@
   "keywords": [
    "terminal"
   ],
-  "sources": [],
+  "sources": [
+   "omarchy launch editor"
+  ],
   "launch": {
    "kind": "config",
    "file": "~/.config/alacritty/alacritty.toml"
@@ -9699,7 +9826,9 @@
   "keywords": [
    "terminal"
   ],
-  "sources": [],
+  "sources": [
+   "omarchy launch editor"
+  ],
   "launch": {
    "kind": "config",
    "file": "~/.config/foot/foot.ini"
@@ -9717,7 +9846,9 @@
   "keywords": [
    "terminal"
   ],
-  "sources": [],
+  "sources": [
+   "omarchy launch editor"
+  ],
   "launch": {
    "kind": "config",
    "file": "~/.config/ghostty/config"
@@ -9735,7 +9866,9 @@
   "keywords": [
    "terminal"
   ],
-  "sources": [],
+  "sources": [
+   "omarchy launch editor"
+  ],
   "launch": {
    "kind": "config",
    "file": "~/.config/kitty/kitty.conf"
@@ -9751,7 +9884,9 @@
   "integration": "advanced-config",
   "description": "",
   "keywords": [],
-  "sources": [],
+  "sources": [
+   "omarchy launch editor"
+  ],
   "launch": {
    "kind": "config",
    "file": "~/.config/tmux/tmux.conf"
@@ -9767,7 +9902,9 @@
   "integration": "advanced-config",
   "description": "",
   "keywords": [],
-  "sources": [],
+  "sources": [
+   "omarchy launch editor"
+  ],
   "launch": {
    "kind": "config",
    "file": "~/.config/git/config"
@@ -9785,7 +9922,9 @@
   "keywords": [
    "open with"
   ],
-  "sources": [],
+  "sources": [
+   "omarchy launch editor"
+  ],
   "launch": {
    "kind": "config",
    "file": "~/.config/mimeapps.list"
@@ -9803,7 +9942,9 @@
   "keywords": [
    "environment variables"
   ],
-  "sources": [],
+  "sources": [
+   "omarchy launch editor"
+  ],
   "launch": {
    "kind": "config",
    "file": "~/.config/uwsm/env"

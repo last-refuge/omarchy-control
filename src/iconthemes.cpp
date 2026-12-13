@@ -16,6 +16,7 @@
 #include <dirent.h>
 #include <sys/stat.h>
 
+#include "compat.h"
 #include "fileops.h"
 
 namespace {
@@ -368,6 +369,10 @@ QList<IconPack::Directory> directoriesFor(const IconPack &pack, int size) {
 }
 
 QString desktopDefault(const Env &env) {
+    // 4.6 uses Adwaita for GTK regardless of the separately selected launcher
+    // icon set. A leftover icons.theme from 4.5 must not override that policy.
+    if (Compat(env).matches46("omarchy-theme-set-gnome"))
+        return QStringLiteral("Adwaita");
     QByteArray contents;
     if (FileOps::readFile(env.stateHome + "/omarchy/current/theme/icons.theme", &contents)) {
         const QString id = QString::fromUtf8(contents).trimmed();

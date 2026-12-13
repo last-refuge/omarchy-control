@@ -41,6 +41,8 @@ class DisplayProvider : public QObject {
     Q_PROPERTY(QString selected READ selected WRITE select NOTIFY changed)
     Q_PROPERTY(QString focusedOutput READ focusedOutput NOTIFY changed)
     Q_PROPERTY(bool savedLayout READ savedLayout NOTIFY changed)
+    Q_PROPERTY(bool physicalLayout READ physicalLayout NOTIFY changed)
+    Q_PROPERTY(QString layoutConflict READ layoutConflict NOTIFY changed)
     Q_PROPERTY(QVariantList staged READ staged NOTIFY changed)
     Q_PROPERTY(bool dirty READ dirty NOTIFY changed)
     Q_PROPERTY(QString stageProblem READ stageProblem NOTIFY changed)
@@ -62,6 +64,8 @@ public:
     QString selected() const { return m_selected; }
     QString focusedOutput() const { return m_focused; }
     bool savedLayout() const { return m_savedLayout; }
+    bool physicalLayout() const { return m_physicalLayout; }
+    QString layoutConflict() const { return m_layoutConflict; }
     QVariantList staged() const { return m_staged; }
     bool dirty() const { return m_dirty; }
     QString stageProblem() const;
@@ -156,6 +160,8 @@ private:
     QString m_focused;
     bool m_dirty = false;
     bool m_savedLayout = false;
+    bool m_physicalLayout = false;
+    QString m_layoutConflict;
     QVariantMap m_outcome;
     QString m_status = "loading";
     QString m_versionStatus = "not_requested", m_monitorError, m_versionError;

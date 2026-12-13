@@ -13,6 +13,7 @@ Toggles toggles(const Env &env) {
     Toggles t;
     t.windows = QFileInfo::exists(dir + "window-glassy.lua");
     t.bar = QFileInfo::exists(dir + "bar-glassy.lua");
+    t.dock = QFileInfo::exists(dir + "dock-glassy.lua");
     t.noAnimations = QFileInfo::exists(dir + "no-animations.lua");
     return t;
 }
@@ -44,6 +45,8 @@ QString status(const Toggles &toggles, bool enabled) {
         return QStringLiteral("off");
     if (toggles.windows)
         return QStringLiteral("windows");
+    if (toggles.dock)
+        return toggles.bar ? QStringLiteral("bar-dock") : QStringLiteral("dock");
     if (toggles.bar)
         return QStringLiteral("bar");
     return QStringLiteral("on");
@@ -52,11 +55,13 @@ QString status(const Toggles &toggles, bool enabled) {
 QString statusReason(const Toggles &toggles, bool enabled) {
     if (enabled && toggles.windows && toggles.noAnimations)
         return QCoreApplication::translate("Blur", "With Animations and blur off, Glassy windows still keep their blur.");
+    if (!enabled && toggles.dock && toggles.noAnimations)
+        return QCoreApplication::translate("Blur", "With Animations and blur off, Glassy backgrounds are not blurred.");
     if (!enabled && toggles.bar && toggles.noAnimations)
         return QCoreApplication::translate("Blur", "With Animations and blur off, the Glassy bar is not blurred.");
     if (!enabled)
         return QCoreApplication::translate("Blur", "Blur shows behind Glassy windows or a Glassy bar. Choose Glassy for Window transparency, or for Bar background on the Desktop page. Choices made here apply when it comes on.");
-    if (!toggles.windows && !toggles.bar)
+    if (!toggles.windows && !toggles.bar && !toggles.dock)
         return QCoreApplication::translate("Blur", "Your own Hyprland config turns blur on.");
     return {};
 }

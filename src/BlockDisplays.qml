@@ -14,6 +14,7 @@ ColumnLayout {
     readonly property int count: displays.monitors.length
     readonly property bool multi: count > 1
     readonly property bool unlocked: displays.editingUnlocked
+    readonly property bool conflict: !!displays.layoutConflict
     readonly property bool checking: displays.checkState === "running"
     readonly property bool canEdit: unlocked && !displays.busy
     readonly property bool narrow: width < theme.fontSize * 50
@@ -60,11 +61,20 @@ ColumnLayout {
         Layout.fillWidth: true
         title: qsTr("Arrangement")
         AppText {
-            visible: root.count > 0
+            visible: root.count > 0 && (!displays.physicalLayout || !root.narrow)
             height: Math.round(theme.fontSize * 2)
             text: qsTr("%n display(s) connected", "", root.count)
             secondary: true
             scale_: 0.95
+        }
+        AppButton {
+            objectName: "openDisplayPanel"
+            visible: displays.physicalLayout
+            enabled: !displays.busy
+            style: "link"
+            text: qsTr("Open panel")
+            iconName: "external"
+            onClicked: win.activate(backend.entry("panel.monitor"))
         }
     }
     AppText {
@@ -104,7 +114,8 @@ ColumnLayout {
                     font.weight: Font.Medium
                     scale_: notice.compact ? 1 : 1.07
                     Accessible.role: Accessible.StaticText
-                    text: root.checking ? qsTr("Running the recovery check")
+                    text: root.conflict ? qsTr("Arrangement paused")
+                        : root.checking ? qsTr("Running the recovery check")
                         : root.checkFailed ? (root.outcome.scope === "check" ? root.outcome.title : qsTr("The recovery check failed"))
                         : root.unlocked ? qsTr("Safety check passed")
                         : qsTr("Unlock display arrangement")
@@ -114,7 +125,8 @@ ColumnLayout {
                     wrapMode: Text.Wrap
                     secondary: true
                     scale_: 0.93
-                    text: root.checking ? (displays.previewSeconds > 0
+                    text: root.conflict ? displays.layoutConflict
+                        : root.checking ? (displays.previewSeconds > 0
                                            ? qsTr("One display moves a few pixels, then the safety timer has to put it back. %n second(s) left.", "", displays.previewSeconds)
                                            : qsTr("Confirming that the display is back where it was…"))
                         : root.checkFailed ? (root.outcome.scope === "check" ? root.outcome.detail : displays.lastCheck.reason || "")
@@ -143,7 +155,7 @@ ColumnLayout {
             }
             AppButton {
                 objectName: "runCheckButton"
-                visible: !root.unlocked
+                visible: !root.unlocked && !root.conflict
                 Layout.alignment: Qt.AlignVCenter
                 style: "primary"
                 enabled: !displays.busy
@@ -513,6 +525,7 @@ ColumnLayout {
                     }
                     AppSwitch {
                         objectName: "inspectorEnabled"
+                        visible: !displays.physicalLayout
                         Layout.alignment: Qt.AlignTop
                         label: inspector.row ? qsTr("Use %1").arg(inspector.row.output) : ""
                         on: !!inspector.row && inspector.row.enabled
@@ -527,7 +540,8 @@ ColumnLayout {
                     Layout.topMargin: 10
                     wrapMode: Text.Wrap
                     secondary: true
-                    text: inspector.row ? (root.unlocked ? qsTr("%1 is off. Turn it on to place it in the layout.").arg(inspector.row.output)
+                    text: root.conflict ? qsTr("Use the display panel to manage this output.")
+                        : inspector.row ? (root.unlocked ? qsTr("%1 is off. Turn it on to place it in the layout.").arg(inspector.row.output)
                                                          : qsTr("%1 is off. Run the recovery check to turn it back on here.").arg(inspector.row.output)) : ""
                 }
 
@@ -697,7 +711,9 @@ ColumnLayout {
                         color: problem ? theme.dangerText : theme.muted
                         text: changes.mode === "preview" ? (displays.previewCanKeep ? qsTr("The previous layout comes back in %n second(s) unless you keep this one.", "", displays.previewSeconds)
                             : displays.previewState === "keeping" ? qsTr("Saving the confirmed layout…") : qsTr("Restoration could not be confirmed. Inspect your displays or retry Restore."))
-                            : problem ? displays.stageProblem : qsTr("Unconfirmed changes restore automatically.")
+                            : problem ? displays.stageProblem : displays.physicalLayout
+                            ? qsTr("Keep saves these settings to each physical display’s Omarchy record.")
+                            : qsTr("Unconfirmed changes restore automatically.")
                     }
                 }
             }
@@ -715,7 +731,10 @@ ColumnLayout {
                     style: "primary"
                     text: qsTr("Preview layout")
                     enabled: root.canEdit && displays.stageProblem.length === 0
-                    onClicked: win.withOwnership(function () { displays.previewStaged() })
+                    onClicked: {
+                        if (displays.physicalLayout) displays.previewStaged()
+                        else win.withOwnership(function () { displays.previewStaged() })
+                    }
                 }
                 AppButton {
                     visible: changes.mode === "preview"

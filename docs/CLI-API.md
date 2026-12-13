@@ -302,14 +302,16 @@ readings, then runs the reviewed Omarchy debug helper in non-sudo print mode
 with a 30-second timeout and 1 MiB limits for each output stream. Stdout and stderr go into a local report with
 available versions, capabilities and recent history. Nothing is uploaded.
 
-The stock [Omarchy 4.5 helper](https://github.com/omacom/omarchy/blob/v4.5.0/bin/omarchy-debug)
-writes a raw shared `/tmp/omarchy-debug.log` even in print mode. Control checks the
-installed helper fingerprint and requires the reviewed log-destination binding.
-It runs a temporary private copy with only that binding redirected to private
-staging, caps child file sizes at 2 MiB, disables core dumps, and removes staging
-after completion or cancellation. The installed helper and shared log stay
-untouched. Changed or unrecognized helpers are refused by compatibility/isolation
-guards; the reviewed helper fingerprint is recorded in the compatibility catalog.
+The [Omarchy 4.5 helper](https://github.com/omacom/omarchy/blob/v4.5.0/bin/omarchy-debug)
+writes a raw shared `/tmp/omarchy-debug.log` even in print mode. The
+[4.6 helper](https://github.com/omacom/omarchy/blob/v4.6.1/bin/omarchy-debug)
+stages a temporary file and publishes a second copy to that shared path.
+Control checks the installed helper fingerprint, redirects the raw log to
+private staging and removes both the 4.6 publication block and the interactive
+menu with its upload option from the private copy. Local compatibility overrides
+cannot approve new collectors. It caps child file sizes at 2 MiB, disables
+core dumps and removes staging after completion or cancellation. The installed
+helper and shared log stay untouched.
 
 The shared collector reserves a unique file under Control's XDG state
 `omarchy-control/exports` directory. Directories are private (0700), reports are
@@ -450,6 +452,14 @@ history undo is unavailable; file backups and failure rollback are distinct
 from a supported `undo` command.
 
 ## Shell plugins, bar instances and dock pins
+
+Use `describe <id> --live --json --api-version 1` to check the current host.
+The catalog reports `requirements.omarchySeries` for version-specific entries.
+On 4.5 use `desktop.dock.autohide`. On 4.6 use `desktop.dock.visibility`
+(`always`, `first-app`, `hidden`, `off`) and `desktop.dock.background`
+(`auto`, `glassy`, `none`). The stock helper interprets old autohide and
+backdrop values. Profile restore blocks values from the other series.
+Both versions expose `desktop.dock.position` and the pin operations below.
 
 ```sh
 omarchy-control plugin list
