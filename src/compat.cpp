@@ -4,14 +4,30 @@
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <QRegularExpression>
 
 #include "fileops.h"
+
+// Distinguish the command family (also used to choose read-only UI on future
+// patches) from the releases reviewed here. Arch may append a package revision.
+bool Compat::isOmarchy46(const QString &version) {
+    static const QRegularExpression pattern(QStringLiteral(R"(\A4\.6\.(?:0|[1-9][0-9]*)(?:-[0-9]+(?:\.[0-9]+)?)?\z)"));
+    return pattern.match(version).hasMatch();
+}
+
+bool Compat::supportsOmarchy(const QString &version) {
+    static const QRegularExpression pattern(QStringLiteral(R"(\A4\.(?:5\.(?:0|[1-9][0-9]*)|6\.[01])(?:-[0-9]+(?:\.[0-9]+)?)?\z)"));
+    return pattern.match(version).hasMatch();
+}
+
+QString Compat::supportedVersions() {
+    return QStringLiteral("4.5.x, 4.6.0, 4.6.1");
+}
 
 Compat::Compat(const Env &env, const QString &directory) : m_env(env) {
     QFile file(directory + "/compat.json");
     if (file.open(QIODevice::ReadOnly)) {
         const auto root = QJsonDocument::fromJson(file.readAll()).object();
-        m_baselineOmarchy = root.value("omarchy").toString();
         m_baselineHyprland = root.value("hyprland").toString();
         // Usually one command; a setting that relies on how several behave together lists
         // them. Profile adapters that are not settings are pinned the same way.
@@ -32,6 +48,14 @@ Compat::Compat(const Env &env, const QString &directory) : m_env(env) {
         const auto commands = root.value("commands").toObject();
         for (auto it = commands.begin(); it != commands.end(); ++it)
             m_reviewed.insert(it.key(), it.value().toString());
+        auto loadLists = [&](const QString &field, QHash<QString, QStringList> &target) {
+            const auto entries = root.value(field).toObject();
+            for (auto it = entries.begin(); it != entries.end(); ++it)
+                for (const auto &item : it.value().toArray())
+                    target[it.key()].append(item.toString());
+        };
+        loadLists("reviewed46", m_reviewed46);
+        loadLists("delegates46", m_delegates46);
     }
     loadAccepted();
 }
@@ -59,8 +83,45 @@ bool Compat::isAccepted(const QString &key, const QString &value) const {
     return m_accepted.value(key) == value;
 }
 
+bool Compat::matches46(const QString &binary) const {
+    const QString hash = currentHash(binary);
+    return !hash.isEmpty() && m_reviewed46.value(binary).contains(hash);
+}
+
+// Private helper copies must use the very bytes reviewed here, even when the
+// user accepted a different command for routine operations.
+bool Compat::reviewedSource(const QString &binary, const QByteArray &source) const {
+    const QString hash = FileOps::fingerprintBytes(source);
+    if (m_reviewed.value(binary) == hash)
+        return true;
+    if (!m_reviewed46.value(binary).contains(hash))
+        return false;
+    for (const QString &helper : m_delegates46.value(binary))
+        if (!matches46(helper))
+            return false;
+    return true;
+}
+
+QStringList Compat::changedDependencies(const QString &binary) const {
+    const QString hash = currentHash(binary);
+    // Absent entry points are handled by capabilities. A 4.6 wrapper whose
+    // implementation is missing or replaced must never inherit the 4.5 pin.
+    if (hash.isEmpty() || m_reviewed.value(binary) == hash)
+        return {};
+    if (!matches46(binary))
+        return isAccepted(binary, hash) ? QStringList{} : QStringList{binary};
+    QStringList changed;
+    for (const QString &helper : m_delegates46.value(binary)) {
+        const QString actual = currentHash(helper);
+        if (actual.isEmpty() || (!matches46(helper) && !isAccepted(helper, actual)))
+            changed.append(helper);
+    }
+    return changed;
+}
+
 bool Compat::hyprlandDiffers(const QString &version) const {
-    return !version.isEmpty() && !version.startsWith(m_baselineHyprland) && !isAccepted("hyprland", version);
+    return !version.isEmpty() && version != m_baselineHyprland && !version.startsWith(m_baselineHyprland + ".")
+        && !isAccepted("hyprland", version);
 }
 
 QString Compat::changedFor(const CatalogEntry &entry, const QString &hyprlandVersion) const {
@@ -75,10 +136,9 @@ QString Compat::changedForKey(const QString &key) const {
     if (!m_env.enforceCompat)
         return {};
     for (const QString &binary : m_settingToBinaries.value(key)) {
-        const QString hash = currentHash(binary);
-        // A missing command is an availability problem, reported as such elsewhere.
-        if (!hash.isEmpty() && hash != m_reviewed.value(binary) && !isAccepted(binary, hash))
-            return binary;
+        const QStringList changed = changedDependencies(binary);
+        if (!changed.isEmpty())
+            return changed.first();
     }
     return {};
 }
@@ -89,11 +149,9 @@ QStringList Compat::changedCommands(const QString &hyprlandVersion) const {
         return changed;
     if (hyprlandDiffers(hyprlandVersion))
         changed << QStringLiteral("Hyprland %1").arg(hyprlandVersion);
-    for (auto it = m_reviewed.constBegin(); it != m_reviewed.constEnd(); ++it) {
-        const QString hash = currentHash(it.key());
-        if (!hash.isEmpty() && hash != it.value() && !isAccepted(it.key(), hash))
-            changed << it.key();
-    }
+    for (auto it = m_reviewed.constBegin(); it != m_reviewed.constEnd(); ++it)
+        changed << changedDependencies(it.key());
+    changed.removeDuplicates();
     changed.sort();
     return changed;
 }
@@ -102,10 +160,10 @@ void Compat::acceptAll(const QString &hyprlandVersion) {
     QJsonObject object;
     for (auto it = m_accepted.constBegin(); it != m_accepted.constEnd(); ++it)
         object.insert(it.key(), it.value());
-    for (auto it = m_reviewed.constBegin(); it != m_reviewed.constEnd(); ++it) {
-        const QString hash = currentHash(it.key());
-        if (!hash.isEmpty() && hash != it.value())
-            object.insert(it.key(), hash);
+    for (const QString &binary : changedCommands({})) {
+        const QString hash = currentHash(binary);
+        if (!hash.isEmpty())
+            object.insert(binary, hash);
     }
     if (!hyprlandVersion.isEmpty())
         object.insert("hyprland", hyprlandVersion);
@@ -114,5 +172,5 @@ void Compat::acceptAll(const QString &hyprlandVersion) {
 }
 
 QString Compat::baseline() const {
-    return QStringLiteral("Omarchy %1, Hyprland %2").arg(m_baselineOmarchy, m_baselineHyprland);
+    return QStringLiteral("Omarchy %1, Hyprland %2").arg(supportedVersions(), m_baselineHyprland);
 }

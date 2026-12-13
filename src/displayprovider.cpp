@@ -157,6 +157,7 @@ QVariantMap DisplayProvider::snapshot() const {
         {"versionStatus", m_versionStatus}, {"versionError", m_versionError}, {"monitors", m_status == "ok" ? QVariant(m_monitors) : QVariant()},
         {"hyprlandVersion", m_versionStatus == "ok" ? QVariant(m_hyprlandVersion) : QVariant()}, {"recoveryCheck", lastCheck()},
         {"editingUnlocked", editingUnlocked()}, {"savedLayout", m_savedLayout}, {"generation", m_refreshGeneration},
+        {"physicalLayout", m_physicalLayout}, {"layoutConflict", m_layoutConflict},
         {"verificationScope", "Hyprland-reported-output-state"}, {"physicalAppearanceVerified", false}};
 }
 
@@ -320,6 +321,9 @@ void DisplayProvider::rebuildStage() {
 
 void DisplayProvider::setMonitors(const QVariantList &monitors) {
     m_monitors = monitors;
+    const Env &env = m_runner->env();
+    m_physicalLayout = DisplayPreview::physicalStore(env);
+    m_layoutConflict = m_physicalLayout && !monitors.isEmpty() ? DisplayPreview::planSettings(env, monitors, monitors) : QString();
     QStringList present;
     QString focused, firstEnabled;
     for (const auto &monitor : monitors) {
@@ -465,6 +469,12 @@ QVariantMap DisplayProvider::selectedScale() const {
     } else if (!row.value("enabled").toBool()) {
         route = "off";
         reason = tr("%1 is off.").arg(m_selected);
+    } else if (!m_layoutConflict.isEmpty()) {
+        route = "locked";
+        reason = m_layoutConflict;
+    } else if (m_physicalLayout) {
+        route = unlocked ? "stage" : "locked";
+        if (!unlocked) reason = tr("Run the recovery check under Arrangement to preview scale changes.");
     } else if (m_dirty) {
         // Once a layout is being staged, a scale belongs with it.
         route = unlocked ? "stage" : "locked";
@@ -523,7 +533,7 @@ QString DisplayProvider::recoveryCheckPath() const {
 }
 
 bool DisplayProvider::editingUnlocked() const {
-    if (m_status != QLatin1String("ok") || m_versionStatus != QLatin1String("ok")) return false;
+    if (m_status != QLatin1String("ok") || m_versionStatus != QLatin1String("ok") || !m_layoutConflict.isEmpty()) return false;
     QByteArray contents;
     if (!FileOps::readFile(recoveryCheckPath(), &contents))
         return false;
@@ -557,7 +567,8 @@ void DisplayProvider::refresh() {
             return;
         }
         HyprModule module(m_runner->env());
-        m_savedLayout = module.load() && !module.monitors().isEmpty();
+        m_savedLayout = (module.load() && !module.monitors().isEmpty())
+            || (DisplayPreview::physicalStore(m_runner->env()) && QFileInfo(DisplayPreview::settingsPath(m_runner->env())).size() > 0);
         setMonitors(rows);
         m_status = "ok";
         emit changed();
@@ -628,6 +639,8 @@ QString DisplayProvider::validateLayout(const QVariantList &layout) const {
     }
     if (!anyEnabled)
         return tr("At least one display must stay on.");
+    if (m_physicalLayout)
+        return DisplayPreview::planSettings(m_runner->env(), m_monitors, layout);
     return {};
 }
 
@@ -734,12 +747,27 @@ void DisplayProvider::startPreview(const QVariantList &layout, int seconds, bool
     HyprModule beforeModule(m_runner->env());
     m_startFingerprints = {{beforeModule.path(), FileOps::fingerprint(beforeModule.path())}, {beforeModule.hyprlandPath(), FileOps::fingerprint(beforeModule.hyprlandPath())}};
     if (!isCheck) {
+        const auto &env = m_runner->env();
+        if (m_physicalLayout != DisplayPreview::physicalStore(env)) {
+            failStart(tr("Display configuration changed. Refresh your displays before previewing."), false);
+            return;
+        }
+        if (m_physicalLayout) {
+            const QString conflict = DisplayPreview::planSettings(env, m_monitors, layout);
+            if (!conflict.isEmpty()) { failStart(conflict, false); return; }
+            for (const auto &path : {DisplayPreview::settingsPath(env), DisplayPreview::workspacePath(env), env.configHome + "/hypr/monitors.lua"})
+                m_startFingerprints.insert(path, FileOps::fingerprint(path));
+        }
         m_previewToken = token;
         QJsonObject fingerprints; for (auto it = m_startFingerprints.begin(); it != m_startFingerprints.end(); ++it) fingerprints[it.key()] = it.value();
         m_receipt = {{"schema", 1}, {"token", token}, {"phase", "arming"}, {"session", m_runner->env().process.value("HYPRLAND_INSTANCE_SIGNATURE")},
             {"hyprland", m_hyprlandVersion}, {"deadline", double(QDateTime::currentMSecsSinceEpoch() + seconds * 1000LL)},
             {"original", QJsonArray::fromVariantList(m_monitors)}, {"layout", QJsonArray::fromVariantList(layout)}, {"fingerprints", fingerprints},
             {"verificationScope", "reported-output-geometry-and-owned-configuration"}, {"physicalAppearanceVerified", false}};
+        if (m_physicalLayout) {
+            m_receipt["physicalLayout"] = true;
+            m_receipt["verificationScope"] = "reported-output-geometry-and-physical-monitor-settings";
+        }
         plan["token"] = token;
     }
     QString error;
@@ -939,6 +967,7 @@ void DisplayProvider::endPreview(const QString &how) {
 }
 
 void DisplayProvider::preview(const QVariantList &layout) {
+    if (!m_layoutConflict.isEmpty()) { emit message(m_layoutConflict, true); return; }
     if (!editingUnlocked()) {
         emit message(tr("Run the display recovery check before arranging displays here."), true);
         return;
@@ -1002,6 +1031,7 @@ void DisplayProvider::revert() {
 }
 
 void DisplayProvider::runRecoveryCheck() {
+    if (!m_layoutConflict.isEmpty()) { emit checkFinished(false, m_layoutConflict); return; }
     if (m_status != QLatin1String("ok") || m_monitors.isEmpty()) {
         emit checkFinished(false, tr("No display information is available."));
         return;
@@ -1152,7 +1182,10 @@ int DisplayProvider::runWatchdog(const Env &env, const QString &planPath) {
         receipt = DisplayPreview::load(env, token, &error);
         QVariantList rows; QByteArray version;
         const auto original = receipt.value("original").toArray().toVariantList(), layout = receipt.value("layout").toArray().toVariantList();
+        const bool physical = receipt.value("physicalLayout").toBool();
+        const auto settings = DisplayPreview::settingsPath(env), workspaces = DisplayPreview::workspacePath(env);
         kept = receipt.value("phase") == "preview" && receipt.value("deadline").toDouble() > QDateTime::currentMSecsSinceEpoch()
+            && physical == DisplayPreview::physicalStore(env)
             && readMonitors(&rows) && sameHardware(original, rows) && signatureOf(rows) == signatureOf(layout)
             && hyprctl({"-j", "version"}, &version) && QJsonDocument::fromJson(version).object().value("version") == receipt.value("hyprland");
         if (kept) {
@@ -1162,14 +1195,29 @@ int DisplayProvider::runWatchdog(const Env &env, const QString &planPath) {
             ChangeCoordinator coordinator(env);
             ChangeCoordinator::Request request; HyprModule module(env);
             request.settingId = "displays.layout"; request.label = tr("Display layout"); request.after = "custom";
-            request.files = {module.path(), module.hyprlandPath()}; request.extra = {{"displayToken", token}};
+            request.files = physical ? QStringList{settings} : QStringList{module.path(), module.hyprlandPath()};
+            request.extra = {{"displayToken", token}};
             const auto fingerprints = receipt.value("fingerprints").toObject();
-            if (fingerprints.size() != 2 || !fingerprints.contains(module.path()) || !fingerprints.contains(module.hyprlandPath())) kept = false;
+            if (fingerprints.size() != (physical ? 5 : 2) || !fingerprints.contains(module.path()) || !fingerprints.contains(module.hyprlandPath())
+                || (physical && (!fingerprints.contains(settings) || !fingerprints.contains(workspaces)
+                    || !fingerprints.contains(env.configHome + "/hypr/monitors.lua")))) kept = false;
             for (auto it = fingerprints.begin(); it != fingerprints.end(); ++it) request.expectedFingerprints.insert(it.key(), it.value().toString());
-            request.preflight = [&, original, layout](ChangeCoordinator::Done done) { QVariantList fresh; done(!QFile::exists(revertFile) && readMonitors(&fresh) && sameHardware(original, fresh) && signatureOf(fresh) == signatureOf(layout), "Outputs changed before Keep could save the layout."); };
+            request.preflight = [&, original, layout](ChangeCoordinator::Done done) {
+                QVariantList fresh;
+                if (physical) {
+                    const QString problem = DisplayPreview::planSettings(env, original, layout);
+                    if (!problem.isEmpty()) { done(false, problem); return; }
+                }
+                done(!QFile::exists(revertFile) && readMonitors(&fresh) && sameHardware(original, fresh) && signatureOf(fresh) == signatureOf(layout), "Outputs changed before Keep could save the layout.");
+            };
             request.apply = [&, layout](ChangeCoordinator::Done done) {
                 HyprModule target(env); QString problem;
                 if (QFile::exists(revertFile)) { done(false, "Restoration was requested before Keep wrote files."); return; }
+                if (physical) {
+                    const bool saved = DisplayPreview::saveSettings(env, &receipt, &problem);
+                    done(saved, problem);
+                    return;
+                }
                 if (!target.load(&problem)) { done(false, problem); return; }
                 QJsonArray rules; for (const auto &v : layout) rules.append(monitorRule(v.toMap()));
                 target.setMonitors(rules); QByteArray import;
@@ -1180,13 +1228,18 @@ int DisplayProvider::runWatchdog(const Env &env, const QString &planPath) {
                 QHash<QString, QString> written; HyprModule target(env); const auto files = receipt.value("persistence").toObject();
                 if (files.contains("module")) written[target.path()] = files.value("module").toObject().value("after").toString();
                 if (files.contains("import")) written[target.hyprlandPath()] = files.value("import").toObject().value("after").toString();
+                if (files.contains("settings")) written[settings] = files.value("settings").toObject().value("after").toString();
                 return written;
             };
             request.verify = [&, layout](ChangeCoordinator::Done done) {
                 HyprModule target(env); const auto files = receipt.value("persistence").toObject(); QVariantList fresh;
-                done(!QFile::exists(revertFile) && FileOps::fingerprint(target.path()) == files.value("module").toObject().value("after").toString()
-                    && FileOps::fingerprint(target.hyprlandPath()) == files.value("import").toObject().value("after").toString()
-                    && readMonitors(&fresh) && signatureOf(fresh) == signatureOf(layout), "The owned files and saved display layout could not both be confirmed.");
+                const bool persisted = physical
+                    ? FileOps::fingerprint(settings) == files.value("settings").toObject().value("after").toString()
+                        && FileOps::fingerprint(workspaces) == fingerprints.value(workspaces).toString()
+                    : FileOps::fingerprint(target.path()) == files.value("module").toObject().value("after").toString()
+                        && FileOps::fingerprint(target.hyprlandPath()) == files.value("import").toObject().value("after").toString();
+                done(!QFile::exists(revertFile) && persisted && readMonitors(&fresh) && sameHardware(original, fresh)
+                    && signatureOf(fresh) == signatureOf(layout), "The saved display settings and live layout could not both be confirmed.");
             };
             if (kept) {
                 QEventLoop loop; bool finished = false; Transaction transaction;
@@ -1199,6 +1252,8 @@ int DisplayProvider::runWatchdog(const Env &env, const QString &planPath) {
         if (kept) {
             receipt["phase"] = "kept";
             if (!DisplayPreview::save(env, receipt, &error)) { report("keep-unconfirmed"); return 1; }
+            // Match Omarchy's monitor-persist helper for newly launched GTK applications.
+            if (physical) hyprctl({"eval", "if o.monitor_settings and o.monitor_settings.update_gdk_scale then o.monitor_settings.update_gdk_scale() end"});
         }
     }
     if (kept) report("kept");
@@ -1253,7 +1308,9 @@ int DisplayProvider::runWatchdog(const Env &env, const QString &planPath) {
             receipt["phase"] = restored ? "reverted" : "restore_failed";
             receipt["restoreVerified"] = restored;
             receipt["persistenceRestored"] = filesRestored;
-            receipt["restoreScope"] = "original-identity-outputs-still-present-and-captured-owned-files";
+            receipt["restoreScope"] = receipt.value("physicalLayout").toBool()
+                ? "original-identity-outputs-still-present-and-captured-monitor-settings"
+                : "original-identity-outputs-still-present-and-captured-owned-files";
             if (lastResort) receipt["error"] = "A fallback output was enabled; the original layout could not be fully restored.";
             if (!DisplayPreview::save(env, receipt, &error)) { report("restore-failed"); return 1; }
         }

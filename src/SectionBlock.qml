@@ -35,6 +35,11 @@ ColumnLayout {
         return map
     }
     readonly property var shownRows: rows.filter(function (row) {
+        // Keep the inactive dock controls accessible from a saved direct link,
+        // but only show the current version's controls when browsing Desktop.
+        if (row.id.startsWith("desktop.dock.") && row.id !== focusId
+            && backend.omarchyVersion && backend.availability(row.id).kind === "version")
+            return false
         var holder = held[row.id]
         return !holder || !!disclosedBy[holder] || row.id === focusId
     })

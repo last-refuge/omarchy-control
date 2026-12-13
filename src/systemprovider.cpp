@@ -622,6 +622,35 @@ QString SystemProvider::buildDiagnostics(const QString &debugOutput, const QVari
     return ChangeCoordinator::redact(out);
 }
 
+// Even in --print mode 4.6 publishes a second copy of its raw log. Require
+// the exact reviewed block before removing it from the private helper copy.
+static QByteArray isolatedDiagnostics(QByteArray source) {
+    const QByteArray legacy = R"(LOG_FILE="/tmp/omarchy-debug.log")";
+    const QByteArray temporary = "LOG_FILE=$(mktemp /tmp/omarchy-debug.XXXXXX.log)";
+    const QByteArray publish = R"SH(if publish=$(mktemp /tmp/omarchy-debug.XXXXXX.log 2>/dev/null); then
+  cp "$LOG_FILE" "$publish" 2>/dev/null && mv -fT "$publish" /tmp/omarchy-debug.log 2>/dev/null || rm -f "$publish"
+fi
+)SH";
+    if (source.count("LOG_FILE=") != 1)
+        return {};
+    const bool modern = source.contains(temporary);
+    if (modern) {
+        if (source.count(publish) != 1)
+            return {};
+        source.replace(publish, "");
+    } else if (!source.contains(legacy) || source.contains("publish=$(mktemp")) {
+        return {};
+    }
+    source.replace(modern ? temporary : legacy, "LOG_FILE=\"${OMARCHY_CONTROL_DIAGNOSTICS_LOG:?}\"");
+    // Drop the entire interactive menu, including the network probe and upload.
+    const QByteArray menu = "\nOPTIONS=(\"View log\" \"Save in current directory\")";
+    if (const auto start = source.indexOf(menu); start >= 0)
+        source.truncate(start);
+    if (source.contains("curl ") || source.contains("logs.omarchy.org"))
+        return {};
+    return modern && source.contains("/tmp/omarchy-debug") ? QByteArray{} : source;
+}
+
 ProviderPlan SystemProvider::planDiagnostics() const {
     ProviderPlan plan;
     plan.operation = "diagnostics.export"; plan.target = m_runner->env().appStateDir + "/exports"; plan.after = "local-report";
@@ -631,11 +660,14 @@ ProviderPlan SystemProvider::planDiagnostics() const {
     if (helper.isEmpty() || env.findExecutable("bash").isEmpty() || env.findExecutable("env").isEmpty()) {
         plan.errorCode = "unavailable"; plan.error = "The Omarchy debug helper or its shell is not installed."; return plan;
     }
-    const QString changed = Compat(env).changedForKey("diagnostics.export");
-    if (!changed.isEmpty()) { plan.errorCode = "compatibility_blocked"; plan.error = "The Omarchy debug helper changed since review; private diagnostics collection is paused."; return plan; }
     QByteArray source;
-    if (QFileInfo(helper).size() > 128 * 1024 || !FileOps::readFile(helper, &source)
-        || source.count("LOG_FILE=\"/tmp/omarchy-debug.log\"") != 1) {
+    if (QFileInfo(helper).size() > 128 * 1024 || !FileOps::readFile(helper, &source)) {
+        plan.errorCode = "read_unavailable"; plan.error = "Cannot read a bounded debug helper."; return plan;
+    }
+    if (env.enforceCompat && !Compat(env).reviewedSource("omarchy-debug", source)) {
+        plan.errorCode = "compatibility_blocked"; plan.error = "The Omarchy debug helper changed since review. Private diagnostics collection is paused."; return plan;
+    }
+    if (isolatedDiagnostics(source).isEmpty()) {
         plan.errorCode = "unsupported_configuration"; plan.error = "The debug helper's raw-log destination cannot be isolated safely."; return plan;
     }
     for (const QString &path : {m_runner->env().appStateDir, plan.target}) {
@@ -649,7 +681,7 @@ ProviderPlan SystemProvider::planDiagnostics() const {
                     {"debugArgv", QJsonArray{"bash", "<private-helper-copy>", "--no-sudo", "--print"}}, {"timeoutMs", 30000},
                     {"maxOutputBytes", 1024 * 1024}, {"rawLogMaxBytes", 2 * 1024 * 1024}};
     plan.effects << "Writes one private local report containing available versions, capability readings, recent history and bounded Omarchy debug output. Nothing is uploaded or run with sudo."
-                 << "Runs a fingerprint-checked private copy of the helper with only its raw-log destination relocated. The shared /tmp/omarchy-debug.log is not used. Private staging is removed after collection."
+                 << "Runs a fingerprint-checked private helper with its raw log redirected and shared publication disabled. Private staging is removed after collection."
                  << "Common credentials are redacted heuristically. Review a report before sharing it. A failed or truncated debug collection can still produce an explicitly incomplete report. No settings transaction or history undo is created.";
     plan.ok = true;
     return plan;
@@ -669,9 +701,9 @@ QString SystemProvider::collectDiagnostics(std::function<void(QJsonObject)> done
         || FileOps::fingerprintBytes(source) != plan.details.value("sourceFingerprint").toString()) {
         done({{"ok", false}, {"code", "read_unavailable"}, {"message", "The reviewed debug helper changed or private staging could not be created."}, {"reportSaved", false}}); return {};
     }
-    source.replace("LOG_FILE=\"/tmp/omarchy-debug.log\"", "LOG_FILE=\"${OMARCHY_CONTROL_DIAGNOSTICS_LOG:?}\"");
+    source = isolatedDiagnostics(source);
     const QString privateHelper = staging->path() + "/helper.sh";
-    if (!FileOps::atomicWrite(privateHelper, source, &stagingError, 0600)) {
+    if (source.isEmpty() || !FileOps::atomicWrite(privateHelper, source, &stagingError, 0600)) {
         done({{"ok", false}, {"code", "write_unavailable"}, {"message", stagingError}, {"reportSaved", false}}); return {};
     }
     auto file = std::make_shared<QTemporaryFile>(directory + "/diagnostics-" + QDateTime::currentDateTimeUtc().toString("yyyyMMdd-HHmmss-zzz") + "-XXXXXX.txt");

@@ -1,8 +1,8 @@
 {
-    "claimedCommands": 301,
+    "claimedCommands": 302,
     "claimedMenu": 356,
-    "entries": 516,
-    "excludedCommands": 132,
+    "entries": 520,
+    "excludedCommands": 131,
     "excludedMenu": 0,
     "exclusions": {
         "commands": [
@@ -440,7 +440,7 @@
                 "omarchy theme list",
                 "appearance.theme"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "apply, read back, and undo with real Omarchy scripts and real Hyprland in an isolated nested session, 2026-11-06 (tools/nested-check.py)",
             "write_or_launch_method": "cmd"
         },
@@ -467,7 +467,7 @@
                 "omarchy theme bg next",
                 "appearance.background"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "apply, read back, and undo with real Omarchy scripts and real Hyprland in an isolated nested session, 2026-11-06 (tools/nested-check.py)",
             "write_or_launch_method": "cmd"
         },
@@ -493,7 +493,7 @@
                 "omarchy theme bg intro",
                 "appearance.background.intro"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "fixture-tests",
             "write_or_launch_method": "cmd"
         },
@@ -527,7 +527,7 @@
                 "omarchy-theme-set-gnome",
                 "appearance.icons"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "fixture-tests; live read ok 2026-11-06 (Omarchy 4.5.0-3)",
             "write_or_launch_method": "icons"
         },
@@ -558,7 +558,7 @@
                 "~/.icons/omarchy-control",
                 "shell/services/AppLibrary.qml"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "fixture-tests",
             "write_or_launch_method": "json"
         },
@@ -584,7 +584,7 @@
                 "omarchy font list",
                 "appearance.font"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "apply, read back, and undo with real Omarchy scripts and real Hyprland in an isolated nested session, 2026-11-06 (tools/nested-check.py)",
             "write_or_launch_method": "cmd"
         },
@@ -609,7 +609,7 @@
             "source_references": [
                 "omarchy font cjk"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "apply, read back, and undo with real Omarchy scripts and real Hyprland in an isolated nested session, 2026-11-06 (tools/nested-check.py)",
             "write_or_launch_method": "cmd"
         },
@@ -638,7 +638,7 @@
             "source_references": [
                 "omarchy display text size"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "apply, read back, and undo with real Omarchy scripts and real Hyprland in an isolated nested session, 2026-11-06 (tools/nested-check.py)",
             "write_or_launch_method": "cmd"
         },
@@ -664,7 +664,7 @@
                 "omarchy hyprland corners",
                 "appearance.windows.corners*"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "apply, read back, and undo with real Omarchy scripts and real Hyprland in an isolated nested session, 2026-11-06 (tools/nested-check.py)",
             "write_or_launch_method": "cmd"
         },
@@ -691,7 +691,7 @@
                 "omarchy hyprland window transparency",
                 "appearance.windows.transparency*"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "apply, read back, and undo with real Omarchy scripts and real Hyprland in an isolated nested session, 2026-11-06 (tools/nested-check.py)",
             "write_or_launch_method": "cmd"
         },
@@ -716,7 +716,7 @@
                 "omarchy hyprland window gaps toggle",
                 "appearance.windows.gaps-*"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "apply, read back, and undo with real Omarchy scripts and real Hyprland in an isolated nested session, 2026-11-06 (tools/nested-check.py)",
             "write_or_launch_method": "cmd"
         },
@@ -741,7 +741,7 @@
                 "omarchy hyprland window single square aspect toggle",
                 "appearance.windows.one-window-ratio-*"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "apply, read back, and undo with real Omarchy scripts and real Hyprland in an isolated nested session, 2026-11-06 (tools/nested-check.py)",
             "write_or_launch_method": "cmd"
         },
@@ -768,7 +768,7 @@
                 "omarchy toggle animations",
                 "appearance.animations-*"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "apply, read back, and undo with real Omarchy scripts and real Hyprland in an isolated nested session, 2026-11-06 (tools/nested-check.py)",
             "write_or_launch_method": "cmd"
         },
@@ -790,7 +790,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "apply, read back, and undo with real Omarchy scripts and real Hyprland in an isolated nested session, 2026-11-06 (tools/nested-check.py)",
             "write_or_launch_method": "hypr"
         },
@@ -812,7 +812,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "apply, read back, and undo with real Omarchy scripts and real Hyprland in an isolated nested session, 2026-11-06 (tools/nested-check.py)",
             "write_or_launch_method": "hypr"
         },
@@ -834,7 +834,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "apply, read back, and undo with real Omarchy scripts and real Hyprland in an isolated nested session, 2026-11-06 (tools/nested-check.py)",
             "write_or_launch_method": "hypr"
         },
@@ -857,7 +857,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "apply, read back, and undo with real Omarchy scripts and real Hyprland in an isolated nested session, 2026-11-06 (tools/nested-check.py)",
             "write_or_launch_method": "hypr"
         },
@@ -878,7 +878,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "apply, read back, and undo with real Omarchy scripts and real Hyprland in an isolated nested session, 2026-11-06 (tools/nested-check.py)",
             "write_or_launch_method": "hypr"
         },
@@ -907,7 +907,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "fixture-tests",
             "write_or_launch_method": "none"
         },
@@ -933,7 +933,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "apply, read back, and undo with real Omarchy scripts and real Hyprland in an isolated nested session, 2026-11-09 (tools/nested-check.py)",
             "write_or_launch_method": "hypr"
         },
@@ -956,7 +956,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "apply, read back, and undo with real Omarchy scripts and real Hyprland in an isolated nested session, 2026-11-09 (tools/nested-check.py)",
             "write_or_launch_method": "hypr"
         },
@@ -979,7 +979,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "apply, read back, and undo with real Omarchy scripts and real Hyprland in an isolated nested session, 2026-11-09 (tools/nested-check.py)",
             "write_or_launch_method": "hypr"
         },
@@ -1003,7 +1003,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "apply, read back, and undo with real Omarchy scripts and real Hyprland in an isolated nested session, 2026-11-09 (tools/nested-check.py)",
             "write_or_launch_method": "hypr"
         },
@@ -1025,7 +1025,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "apply, read back, and undo with real Omarchy scripts and real Hyprland in an isolated nested session, 2026-11-09 (tools/nested-check.py)",
             "write_or_launch_method": "hypr"
         },
@@ -1049,7 +1049,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "apply, read back, and undo with real Omarchy scripts and real Hyprland in an isolated nested session, 2026-11-09 (tools/nested-check.py)",
             "write_or_launch_method": "hypr"
         },
@@ -1073,7 +1073,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "apply, read back, and undo with real Omarchy scripts and real Hyprland in an isolated nested session, 2026-11-09 (tools/nested-check.py)",
             "write_or_launch_method": "hypr"
         },
@@ -1096,7 +1096,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "apply, read back, and undo with real Omarchy scripts and real Hyprland in an isolated nested session, 2026-11-09 (tools/nested-check.py)",
             "write_or_launch_method": "hypr"
         },
@@ -1119,7 +1119,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "apply, read back, and undo with real Omarchy scripts and real Hyprland in an isolated nested session, 2026-11-09 (tools/nested-check.py)",
             "write_or_launch_method": "hypr"
         },
@@ -1142,7 +1142,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "apply, read back, and undo with real Omarchy scripts and real Hyprland in an isolated nested session, 2026-11-09 (tools/nested-check.py)",
             "write_or_launch_method": "hypr"
         },
@@ -1196,7 +1196,7 @@
                 "appearance.top-bar.hide",
                 "appearance.top-bar.show"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "apply, read back, and undo with real Omarchy scripts and real Hyprland in an isolated nested session, 2026-11-06 (tools/nested-check.py)",
             "write_or_launch_method": "cmd"
         },
@@ -1219,7 +1219,7 @@
                 "omarchy bar",
                 "appearance.top-bar.position*"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "apply, read back, and undo with real Omarchy scripts and real Hyprland in an isolated nested session, 2026-11-06 (tools/nested-check.py)",
             "write_or_launch_method": "cmd"
         },
@@ -1242,7 +1242,7 @@
             "source_references": [
                 "appearance.top-bar.background*"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "apply, read back, and undo with real Omarchy scripts and real Hyprland in an isolated nested session, 2026-11-06 (tools/nested-check.py)",
             "write_or_launch_method": "cmd"
         },
@@ -1273,7 +1273,7 @@
                 "appearance.top-bar.indicators.clock.week",
                 "appearance.top-bar.indicators.clock.iso"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "apply, read back, and undo with real Omarchy scripts and real Hyprland in an isolated nested session, 2026-11-06 (tools/nested-check.py)",
             "write_or_launch_method": "cmd"
         },
@@ -1297,7 +1297,7 @@
             "source_references": [
                 "appearance.top-bar.indicators.clock.stacked*"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "apply, read back, and undo with real Omarchy scripts and real Hyprland in an isolated nested session, 2026-11-06 (tools/nested-check.py)",
             "write_or_launch_method": "cmd"
         },
@@ -1320,7 +1320,7 @@
                 "omarchy dock",
                 "appearance.dock.position*"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "apply, read back, and undo with real Omarchy scripts and real Hyprland in an isolated nested session, 2026-11-06 (tools/nested-check.py)",
             "write_or_launch_method": "cmd"
         },
@@ -1349,6 +1349,54 @@
         },
         {
             "applicable_capability": [
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C02",
+            "id": "desktop.dock.visibility",
+            "implementation_status": "implemented",
+            "integration_mode": "native",
+            "known_limitation": "customdock",
+            "read_method": "cmd",
+            "recovery_class": "auto-undo",
+            "searchable_labels": [
+                "Dock visibility",
+                "auto hide",
+                "autohide",
+                "first app"
+            ],
+            "source_references": [
+                "appearance.dock.visibility*"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "fixture-tests",
+            "write_or_launch_method": "cmd"
+        },
+        {
+            "applicable_capability": [
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C02",
+            "id": "desktop.dock.background",
+            "implementation_status": "implemented",
+            "integration_mode": "native",
+            "known_limitation": "customdock",
+            "read_method": "cmd",
+            "recovery_class": "auto-undo",
+            "searchable_labels": [
+                "Dock background",
+                "blur",
+                "transparent",
+                "clear"
+            ],
+            "source_references": [
+                "appearance.dock.background*"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "fixture-tests",
+            "write_or_launch_method": "cmd"
+        },
+        {
+            "applicable_capability": [
                 "hyprland"
             ],
             "apply_restart_semantics": "",
@@ -1370,7 +1418,7 @@
                 "omarchy hyprland workspace layout default",
                 "appearance.workspace-layout*"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "apply, read back, and undo with real Omarchy scripts and real Hyprland in an isolated nested session, 2026-11-06 (tools/nested-check.py)",
             "write_or_launch_method": "cmd"
         },
@@ -1397,7 +1445,7 @@
                 "omarchy toggle notification silencing",
                 "trigger.toggle.notifications-*"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "apply, read back, and undo with real Omarchy scripts and real Hyprland in an isolated nested session, 2026-11-06 (tools/nested-check.py)",
             "write_or_launch_method": "cmd"
         },
@@ -1421,7 +1469,7 @@
                 "omarchy toggle crash capture",
                 "trigger.toggle.crash-capture-*"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "apply, read back, and undo with real Omarchy scripts and real Hyprland in an isolated nested session, 2026-11-06 (tools/nested-check.py)",
             "write_or_launch_method": "cmd"
         },
@@ -1444,7 +1492,7 @@
             "source_references": [
                 "omarchy toggle theme sync"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "apply, read back, and undo with real Omarchy scripts and real Hyprland in an isolated nested session, 2026-11-06 (tools/nested-check.py)",
             "write_or_launch_method": "cmd"
         },
@@ -1471,7 +1519,7 @@
                 "omarchy brightness display apple",
                 "omarchy brightness display ddc"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "fixture-tests; live read ok 2026-11-06 (Omarchy 4.5.0-3)",
             "write_or_launch_method": "cmd"
         },
@@ -1497,7 +1545,7 @@
             "source_references": [
                 "omarchy hyprland monitor scaling"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "apply, read back, and undo with real Omarchy scripts and real Hyprland in an isolated nested session, 2026-11-06 (tools/nested-check.py)",
             "write_or_launch_method": "cmd"
         },
@@ -1524,7 +1572,7 @@
                 "omarchy toggle nightlight",
                 "trigger.toggle.nightlight-*"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "fixture-tests; live read ok 2026-11-06 (Omarchy 4.5.0-3)",
             "write_or_launch_method": "cmd"
         },
@@ -1546,7 +1594,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "apply, read back, and undo with real Omarchy scripts and real Hyprland in an isolated nested session, 2026-11-06 (tools/nested-check.py)",
             "write_or_launch_method": "hypr"
         },
@@ -1568,7 +1616,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "apply, read back, and undo with real Omarchy scripts and real Hyprland in an isolated nested session, 2026-11-06 (tools/nested-check.py)",
             "write_or_launch_method": "hypr"
         },
@@ -1590,7 +1638,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "apply, read back, and undo with real Omarchy scripts and real Hyprland in an isolated nested session, 2026-11-06 (tools/nested-check.py)",
             "write_or_launch_method": "hypr"
         },
@@ -1614,7 +1662,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "apply, read back, and undo with real Omarchy scripts and real Hyprland in an isolated nested session, 2026-11-06 (tools/nested-check.py)",
             "write_or_launch_method": "hypr"
         },
@@ -1636,7 +1684,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "apply, read back, and undo with real Omarchy scripts and real Hyprland in an isolated nested session, 2026-11-06 (tools/nested-check.py)",
             "write_or_launch_method": "hypr"
         },
@@ -1659,7 +1707,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "apply, read back, and undo with real Omarchy scripts and real Hyprland in an isolated nested session, 2026-11-06 (tools/nested-check.py)",
             "write_or_launch_method": "hypr"
         },
@@ -1681,7 +1729,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "apply, read back, and undo with real Omarchy scripts and real Hyprland in an isolated nested session, 2026-11-06 (tools/nested-check.py)",
             "write_or_launch_method": "hypr"
         },
@@ -1706,7 +1754,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "apply, read back, and undo with real Omarchy scripts and real Hyprland in an isolated nested session, 2026-11-06 (tools/nested-check.py)",
             "write_or_launch_method": "hypr"
         },
@@ -1728,7 +1776,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "apply, read back, and undo with real Omarchy scripts and real Hyprland in an isolated nested session, 2026-11-06 (tools/nested-check.py)",
             "write_or_launch_method": "hypr"
         },
@@ -1750,7 +1798,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "apply, read back, and undo with real Omarchy scripts and real Hyprland in an isolated nested session, 2026-11-06 (tools/nested-check.py)",
             "write_or_launch_method": "hypr"
         },
@@ -1773,7 +1821,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "apply, read back, and undo with real Omarchy scripts and real Hyprland in an isolated nested session, 2026-11-06 (tools/nested-check.py)",
             "write_or_launch_method": "hypr"
         },
@@ -1796,7 +1844,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "apply, read back, and undo with real Omarchy scripts and real Hyprland in an isolated nested session, 2026-11-06 (tools/nested-check.py)",
             "write_or_launch_method": "hypr"
         },
@@ -1819,7 +1867,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "apply, read back, and undo with real Omarchy scripts and real Hyprland in an isolated nested session, 2026-11-06 (tools/nested-check.py)",
             "write_or_launch_method": "hypr"
         },
@@ -1844,7 +1892,7 @@
                 "omarchy toggle touchpad",
                 "trigger.hardware.touchpad-*"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "apply, read back, and undo with real Omarchy scripts and real Hyprland in an isolated nested session, 2026-11-06 (tools/nested-check.py)",
             "write_or_launch_method": "cmd"
         },
@@ -1869,7 +1917,7 @@
                 "omarchy toggle touchscreen",
                 "trigger.hardware.touchscreen-*"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "fixture-tests; live read ok 2026-11-06 (Omarchy 4.5.0-3)",
             "write_or_launch_method": "cmd"
         },
@@ -1894,7 +1942,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "fixture-tests; live read ok 2026-11-06 (Omarchy 4.5.0-3)",
             "write_or_launch_method": "cmd"
         },
@@ -1916,7 +1964,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "fixture-tests; live read ok 2026-11-06 (Omarchy 4.5.0-3)",
             "write_or_launch_method": "cmd"
         },
@@ -1937,7 +1985,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "fixture-tests; live read ok 2026-11-06 (Omarchy 4.5.0-3)",
             "write_or_launch_method": "cmd"
         },
@@ -1959,7 +2007,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "fixture-tests; live read ok 2026-11-06 (Omarchy 4.5.0-3)",
             "write_or_launch_method": "cmd"
         },
@@ -1980,7 +2028,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "fixture-tests; live read ok 2026-11-06 (Omarchy 4.5.0-3)",
             "write_or_launch_method": "cmd"
         },
@@ -2008,7 +2056,7 @@
                 "omarchy dns",
                 "setup.network.dns*"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "fixture-tests; live read ok 2026-11-06 (Omarchy 4.5.0-3)",
             "write_or_launch_method": "cmd"
         },
@@ -2034,7 +2082,7 @@
             "source_references": [
                 "omarchy network band"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "fixture-tests; live read ok 2026-11-06 (Omarchy 4.5.0-3)",
             "write_or_launch_method": "cmd"
         },
@@ -2061,7 +2109,7 @@
                 "omarchy powerprofiles set",
                 "omarchy powerprofiles list"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "fixture-tests; live read ok 2026-11-06 (Omarchy 4.5.0-3)",
             "write_or_launch_method": "cmd"
         },
@@ -2084,7 +2132,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "fixture-tests; live read ok 2026-11-06 (Omarchy 4.5.0-3)",
             "write_or_launch_method": "cmd"
         },
@@ -2106,7 +2154,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "fixture-tests; live read ok 2026-11-06 (Omarchy 4.5.0-3)",
             "write_or_launch_method": "cmd"
         },
@@ -2132,7 +2180,7 @@
             "source_references": [
                 "omarchy debug idle"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "apply, read back, and undo with real Omarchy scripts and real Hyprland in an isolated nested session, 2026-11-06 (tools/nested-check.py)",
             "write_or_launch_method": "json"
         },
@@ -2153,7 +2201,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "apply, read back, and undo with real Omarchy scripts and real Hyprland in an isolated nested session, 2026-11-06 (tools/nested-check.py)",
             "write_or_launch_method": "json"
         },
@@ -2181,7 +2229,7 @@
                 "omarchy toggle idle",
                 "trigger.toggle.idle-lock-*"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "apply, read back, and undo with real Omarchy scripts and real Hyprland in an isolated nested session, 2026-11-06 (tools/nested-check.py)",
             "write_or_launch_method": "cmd"
         },
@@ -2203,7 +2251,7 @@
                 "omarchy toggle screensaver",
                 "trigger.toggle.screensaver-*"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "apply, read back, and undo with real Omarchy scripts and real Hyprland in an isolated nested session, 2026-11-06 (tools/nested-check.py)",
             "write_or_launch_method": "cmd"
         },
@@ -2225,7 +2273,7 @@
             "source_references": [
                 "omarchy toggle suspend"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "apply, read back, and undo with real Omarchy scripts and real Hyprland in an isolated nested session, 2026-11-06 (tools/nested-check.py)",
             "write_or_launch_method": "cmd"
         },
@@ -2248,7 +2296,7 @@
             "source_references": [
                 "omarchy hibernation available"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "fixture-tests; live read ok 2026-11-06 (Omarchy 4.5.0-3)",
             "write_or_launch_method": "none"
         },
@@ -2274,7 +2322,7 @@
                 "omarchy default browser",
                 "setup.default.browser*"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "apply, read back, and undo with real Omarchy scripts and real Hyprland in an isolated nested session, 2026-11-06 (tools/nested-check.py)",
             "write_or_launch_method": "cmd"
         },
@@ -2298,7 +2346,7 @@
                 "omarchy default terminal",
                 "setup.default.terminal*"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "apply, read back, and undo with real Omarchy scripts and real Hyprland in an isolated nested session, 2026-11-06 (tools/nested-check.py)",
             "write_or_launch_method": "cmd"
         },
@@ -2323,7 +2371,7 @@
                 "omarchy default editor",
                 "setup.default.editor*"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "apply, read back, and undo with real Omarchy scripts and real Hyprland in an isolated nested session, 2026-11-06 (tools/nested-check.py)",
             "write_or_launch_method": "cmd"
         },
@@ -2346,7 +2394,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "fixture-tests; live read ok 2026-11-06 (Omarchy 4.5.0-3)",
             "write_or_launch_method": "none"
         },
@@ -2369,7 +2417,7 @@
             "source_references": [
                 "omarchy default dictation"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "fixture-tests; live read ok 2026-11-06 (Omarchy 4.5.0-3)",
             "write_or_launch_method": "none"
         },
@@ -2391,7 +2439,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "fixture-tests; live read ok 2026-11-06 (Omarchy 4.5.0-3)",
             "write_or_launch_method": "none"
         },
@@ -2413,7 +2461,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "fixture-tests; live read ok 2026-11-06 (Omarchy 4.5.0-3)",
             "write_or_launch_method": "none"
         },
@@ -2436,7 +2484,7 @@
             "source_references": [
                 "omarchy version"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "fixture-tests; live read ok 2026-11-06 (Omarchy 4.5.0-3)",
             "write_or_launch_method": "none"
         },
@@ -2461,7 +2509,7 @@
                 "omarchy channel current",
                 "omarchy version channel"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "fixture-tests; live read ok 2026-11-06 (Omarchy 4.5.0-3)",
             "write_or_launch_method": "none"
         },
@@ -2485,7 +2533,7 @@
             "source_references": [
                 "omarchy kernel"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "fixture-tests; live read ok 2026-11-06 (Omarchy 4.5.0-3)",
             "write_or_launch_method": "none"
         },
@@ -2508,7 +2556,7 @@
             "source_references": [
                 "omarchy version pkgs"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "fixture-tests; live read ok 2026-11-06 (Omarchy 4.5.0-3)",
             "write_or_launch_method": "none"
         },
@@ -2533,7 +2581,7 @@
                 "omarchy language",
                 "setup.language"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "fixture-tests; live read ok 2026-11-06 (Omarchy 4.5.0-3)",
             "write_or_launch_method": "cmd"
         },
@@ -2556,7 +2604,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "fixture-tests; live read ok 2026-11-06 (Omarchy 4.5.0-3)",
             "write_or_launch_method": "none"
         },
@@ -2582,7 +2630,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "fixture-tests",
             "write_or_launch_method": "automatic-timezone"
         },
@@ -2604,7 +2652,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "fixture-tests; live read ok 2026-11-06 (Omarchy 4.5.0-3)",
             "write_or_launch_method": "none"
         },
@@ -2627,7 +2675,7 @@
             "source_references": [
                 "omarchy weather location"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "apply, read back, and undo with real Omarchy scripts and real Hyprland in an isolated nested session, 2026-11-06 (tools/nested-check.py)",
             "write_or_launch_method": "cmd"
         },
@@ -2648,9 +2696,10 @@
             ],
             "source_references": [
                 "about",
-                "omarchy launch about"
+                "omarchy launch about",
+                "system.about"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -2673,7 +2722,7 @@
                 "system.screensaver",
                 "omarchy launch screensaver"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -2696,7 +2745,7 @@
                 "system.lock",
                 "omarchy system lock"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -2718,7 +2767,7 @@
             "source_references": [
                 "system.suspend"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -2741,7 +2790,7 @@
             "source_references": [
                 "system.hibernate"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -2764,7 +2813,7 @@
                 "system.logout",
                 "omarchy system"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -2787,7 +2836,7 @@
                 "system.reboot",
                 "omarchy system"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -2810,7 +2859,7 @@
                 "system.shutdown",
                 "omarchy system"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -2833,7 +2882,7 @@
                 "learn.keybindings",
                 "omarchy menu keybindings"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -2856,7 +2905,7 @@
                 "learn.omarchy",
                 "omarchy launch webapp"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "url"
         },
@@ -2879,7 +2928,7 @@
                 "learn.hyprland",
                 "omarchy launch webapp"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "url"
         },
@@ -2902,7 +2951,7 @@
                 "learn.arch",
                 "omarchy launch webapp"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "url"
         },
@@ -2925,7 +2974,7 @@
                 "learn.neovim",
                 "omarchy launch webapp"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "url"
         },
@@ -2948,7 +2997,7 @@
                 "learn.bash",
                 "omarchy launch webapp"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "url"
         },
@@ -2971,7 +3020,7 @@
                 "learn.tmux-keybindings",
                 "omarchy menu tmux keybindings"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -2994,7 +3043,7 @@
                 "learn.herdr-keybindings",
                 "omarchy menu herdr keybindings"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -3017,7 +3066,7 @@
                 "learn.community",
                 "omarchy launch discord community"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -3040,7 +3089,7 @@
                 "appearance.branding.about.text",
                 "omarchy branding about"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -3063,7 +3112,7 @@
                 "appearance.branding.about.image",
                 "omarchy branding about"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -3086,7 +3135,7 @@
                 "appearance.branding.about.default",
                 "omarchy branding about"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -3109,7 +3158,7 @@
                 "appearance.branding.screensaver.text",
                 "omarchy branding screensaver"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -3132,7 +3181,7 @@
                 "appearance.branding.screensaver.image",
                 "omarchy branding screensaver"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -3155,7 +3204,7 @@
                 "appearance.branding.screensaver.default",
                 "omarchy branding screensaver"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -3178,7 +3227,7 @@
                 "trigger.emoji",
                 "omarchy menu emoji"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -3201,7 +3250,7 @@
                 "trigger.clipboard-history",
                 "omarchy shell"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "panel"
         },
@@ -3224,7 +3273,7 @@
                 "trigger.capture.screenshot",
                 "omarchy capture screenshot"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -3247,7 +3296,7 @@
                 "trigger.capture.screenrecord.stop",
                 "omarchy capture screenrecording"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -3270,7 +3319,7 @@
                 "trigger.capture.text",
                 "omarchy capture text"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -3293,7 +3342,7 @@
                 "trigger.capture.qr",
                 "omarchy capture qr"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -3316,7 +3365,7 @@
                 "trigger.capture.screenrecord.no-audio",
                 "omarchy capture screenrecording"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -3339,7 +3388,7 @@
                 "trigger.capture.screenrecord.desktop-audio",
                 "omarchy capture screenrecording"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -3362,7 +3411,7 @@
                 "trigger.capture.screenrecord.microphone",
                 "omarchy capture screenrecording"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -3385,7 +3434,7 @@
                 "trigger.capture.screenrecord.webcam",
                 "omarchy capture screenrecording with webcam"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -3408,7 +3457,7 @@
                 "trigger.transcode",
                 "omarchy transcode"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -3434,7 +3483,7 @@
                 "omarchy hyprland monitor internal",
                 "trigger.hardware.laptop-display-off"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -3460,7 +3509,7 @@
                 "omarchy hyprland monitor internal mirror",
                 "trigger.hardware.mirror-display-off"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -3485,7 +3534,7 @@
                 "omarchy toggle hybrid gpu",
                 "trigger.hardware.hybrid-gpu-off"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -3508,7 +3557,7 @@
                 "trigger.reminder.set",
                 "omarchy reminder"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -3531,7 +3580,7 @@
                 "trigger.reminder.show",
                 "omarchy reminder"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -3554,7 +3603,7 @@
                 "trigger.reminder.clear",
                 "omarchy reminder"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -3577,7 +3626,7 @@
                 "trigger.share.clipboard",
                 "omarchy share"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -3600,7 +3649,7 @@
                 "trigger.share.file",
                 "omarchy share"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -3623,7 +3672,7 @@
                 "trigger.share.folder",
                 "omarchy share"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -3646,7 +3695,7 @@
                 "trigger.tests.network-speedtest",
                 "omarchy shell"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "panel"
         },
@@ -3669,7 +3718,7 @@
                 "trigger.tests.disk-speedtest",
                 "omarchy shell"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "panel"
         },
@@ -3690,9 +3739,10 @@
             ],
             "source_references": [
                 "setup.monitors",
-                "omarchy launch config editor"
+                "omarchy launch config editor",
+                "omarchy launch editor"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "config"
         },
@@ -3713,9 +3763,11 @@
             ],
             "source_references": [
                 "setup.keybindings",
-                "omarchy launch config editor"
+                "omarchy launch config editor",
+                "setup.keyboard.keybindings",
+                "omarchy launch editor"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "config"
         },
@@ -3736,9 +3788,10 @@
             ],
             "source_references": [
                 "setup.input",
-                "omarchy launch config editor"
+                "omarchy launch config editor",
+                "omarchy launch editor"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "config"
         },
@@ -3759,9 +3812,10 @@
             ],
             "source_references": [
                 "setup.typing.keyboard",
-                "omarchy setup keyboard"
+                "omarchy setup keyboard",
+                "setup.keyboard.inputs"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -3782,9 +3836,10 @@
             ],
             "source_references": [
                 "setup.typing.input",
-                "omarchy setup input"
+                "omarchy setup input",
+                "setup.keyboard.input-methods"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -3807,7 +3862,7 @@
                 "setup.network.qr",
                 "omarchy shell"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "panel"
         },
@@ -3830,7 +3885,7 @@
                 "setup.default.agent.amp",
                 "omarchy default agent"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -3853,7 +3908,7 @@
                 "setup.default.agent.agy",
                 "omarchy default agent"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -3876,7 +3931,7 @@
                 "setup.default.agent.claude",
                 "omarchy default agent"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -3899,7 +3954,7 @@
                 "setup.default.agent.codex",
                 "omarchy default agent"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -3945,7 +4000,7 @@
                 "setup.default.agent.copilot",
                 "omarchy default agent"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -3968,7 +4023,7 @@
                 "setup.default.agent.crush",
                 "omarchy default agent"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -3991,7 +4046,7 @@
                 "setup.default.agent.cursor-agent",
                 "omarchy default agent"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -4014,7 +4069,7 @@
                 "setup.default.agent.dsh",
                 "omarchy default agent"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -4037,7 +4092,7 @@
                 "setup.default.agent.devin",
                 "omarchy default agent"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -4060,7 +4115,7 @@
                 "setup.default.agent.freebuff",
                 "omarchy default agent"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -4083,7 +4138,7 @@
                 "setup.default.agent.grok",
                 "omarchy default agent"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -4106,7 +4161,7 @@
                 "setup.default.agent.hermes",
                 "omarchy default agent"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -4129,7 +4184,7 @@
                 "setup.default.agent.kilo",
                 "omarchy default agent"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -4152,7 +4207,7 @@
                 "setup.default.agent.kimi",
                 "omarchy default agent"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -4198,7 +4253,7 @@
                 "setup.default.agent.mcode",
                 "omarchy default agent"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -4221,7 +4276,7 @@
                 "setup.default.agent.muse",
                 "omarchy default agent"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -4244,7 +4299,7 @@
                 "setup.default.agent.omp",
                 "omarchy default agent"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -4267,7 +4322,7 @@
                 "setup.default.agent.openclaw",
                 "omarchy default agent"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -4290,7 +4345,7 @@
                 "setup.default.agent.opencode",
                 "omarchy default agent"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -4313,7 +4368,7 @@
                 "setup.default.agent.ori",
                 "omarchy default agent"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -4336,7 +4391,7 @@
                 "setup.default.agent.pi",
                 "omarchy default agent"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -4359,7 +4414,7 @@
                 "setup.default.agent.qwen",
                 "omarchy default agent"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -4382,7 +4437,7 @@
                 "setup.default.dictation.superwhisper",
                 "omarchy default dictation"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -4405,7 +4460,7 @@
                 "setup.default.dictation.voxtype",
                 "omarchy default dictation"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -4428,7 +4483,7 @@
                 "setup.plugin.add",
                 "omarchy plugin add"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -4451,7 +4506,7 @@
                 "setup.plugin.clone",
                 "omarchy menu plugin"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -4474,12 +4529,13 @@
                 "setup.plugin.remove",
                 "omarchy menu plugin"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
         {
             "applicable_capability": [
+                "omarchy-setup-security-fingerprint"
             ],
             "apply_restart_semantics": "",
             "domain": "C16",
@@ -4497,7 +4553,7 @@
                 "setup.security.fingerprint",
                 "omarchy setup security fingerprint"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -4520,7 +4576,7 @@
                 "setup.security.fido2",
                 "omarchy setup security fido2"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -4543,7 +4599,7 @@
                 "setup.security.sshd",
                 "omarchy setup security sshd"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -4566,7 +4622,7 @@
                 "setup.security.ssh-agent",
                 "omarchy setup security ssh agent"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -4589,7 +4645,7 @@
                 "setup.security.sudoless-docker",
                 "omarchy setup security sudoless docker"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -4612,7 +4668,7 @@
                 "setup.security.passwordless-sudo",
                 "omarchy sudo passwordless"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -4633,9 +4689,10 @@
             ],
             "source_references": [
                 "setup.config.git",
-                "omarchy setup git"
+                "omarchy setup git",
+                "setup.git"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -4656,14 +4713,16 @@
             ],
             "source_references": [
                 "setup.config.hyprland",
-                "omarchy launch config editor"
+                "omarchy launch config editor",
+                "omarchy launch editor"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "config"
         },
         {
             "applicable_capability": [
+                "omarchy-setup-direct-boot"
             ],
             "apply_restart_semantics": "",
             "domain": "C18",
@@ -4702,9 +4761,10 @@
             ],
             "source_references": [
                 "setup.reset",
-                "omarchy setup factory reset"
+                "omarchy setup factory reset",
+                "remove.factory-reset"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -4726,7 +4786,7 @@
             "source_references": [
                 "install.package"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -4750,7 +4810,7 @@
                 "install.style.theme",
                 "omarchy theme install"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -4774,7 +4834,7 @@
                 "install.style.background",
                 "omarchy theme bg install"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -4797,7 +4857,7 @@
                 "install.style.font.cascadia",
                 "omarchy install font"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -4820,7 +4880,7 @@
                 "install.style.font.meslo",
                 "omarchy install font"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -4843,7 +4903,7 @@
                 "install.style.font.fira",
                 "omarchy install font"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -4866,7 +4926,7 @@
                 "install.style.font.victor",
                 "omarchy install font"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -4889,7 +4949,7 @@
                 "install.style.font.bitstream",
                 "omarchy install font"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -4912,7 +4972,7 @@
                 "install.style.font.iosevka",
                 "omarchy install font"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -4936,7 +4996,7 @@
                 "install.webapp",
                 "omarchy webapp install"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -4959,7 +5019,7 @@
                 "install.tui",
                 "omarchy tui install"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -4982,7 +5042,7 @@
                 "install.windows",
                 "omarchy windows vm"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -5004,7 +5064,7 @@
             "source_references": [
                 "install.aur"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -5027,7 +5087,7 @@
                 "install.preinstalls",
                 "omarchy install preinstalls"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -5050,7 +5110,7 @@
                 "install.browser.chrome",
                 "omarchy install browser"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -5073,7 +5133,7 @@
                 "install.browser.edge",
                 "omarchy install browser"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -5096,7 +5156,7 @@
                 "install.browser.brave",
                 "omarchy install browser"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -5119,7 +5179,7 @@
                 "install.browser.brave-origin",
                 "omarchy install browser"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -5142,7 +5202,7 @@
                 "install.browser.firefox",
                 "omarchy install browser"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -5165,7 +5225,7 @@
                 "install.browser.zen",
                 "omarchy install browser"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -5188,7 +5248,7 @@
                 "install.service.1password",
                 "omarchy install service 1password"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -5211,12 +5271,13 @@
                 "install.service.bitwarden",
                 "omarchy install and launch"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
         {
             "applicable_capability": [
+                "omarchy-install-chromium-google-account"
             ],
             "apply_restart_semantics": "",
             "domain": "C14",
@@ -5234,7 +5295,7 @@
                 "install.service.chromium-account",
                 "omarchy install chromium google account"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -5257,7 +5318,7 @@
                 "install.service.dropbox",
                 "omarchy install service dropbox"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -5280,7 +5341,7 @@
                 "install.service.microsoft",
                 "omarchy install service microsoft"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -5303,7 +5364,7 @@
                 "install.service.nordvpn",
                 "omarchy install service nordvpn"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -5326,7 +5387,7 @@
                 "install.service.notion",
                 "omarchy install and launch"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -5349,7 +5410,7 @@
                 "install.service.once",
                 "omarchy install service once"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -5372,7 +5433,7 @@
                 "install.service.signal",
                 "omarchy install service signal"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -5395,12 +5456,13 @@
                 "install.service.slack",
                 "omarchy install and launch"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
         {
             "applicable_capability": [
+                "omarchy-install-service-spotify"
             ],
             "apply_restart_semantics": "",
             "domain": "C14",
@@ -5418,7 +5480,7 @@
                 "install.service.spotify",
                 "omarchy install service spotify"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -5441,7 +5503,7 @@
                 "install.service.tailscale",
                 "omarchy install service tailscale"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -5464,7 +5526,7 @@
                 "install.editor.vscode",
                 "omarchy install editor vscode"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -5487,7 +5549,7 @@
                 "install.editor.cursor",
                 "omarchy install and launch"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -5510,7 +5572,7 @@
                 "install.editor.zed",
                 "omarchy install editor zed"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -5533,7 +5595,7 @@
                 "install.editor.sublime",
                 "omarchy install and launch"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -5556,7 +5618,7 @@
                 "install.editor.helix",
                 "omarchy install editor helix"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -5579,7 +5641,7 @@
                 "install.editor.vim",
                 "omarchy install app"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -5602,7 +5664,7 @@
                 "install.editor.emacs",
                 "omarchy install editor emacs"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -5625,7 +5687,7 @@
                 "install.terminal.alacritty",
                 "omarchy install terminal"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -5648,7 +5710,7 @@
                 "install.terminal.foot",
                 "omarchy install terminal"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -5671,7 +5733,7 @@
                 "install.terminal.ghostty",
                 "omarchy install terminal"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -5694,7 +5756,7 @@
                 "install.terminal.kitty",
                 "omarchy install terminal"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -5717,7 +5779,7 @@
                 "install.ai.amp",
                 "omarchy install and launch"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -5740,7 +5802,7 @@
                 "install.ai.chatgpt",
                 "omarchy install ai chatgpt"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -5763,7 +5825,7 @@
                 "install.ai.claude",
                 "omarchy install ai claude"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -5786,7 +5848,7 @@
                 "install.ai.grok-bot",
                 "omarchy install and launch"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -5809,7 +5871,7 @@
                 "install.ai.hermes",
                 "omarchy install ai hermes"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -5832,7 +5894,7 @@
                 "install.ai.lm-studio",
                 "omarchy install app"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -5855,7 +5917,7 @@
                 "install.ai.openclaw",
                 "omarchy install ai openclaw"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -5878,7 +5940,7 @@
                 "install.ai.perplexity",
                 "omarchy install and launch"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -5901,7 +5963,7 @@
                 "install.ai.t3-code",
                 "omarchy install ai t3 code"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -5924,7 +5986,7 @@
                 "install.gaming.steam",
                 "omarchy install gaming steam"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -5947,7 +6009,7 @@
                 "install.gaming.retroarch",
                 "omarchy install gaming retroarch"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -5970,7 +6032,7 @@
                 "install.gaming.minecraft",
                 "omarchy install and launch"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -5993,7 +6055,7 @@
                 "install.gaming.geforce-now",
                 "omarchy install gaming geforce-now"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -6016,7 +6078,7 @@
                 "install.gaming.xbox-cloud",
                 "omarchy install gaming xbox-cloud"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -6039,7 +6101,7 @@
                 "install.gaming.xbox-controllers",
                 "omarchy install gaming xbox-controllers"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -6062,7 +6124,7 @@
                 "install.gaming.battlenet",
                 "omarchy install gaming battlenet"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -6085,7 +6147,7 @@
                 "install.gaming.lutris",
                 "omarchy install gaming lutris"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -6108,7 +6170,7 @@
                 "install.gaming.heroic",
                 "omarchy install gaming heroic"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -6131,7 +6193,7 @@
                 "install.gaming.retro-launcher",
                 "omarchy games retro install"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -6154,7 +6216,7 @@
                 "install.development.rails",
                 "omarchy install dev-env"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -6177,7 +6239,7 @@
                 "install.development.docker-dbs",
                 "omarchy install docker dbs"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -6200,7 +6262,7 @@
                 "install.development.go",
                 "omarchy install dev-env"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -6223,7 +6285,7 @@
                 "install.development.python",
                 "omarchy install dev-env"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -6246,7 +6308,7 @@
                 "install.development.zig",
                 "omarchy install dev-env"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -6269,7 +6331,7 @@
                 "install.development.rust",
                 "omarchy install dev-env"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -6292,7 +6354,7 @@
                 "install.development.java",
                 "omarchy install dev-env"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -6315,7 +6377,7 @@
                 "install.development.dotnet",
                 "omarchy install dev-env"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -6338,7 +6400,7 @@
                 "install.development.ocaml",
                 "omarchy install dev-env"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -6361,7 +6423,7 @@
                 "install.development.clojure",
                 "omarchy install dev-env"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -6384,7 +6446,7 @@
                 "install.development.scala",
                 "omarchy install dev-env"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -6407,7 +6469,7 @@
                 "install.development.javascript.node",
                 "omarchy install dev-env"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -6430,7 +6492,7 @@
                 "install.development.javascript.bun",
                 "omarchy install dev-env"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -6453,7 +6515,7 @@
                 "install.development.javascript.deno",
                 "omarchy install dev-env"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -6476,7 +6538,7 @@
                 "install.development.php.php",
                 "omarchy install dev-env"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -6499,7 +6561,7 @@
                 "install.development.php.laravel",
                 "omarchy install dev-env"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -6522,7 +6584,7 @@
                 "install.development.php.symfony",
                 "omarchy install dev-env"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -6545,7 +6607,7 @@
                 "install.development.elixir.elixir",
                 "omarchy install dev-env"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -6568,7 +6630,7 @@
                 "install.development.elixir.phoenix",
                 "omarchy install dev-env"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -6590,7 +6652,7 @@
             "source_references": [
                 "remove.package"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -6614,7 +6676,7 @@
                 "remove.theme",
                 "omarchy theme remove"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -6638,7 +6700,7 @@
                 "remove.webapp",
                 "omarchy webapp remove"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -6661,7 +6723,7 @@
                 "remove.tui",
                 "omarchy tui remove"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -6684,7 +6746,7 @@
                 "remove.windows",
                 "omarchy windows vm"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -6707,7 +6769,7 @@
                 "remove.preinstalls",
                 "omarchy remove preinstalls"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -6730,7 +6792,7 @@
                 "remove.security.fingerprint",
                 "omarchy remove security fingerprint"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -6753,7 +6815,7 @@
                 "remove.security.fido2",
                 "omarchy remove security fido2"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -6776,7 +6838,7 @@
                 "remove.security.sshd",
                 "omarchy remove security sshd"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -6799,7 +6861,7 @@
                 "remove.security.sudoless-docker",
                 "omarchy remove security sudoless docker"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -6822,7 +6884,7 @@
                 "remove.ai.hermes",
                 "omarchy remove ai hermes"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -6845,7 +6907,7 @@
                 "remove.browser.chrome",
                 "omarchy remove browser"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -6868,7 +6930,7 @@
                 "remove.browser.edge",
                 "omarchy remove browser"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -6891,7 +6953,7 @@
                 "remove.browser.brave",
                 "omarchy remove browser"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -6914,7 +6976,7 @@
                 "remove.browser.brave-origin",
                 "omarchy remove browser"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -6937,7 +6999,7 @@
                 "remove.browser.firefox",
                 "omarchy remove browser"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -6960,7 +7022,7 @@
                 "remove.browser.zen",
                 "omarchy remove browser"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -6983,7 +7045,7 @@
                 "remove.service.1password",
                 "omarchy remove service 1password"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -7006,7 +7068,7 @@
                 "remove.service.dropbox",
                 "omarchy remove service dropbox"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -7029,7 +7091,7 @@
                 "remove.service.tailscale",
                 "omarchy remove service tailscale"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -7052,7 +7114,7 @@
                 "remove.service.microsoft",
                 "omarchy remove service microsoft"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -7075,7 +7137,7 @@
                 "remove.service.ssh-agent",
                 "omarchy remove service ssh agent"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -7098,7 +7160,7 @@
                 "remove.ai.amp",
                 "omarchy remove ai amp"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -7121,7 +7183,7 @@
                 "remove.ai.chatgpt",
                 "omarchy remove ai chatgpt"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -7144,7 +7206,7 @@
                 "remove.ai.claude",
                 "omarchy remove ai claude"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -7167,7 +7229,7 @@
                 "remove.dictation.superwhisper",
                 "omarchy remove dictation superwhisper"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -7190,7 +7252,7 @@
                 "remove.dictation.voxtype",
                 "omarchy remove dictation voxtype"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -7213,7 +7275,7 @@
                 "remove.ai.grok-bot",
                 "omarchy remove ai grok bot"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -7236,7 +7298,7 @@
                 "remove.ai.lm-studio",
                 "omarchy remove ai lm studio"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -7259,7 +7321,7 @@
                 "remove.ai.ollama",
                 "omarchy remove ai ollama"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -7282,7 +7344,7 @@
                 "remove.ai.openclaw",
                 "omarchy remove ai openclaw"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -7305,7 +7367,7 @@
                 "remove.ai.perplexity",
                 "omarchy remove ai perplexity"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -7328,7 +7390,7 @@
                 "remove.ai.t3-code",
                 "omarchy remove ai t3 code"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -7351,7 +7413,7 @@
                 "remove.gaming.steam",
                 "omarchy remove gaming steam"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -7374,7 +7436,7 @@
                 "remove.gaming.retroarch",
                 "omarchy remove gaming retroarch"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -7397,7 +7459,7 @@
                 "remove.gaming.minecraft",
                 "omarchy remove gaming minecraft"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -7420,7 +7482,7 @@
                 "remove.gaming.geforce-now",
                 "omarchy remove gaming geforce-now"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -7443,7 +7505,7 @@
                 "remove.gaming.xbox-cloud",
                 "omarchy remove gaming xbox cloud"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -7467,7 +7529,7 @@
                 "remove.gaming.xbox-controllers",
                 "omarchy remove gaming xbox-controllers"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -7490,7 +7552,7 @@
                 "remove.gaming.battlenet",
                 "omarchy remove gaming battlenet"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -7513,7 +7575,7 @@
                 "remove.gaming.lutris",
                 "omarchy remove gaming lutris"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -7536,7 +7598,7 @@
                 "remove.gaming.heroic",
                 "omarchy remove gaming heroic"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -7559,7 +7621,7 @@
                 "remove.development.rails",
                 "omarchy remove dev env"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -7582,7 +7644,7 @@
                 "remove.development.go",
                 "omarchy remove dev env"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -7605,7 +7667,7 @@
                 "remove.development.python",
                 "omarchy remove dev env"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -7628,7 +7690,7 @@
                 "remove.development.zig",
                 "omarchy remove dev env"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -7651,7 +7713,7 @@
                 "remove.development.rust",
                 "omarchy remove dev env"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -7674,7 +7736,7 @@
                 "remove.development.java",
                 "omarchy remove dev env"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -7697,7 +7759,7 @@
                 "remove.development.dotnet",
                 "omarchy remove dev env"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -7720,7 +7782,7 @@
                 "remove.development.ocaml",
                 "omarchy remove dev env"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -7743,7 +7805,7 @@
                 "remove.development.clojure",
                 "omarchy remove dev env"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -7766,7 +7828,7 @@
                 "remove.development.scala",
                 "omarchy remove dev env"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -7789,7 +7851,7 @@
                 "remove.development.javascript.node",
                 "omarchy remove dev env"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -7812,7 +7874,7 @@
                 "remove.development.javascript.bun",
                 "omarchy remove dev env"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -7835,7 +7897,7 @@
                 "remove.development.javascript.deno",
                 "omarchy remove dev env"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -7858,7 +7920,7 @@
                 "remove.development.php.php",
                 "omarchy remove dev env"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -7881,7 +7943,7 @@
                 "remove.development.php.laravel",
                 "omarchy remove dev env"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -7904,7 +7966,7 @@
                 "remove.development.php.symfony",
                 "omarchy remove dev env"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -7927,7 +7989,7 @@
                 "remove.development.elixir.elixir",
                 "omarchy remove dev env"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -7950,7 +8012,7 @@
                 "remove.development.elixir.phoenix",
                 "omarchy remove dev env"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -7973,7 +8035,7 @@
                 "update.omarchy",
                 "omarchy update"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -7996,7 +8058,7 @@
                 "update.themes",
                 "omarchy theme update"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -8019,7 +8081,7 @@
                 "update.firmware",
                 "omarchy update firmware"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -8040,9 +8102,10 @@
             ],
             "source_references": [
                 "update.timezone",
-                "omarchy menu timezone"
+                "omarchy menu timezone",
+                "setup.region.timezone"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -8065,7 +8128,7 @@
                 "update.time",
                 "omarchy update time"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -8088,7 +8151,7 @@
                 "update.channel.stable",
                 "omarchy channel set"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -8111,7 +8174,7 @@
                 "update.channel.rc",
                 "omarchy channel set"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -8134,7 +8197,7 @@
                 "update.channel.edge",
                 "omarchy channel set"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -8157,7 +8220,7 @@
                 "update.channel.dev",
                 "omarchy channel set"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -8180,7 +8243,7 @@
                 "update.process.hyprsunset",
                 "omarchy restart hyprsunset"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -8203,7 +8266,7 @@
                 "update.process.shell",
                 "omarchy restart shell"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -8226,7 +8289,7 @@
                 "update.config.hyprland",
                 "omarchy refresh hyprland"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -8249,12 +8312,13 @@
                 "update.config.hyprsunset",
                 "omarchy refresh hyprsunset"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
         {
             "applicable_capability": [
+                "omarchy-refresh-plymouth"
             ],
             "apply_restart_semantics": "",
             "domain": "C22",
@@ -8295,7 +8359,7 @@
                 "update.config.tmux",
                 "omarchy refresh tmux"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -8318,7 +8382,7 @@
                 "update.config.shell",
                 "omarchy refresh shell"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -8341,7 +8405,7 @@
                 "update.hardware.audio",
                 "omarchy restart audio"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -8364,7 +8428,7 @@
                 "update.hardware.wifi",
                 "omarchy restart wifi"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -8387,7 +8451,7 @@
                 "update.hardware.bluetooth",
                 "omarchy restart bluetooth"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -8410,7 +8474,7 @@
                 "update.hardware.trackpad",
                 "omarchy restart trackpad"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -8433,7 +8497,33 @@
                 "update.password.drive",
                 "omarchy drive password"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "terminal"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-drive-password"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C17",
+            "id": "update.password.combined",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Change login and disk password together",
+                "password",
+                "login",
+                "encryption"
+            ],
+            "source_references": [
+                "update.password",
+                "omarchy drive password"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -8455,7 +8545,7 @@
             "source_references": [
                 "update.password.user"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -8478,7 +8568,7 @@
                 "omarchy theme bg-switcher",
                 "appearance.background"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "shell"
         },
@@ -8501,7 +8591,7 @@
             "source_references": [
                 "omarchy theme bg next"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -8523,7 +8613,7 @@
             "source_references": [
                 "omarchy theme bg install"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -8544,7 +8634,7 @@
             "source_references": [
                 "omarchy theme bg intro"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -8566,7 +8656,7 @@
             "source_references": [
                 "omarchy theme switcher"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "panel"
         },
@@ -8589,12 +8679,15 @@
                 "omarchy theme extras",
                 "omarchy theme remove"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
         {
             "applicable_capability": [
+                "omarchy-plymouth-switcher",
+                "omarchy-plymouth-reset",
+                "omarchy-plymouth-set-by-theme"
             ],
             "apply_restart_semantics": "",
             "domain": "C01",
@@ -8622,6 +8715,7 @@
         },
         {
             "applicable_capability": [
+                "omarchy-plymouth-reset"
             ],
             "apply_restart_semantics": "",
             "domain": "C01",
@@ -8660,7 +8754,7 @@
             "source_references": [
                 "install.ai.ollama"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -8681,9 +8775,10 @@
             ],
             "source_references": [
                 "setup.config.hyprsunset",
-                "omarchy restart hyprsunset"
+                "omarchy restart hyprsunset",
+                "omarchy launch editor"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "config"
         },
@@ -8704,9 +8799,10 @@
             ],
             "source_references": [
                 "setup.config.xcompose",
-                "omarchy restart xcompose"
+                "omarchy restart xcompose",
+                "omarchy launch editor"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "config"
         },
@@ -8727,7 +8823,7 @@
             "source_references": [
                 "omarchy restart xcompose"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -8750,7 +8846,7 @@
             "source_references": [
                 "update.kernel"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -8774,7 +8870,7 @@
             "source_references": [
                 "trigger.capture.color"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -8797,7 +8893,7 @@
             "source_references": [
                 "trigger.share.receive"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "app"
         },
@@ -8815,12 +8911,14 @@
             "searchable_labels": [
                 "Open app launcher",
                 "start menu",
-                "launcher"
+                "launcher",
+                "app grid",
+                "super alt space"
             ],
             "source_references": [
                 "apps"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -8840,7 +8938,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -8864,7 +8962,7 @@
                 "setup.plugin.disable",
                 "omarchy menu plugin"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -8889,7 +8987,7 @@
             "source_references": [
                 "omarchy network status"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "panel"
         },
@@ -8914,7 +9012,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -8938,7 +9036,7 @@
             "source_references": [
                 "omarchy network captive portal"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -8961,7 +9059,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "panel"
         },
@@ -8984,7 +9082,7 @@
             "source_references": [
                 "omarchy tailscale send"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -9006,7 +9104,7 @@
             "source_references": [
                 "omarchy tailscale receive"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -9029,7 +9127,7 @@
             "source_references": [
                 "omarchy install service sunshine"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -9050,7 +9148,7 @@
             "source_references": [
                 "omarchy remove service sunshine"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -9074,7 +9172,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "panel"
         },
@@ -9097,7 +9195,7 @@
             "source_references": [
                 "omarchy audio tuning"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -9120,7 +9218,7 @@
             "source_references": [
                 "omarchy restart audio"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -9144,7 +9242,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "panel"
         },
@@ -9166,7 +9264,7 @@
             "source_references": [
                 "omarchy restart bluetooth"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -9191,7 +9289,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "app"
         },
@@ -9214,7 +9312,7 @@
             "source_references": [
                 "omarchy install camera"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -9237,7 +9335,7 @@
             "source_references": [
                 "omarchy monitor state"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "panel"
         },
@@ -9262,7 +9360,7 @@
             "source_references": [
                 "omarchy hw recover internal monitor"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -9284,7 +9382,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "panel"
         },
@@ -9310,7 +9408,7 @@
                 "omarchy battery present",
                 "omarchy battery status"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -9332,7 +9430,7 @@
             "source_references": [
                 "omarchy hibernation setup"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -9353,7 +9451,7 @@
             "source_references": [
                 "omarchy hibernation remove"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -9377,7 +9475,7 @@
                 "omarchy brightness keyboard",
                 "omarchy brightness keyboard mute"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -9399,7 +9497,7 @@
             "source_references": [
                 "omarchy restart trackpad"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -9423,7 +9521,7 @@
             "source_references": [
                 "omarchy menu keybindings"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -9446,7 +9544,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "page"
         },
@@ -9467,7 +9565,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "page"
         },
@@ -9489,7 +9587,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "page"
         },
@@ -9510,7 +9608,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "page"
         },
@@ -9532,7 +9630,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "app"
         },
@@ -9555,7 +9653,7 @@
             "source_references": [
                 "omarchy voxtype config"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -9577,7 +9675,7 @@
             "source_references": [
                 "omarchy voxtype model"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -9598,7 +9696,7 @@
             "source_references": [
                 "omarchy install dictation superwhisper"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -9619,7 +9717,7 @@
             "source_references": [
                 "omarchy install dictation voxtype"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -9642,7 +9740,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "app"
         },
@@ -9668,7 +9766,7 @@
             "source_references": [
                 "omarchy crash mute"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -9690,7 +9788,7 @@
             "source_references": [
                 "omarchy agent crash"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -9711,7 +9809,7 @@
             "source_references": [
                 "omarchy share"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -9734,7 +9832,7 @@
                 "omarchy calendar",
                 "omarchy calendar service"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -9758,7 +9856,7 @@
                 "omarchy notes rust",
                 "omarchy notes preview"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -9781,7 +9879,7 @@
             "source_references": [
                 "omarchy notification weather"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -9802,7 +9900,7 @@
             "source_references": [
                 "omarchy transcode ascii"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -9823,7 +9921,7 @@
             "source_references": [
                 "omarchy capture webcam resize"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -9848,7 +9946,7 @@
                 "omarchy agent prompt",
                 "omarchy default agent"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -9869,7 +9967,7 @@
             "source_references": [
                 "omarchy agent usage update"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -9894,7 +9992,7 @@
             "source_references": [
                 "omarchy agent account add"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -9919,7 +10017,7 @@
             "source_references": [
                 "omarchy agent account list"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -9944,12 +10042,13 @@
             "source_references": [
                 "omarchy agent account use"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
         {
             "applicable_capability": [
+                "omarchy-agent-account-mode"
             ],
             "apply_restart_semantics": "",
             "domain": "C20",
@@ -9975,6 +10074,31 @@
         },
         {
             "applicable_capability": [
+                "shell"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "panel.agents",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-panel",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Open Agents panel",
+                "account switching",
+                "threshold",
+                "local models"
+            ],
+            "source_references": [
+                "omarchy.agents"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "panel"
+        },
+        {
+            "applicable_capability": [
             ],
             "apply_restart_semantics": "",
             "domain": "C20",
@@ -9994,7 +10118,7 @@
             "source_references": [
                 "omarchy agent account rename"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -10019,7 +10143,7 @@
             "source_references": [
                 "omarchy agent account copy"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -10044,7 +10168,7 @@
             "source_references": [
                 "omarchy agent account remove"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -10067,7 +10191,7 @@
                 "omarchy openclaw onboard",
                 "omarchy launch openclaw"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -10088,7 +10212,7 @@
             "source_references": [
                 "omarchy install hermes cli"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -10109,7 +10233,7 @@
             "source_references": [
                 "omarchy install openclaw cli"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -10130,7 +10254,7 @@
             "source_references": [
                 "omarchy install chromium claude"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -10151,7 +10275,7 @@
             "source_references": [
                 "omarchy install chromium copy url"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -10172,7 +10296,7 @@
             "source_references": [
                 "omarchy install chromium ytdlp"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -10194,7 +10318,7 @@
             "source_references": [
                 "omarchy install video decode"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -10217,7 +10341,7 @@
             "source_references": [
                 "omarchy install gaming gpu-lib32"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -10240,7 +10364,7 @@
                 "omarchy games retro cores",
                 "omarchy games retro install"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -10263,7 +10387,7 @@
                 "omarchy nvim setup",
                 "omarchy nvim refresh"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -10286,7 +10410,7 @@
             "source_references": [
                 "omarchy mise install"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -10308,7 +10432,7 @@
             "source_references": [
                 "omarchy launch terminal herdr"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -10330,7 +10454,7 @@
             "source_references": [
                 "omarchy launch terminal tmux"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -10353,7 +10477,7 @@
                 "omarchy windows vm",
                 "omarchy windows key"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -10375,7 +10499,7 @@
                 "omarchy hook install",
                 "omarchy hook"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -10396,7 +10520,7 @@
             "source_references": [
                 "omarchy plugin update"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -10417,7 +10541,7 @@
             "source_references": [
                 "omarchy plugin validate"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -10453,7 +10577,7 @@
                 "omarchy update time",
                 "omarchy migrate"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -10474,7 +10598,7 @@
             "source_references": [
                 "omarchy update aur pkgs"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -10496,7 +10620,7 @@
             "source_references": [
                 "omarchy update mise"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -10518,7 +10642,7 @@
             "source_references": [
                 "omarchy update orphan pkgs"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -10540,7 +10664,7 @@
             "source_references": [
                 "omarchy update pkg prune"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -10564,7 +10688,7 @@
             "source_references": [
                 "omarchy snapshot"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -10585,7 +10709,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -10615,7 +10739,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "page"
         },
@@ -10640,7 +10764,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "app"
         },
@@ -10663,7 +10787,7 @@
                 "omarchy drive select",
                 "omarchy drive password"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -10685,7 +10809,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -10706,7 +10830,7 @@
             "source_references": [
                 "omarchy setup direct boot"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -10728,7 +10852,7 @@
             "source_references": [
                 "omarchy n1x probe"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -10749,7 +10873,7 @@
             "source_references": [
                 "omarchy refresh applications"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -10770,7 +10894,7 @@
             "source_references": [
                 "omarchy refresh chromium"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -10791,7 +10915,7 @@
             "source_references": [
                 "omarchy refresh herdr"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -10812,7 +10936,7 @@
             "source_references": [
                 "omarchy refresh limine"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -10833,12 +10957,13 @@
             "source_references": [
                 "omarchy refresh pacman"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
         {
             "applicable_capability": [
+                "omarchy-refresh-sddm"
             ],
             "apply_restart_semantics": "",
             "domain": "C22",
@@ -10875,7 +11000,7 @@
             "source_references": [
                 "omarchy refresh config"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -10896,7 +11021,7 @@
             "source_references": [
                 "omarchy reinstall"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -10917,7 +11042,7 @@
             "source_references": [
                 "omarchy reinstall configs"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -10938,7 +11063,7 @@
             "source_references": [
                 "omarchy reinstall pkgs"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -10959,7 +11084,7 @@
             "source_references": [
                 "omarchy upgrade to quattro"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -10981,7 +11106,7 @@
             "source_references": [
                 "omarchy restart hyprctl"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -11007,7 +11132,7 @@
                 "omarchy restart herdr",
                 "omarchy restart tmux"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -11029,7 +11154,7 @@
                 "omarchy tui remove all",
                 "omarchy webapp remove all"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -11057,7 +11182,7 @@
                 "omarchy pkg remove",
                 "omarchy pkg drop"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -11078,7 +11203,7 @@
             "source_references": [
                 "omarchy install docker dbs"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -11100,9 +11225,10 @@
             ],
             "source_references": [
                 "omarchy webapp handler hey",
-                "omarchy webapp handler zoom"
+                "omarchy webapp handler zoom",
+                "omarchy launch editor"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "config"
         },
@@ -11122,7 +11248,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -11144,7 +11270,7 @@
             "source_references": [
                 "omarchy network qr"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "panel"
         },
@@ -11168,7 +11294,7 @@
                 "omarchy debug",
                 "omarchy debug idle"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -11190,7 +11316,7 @@
                 "omarchy restart shell",
                 "update.process.shell"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "exec"
         },
@@ -11214,7 +11340,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -11237,7 +11363,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -11259,7 +11385,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -11282,7 +11408,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -11305,7 +11431,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "terminal"
         },
@@ -11325,7 +11451,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "url"
         },
@@ -11346,8 +11472,9 @@
                 "shadow"
             ],
             "source_references": [
+                "omarchy launch editor"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "config"
         },
@@ -11368,8 +11495,9 @@
                 "login"
             ],
             "source_references": [
+                "omarchy launch editor"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "config"
         },
@@ -11390,8 +11518,9 @@
                 "portal"
             ],
             "source_references": [
+                "omarchy launch editor"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "config"
         },
@@ -11410,8 +11539,9 @@
                 "shell.json"
             ],
             "source_references": [
+                "omarchy launch editor"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "config"
         },
@@ -11431,8 +11561,9 @@
                 "style"
             ],
             "source_references": [
+                "omarchy launch editor"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "config"
         },
@@ -11452,8 +11583,9 @@
                 "custom menu"
             ],
             "source_references": [
+                "omarchy launch editor"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "config"
         },
@@ -11473,8 +11605,9 @@
                 "terminal"
             ],
             "source_references": [
+                "omarchy launch editor"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "config"
         },
@@ -11494,8 +11627,9 @@
                 "terminal"
             ],
             "source_references": [
+                "omarchy launch editor"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "config"
         },
@@ -11515,8 +11649,9 @@
                 "terminal"
             ],
             "source_references": [
+                "omarchy launch editor"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "config"
         },
@@ -11536,8 +11671,9 @@
                 "terminal"
             ],
             "source_references": [
+                "omarchy launch editor"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "config"
         },
@@ -11556,8 +11692,9 @@
                 "tmux.conf"
             ],
             "source_references": [
+                "omarchy launch editor"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "config"
         },
@@ -11576,8 +11713,9 @@
                 "Git config"
             ],
             "source_references": [
+                "omarchy launch editor"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "config"
         },
@@ -11597,8 +11735,9 @@
                 "open with"
             ],
             "source_references": [
+                "omarchy launch editor"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "config"
         },
@@ -11618,8 +11757,9 @@
                 "environment variables"
             ],
             "source_references": [
+                "omarchy launch editor"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "config"
         },
@@ -11645,7 +11785,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "page"
         },
@@ -11670,7 +11810,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "page"
         },
@@ -11693,7 +11833,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "page"
         },
@@ -11718,7 +11858,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "page"
         },
@@ -11742,7 +11882,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "page"
         },
@@ -11769,7 +11909,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "page"
         },
@@ -11791,7 +11931,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "page"
         },
@@ -11814,7 +11954,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "page"
         },
@@ -11836,7 +11976,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "page"
         },
@@ -11859,7 +11999,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "page"
         },
@@ -11883,7 +12023,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "page"
         },
@@ -11908,7 +12048,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "page"
         },
@@ -11931,7 +12071,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "page"
         },
@@ -11960,7 +12100,7 @@
             "source_references": [
                 "omarchy-control apps launcher"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "page"
         },
@@ -11985,7 +12125,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "page"
         },
@@ -12009,7 +12149,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "page"
         },
@@ -12035,7 +12175,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "page"
         },
@@ -12060,7 +12200,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "page"
         },
@@ -12083,7 +12223,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "page"
         },
@@ -12107,7 +12247,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "page"
         },
@@ -12129,7 +12269,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "page"
         },
@@ -12154,7 +12294,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "page"
         },
@@ -12178,7 +12318,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "url"
         },
@@ -12201,7 +12341,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "url"
         },
@@ -12225,7 +12365,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "url"
         },
@@ -12248,7 +12388,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "url"
         },
@@ -12273,7 +12413,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "url"
         },
@@ -12297,7 +12437,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "url"
         },
@@ -12321,7 +12461,7 @@
             ],
             "source_references": [
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "url"
         },
@@ -12350,7 +12490,7 @@
             "source_references": [
                 "omarchy-control icons import"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "page"
         },
@@ -12375,7 +12515,7 @@
             "source_references": [
                 "omarchy-control icons remove"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "page"
         },
@@ -12400,7 +12540,7 @@
             "source_references": [
                 "omarchy-control apps launcher"
             ],
-            "supported_versions": "omarchy 4.5.x",
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "page"
         }
@@ -12408,9 +12548,9 @@
     "modes": {
         "advanced-config": 22,
         "external-helper": 22,
-        "native": 116,
-        "omarchy-panel": 22,
-        "omarchy-wizard": 334
+        "native": 118,
+        "omarchy-panel": 23,
+        "omarchy-wizard": 335
     },
     "unclassifiedCommands": [
     ],

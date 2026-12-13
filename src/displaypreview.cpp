@@ -8,6 +8,9 @@
 #include <QJsonArray>
 #include <QRegularExpression>
 #include <QSet>
+#include <QCoreApplication>
+#include <QMap>
+#include <cerrno>
 #include <cmath>
 #include <sys/stat.h>
 #include <unistd.h>
@@ -68,7 +71,7 @@ bool DisplayPreview::prepare(const Env &env, QString *error) {
             const QString path = base + suffix;
             if (safeFile(path, nullptr)) QFile::remove(path);
         }
-        for (const auto &suffix : {".before-module", ".before-import"}) {
+        for (const auto &suffix : {".before-module", ".before-import", ".before-settings"}) {
             const QString path = directory(env) + "/" + entry.completeBaseName() + suffix;
             if (safeFile(path, nullptr)) QFile::remove(path);
         }
@@ -129,11 +132,138 @@ QString DisplayPreview::pendingReason(const Env &env, const QString &exceptToken
     return {};
 }
 
-bool DisplayPreview::capturePersistence(const Env &env, QJsonObject *r, const QByteArray &module, const QByteArray &import, QString *error) {
-    if (!validToken(r->value("token").toString()) || module.size() > 256 * 1024 || import.size() > 256 * 1024) return fail(error, "The display persistence files exceed their capture limit.");
-    HyprModule target(env); QJsonObject files;
-    for (const auto &slot : {QString("module"), QString("import")}) {
-        const QString path = slot == "module" ? target.path() : target.hyprlandPath();
+bool DisplayPreview::physicalStore(const Env &env) {
+    return QFileInfo::exists(env.omarchyPath + "/default/hypr/monitor-settings.lua")
+        || !env.findExecutable("omarchy-hyprland-monitor-persist").isEmpty();
+}
+
+static QString monitorDirectory(const Env &env) {
+    const auto state = env.process.value("XDG_STATE_HOME");
+    return (QDir::isAbsolutePath(state) ? QDir::cleanPath(state) : env.stateHome) + "/omarchy/monitors";
+}
+
+QString DisplayPreview::settingsPath(const Env &env) { return monitorDirectory(env) + "/settings"; }
+QString DisplayPreview::workspacePath(const Env &env) { return monitorDirectory(env) + "/workspaces"; }
+
+static bool readPanelFile(const QString &path, QByteArray *bytes, bool optional = false) {
+    struct stat st{};
+    if (::lstat(QFile::encodeName(path).constData(), &st)) return optional && errno == ENOENT;
+    if (!S_ISREG(st.st_mode) || st.st_uid != geteuid() || st.st_nlink != 1 || st.st_size > 256 * 1024) return false;
+    QFile file(path);
+    if (!file.open(QIODevice::ReadOnly)) return false;
+    *bytes = file.read(256 * 1024 + 1);
+    return file.error() == QFileDevice::NoError && bytes->size() <= 256 * 1024
+        && !bytes->contains('\0') && !bytes->contains('\r') && QString::fromUtf8(*bytes).toUtf8() == *bytes;
+}
+
+QString DisplayPreview::planSettings(const Env &env, const QVariantList &original, const QVariantList &layout, QByteArray *planned) {
+    // Omarchy 4.6 maps connectors to physical names in monitor-workspaces.lua.
+    // These names can have a numbered suffix for identical panels. Never guess
+    // from the port, write connector rules over them, or run a user's Lua here.
+    const auto conflict = QCoreApplication::translate("DisplayProvider",
+        "Control cannot confirm which physical displays own these settings. Use the Omarchy display panel.");
+    HyprModule module(env);
+    if (!module.load() || !module.monitors().isEmpty())
+        return QCoreApplication::translate("DisplayProvider", "Review the existing Control display rules before switching to Omarchy’s per-monitor settings.");
+    QByteArray settings, workspaces, config, hyprland;
+    if (!QFileInfo(env.omarchyPath + "/default/hypr/monitor-settings.lua").isFile()
+        || !safeDirectory(monitorDirectory(env), false, nullptr)
+        || !readPanelFile(settingsPath(env), &settings, true)
+        || !readPanelFile(workspacePath(env), &workspaces)
+        || !readPanelFile(module.hyprlandPath(), &hyprland)
+        || !readPanelFile(env.configHome + "/hypr/monitors.lua", &config, true)) return conflict;
+    const auto uncommented = [](const QByteArray &line) {
+        const auto comment = line.indexOf("--");
+        return (comment < 0 ? line : line.left(comment)).trimmed();
+    };
+    bool loadsToggles = false;
+    for (const auto &line : hyprland.split('\n')) {
+        const auto code = uncommented(line);
+        if (code == "require(\"default.hypr.toggles\")" || code == "require('default.hypr.toggles')") loadsToggles = true;
+    }
+    if (!loadsToggles) return conflict;
+    for (const auto &line : (config + '\n' + hyprland).split('\n')) {
+        if (uncommented(line).contains("omarchy_monitor_panel_settings"))
+            return QCoreApplication::translate("DisplayProvider", "Your Hyprland config customizes panel persistence. Review it before saving a layout here.");
+    }
+    QHash<QString, QByteArray> names;
+    QSet<QByteArray> assigned;
+    QSet<uint> blocks;
+    for (const auto &line : workspaces.split('\n')) {
+        if (line.isEmpty()) continue;
+        const auto fields = line.split('\t');
+        bool ok = false;
+        const auto block = fields.first().toUInt(&ok);
+        if (!ok || blocks.contains(block) || fields.size() != 3 || fields[2].trimmed().isEmpty() || assigned.contains(fields[2])) return conflict;
+        blocks.insert(block);
+        assigned.insert(fields[2]);
+        const auto connector = QString::fromUtf8(fields[1]);
+        if (connector.isEmpty()) continue;
+        if (names.contains(connector)) return conflict;
+        names.insert(connector, fields[2]);
+    }
+    QHash<QString, QVariantMap> connected;
+    for (const auto &item : original) {
+        const auto row = item.toMap();
+        const auto output = row.value("output").toString();
+        const auto description = row.value("description").toString();
+        const auto identity = QString::fromUtf8(names.value(output));
+        static const QRegularExpression suffix("\\A #(?:[2-9]|[1-9][0-9]+)\\z");
+        if (description.trimmed().isEmpty() || description == output ||
+            (identity != description && (!identity.startsWith(description) || !suffix.match(identity.mid(description.size())).hasMatch())))
+            return conflict;
+        connected.insert(output, row);
+    }
+    QByteArray updates;
+    QSet<QByteArray> replaced;
+    for (const auto &item : layout) {
+        const auto row = item.toMap();
+        const auto output = row.value("output").toString();
+        const auto before = connected.take(output);
+        const auto mirrored = [](const QVariantMap &r) {
+            const auto mirror = r.value("mirrorOf").toString();
+            return !mirror.isEmpty() && mirror != "none";
+        };
+        if (!before.value("enabled").toBool() || !row.value("enabled").toBool() || mirrored(before) || mirrored(row)
+            || before.value("vrr").toBool() != row.value("vrr").toBool())
+            return QCoreApplication::translate("DisplayProvider", "Use the Omarchy display panel for mirrored or disabled outputs and variable refresh changes.");
+        const auto identity = names.value(output);
+        replaced.insert(identity);
+        updates += row.value("mode").toByteArray() + '\t' + QByteArray::number(row.value("x").toInt()) + 'x'
+            + QByteArray::number(row.value("y").toInt()) + '\t' + QByteArray::number(row.value("scale").toDouble(), 'g', 8)
+            + '\t' + QByteArray::number(row.value("transform").toInt()) + '\t' + identity + '\n';
+    }
+    if (!connected.isEmpty() || replaced.isEmpty()) return conflict;
+    QByteArray next;
+    QSet<QByteArray> seen;
+    static const QRegularExpression savedRow(
+        R"(\A(?:[0-9]+x[0-9]+(?:@[0-9]+(?:\.[0-9]+)?)?)?\t(?:-?[0-9]+x-?[0-9]+)?\t(?:[0-9]+(?:\.[0-9]+)?)?\t(?:[0-7]?\t)?[^\t]+\z)");
+    // Before rotation was added, the file had four columns. Keep disconnected
+    // rows, including their original format, when saving the connected layout.
+    for (const auto &line : settings.split('\n')) {
+        if (line.isEmpty()) continue;
+        const auto fields = line.split('\t');
+        if (!savedRow.match(QString::fromUtf8(line)).hasMatch() || seen.contains(fields.last())) return conflict;
+        seen.insert(fields.last());
+        if (!replaced.contains(fields.last())) next += line + '\n';
+    }
+    if (next.size() + updates.size() > 256 * 1024) return conflict;
+    if (planned) *planned = next + updates;
+    return {};
+}
+
+static QString persistencePath(const Env &env, const QString &slot) {
+    if (slot == "settings") return DisplayPreview::settingsPath(env);
+    HyprModule target(env);
+    return slot == "module" ? target.path() : target.hyprlandPath();
+}
+
+static bool captureFiles(const Env &env, QJsonObject *r, const QMap<QString, QByteArray> &contents, QString *error) {
+    if (!DisplayPreview::validToken(r->value("token").toString())) return fail(error, "Invalid display preview token.");
+    QJsonObject files;
+    for (auto it = contents.cbegin(); it != contents.cend(); ++it) {
+        if (it.value().size() > 256 * 1024) return fail(error, "The display persistence files exceed their capture limit.");
+        const QString slot = it.key(), path = persistencePath(env, slot);
         if (!safeDirectory(QFileInfo(path).absolutePath(), false, error)) return false;
         struct stat st{}; const bool exists = ::lstat(QFile::encodeName(path).constData(), &st) == 0;
         if (exists && (!S_ISREG(st.st_mode) || st.st_uid != geteuid() || st.st_nlink != 1 || st.st_size > 256 * 1024)) return fail(error, "A display persistence path is linked, unowned or oversized.");
@@ -147,22 +277,41 @@ bool DisplayPreview::capturePersistence(const Env &env, QJsonObject *r, const QB
         const QString backup = directory(env) + "/" + r->value("token").toString() + ".before-" + slot;
         if (QFileInfo(backup).exists() || QFileInfo(backup).isSymLink()) return fail(error, "The display persistence backup already exists.");
         if (exists && !FileOps::atomicWrite(backup, bytes, error, 0600)) return false;
-        files[slot] = QJsonObject{{"before", before}, {"after", FileOps::fingerprintBytes(slot == "module" ? module : import)}, {"mode", exists ? int(st.st_mode & 0777) : 0644}};
+        files[slot] = QJsonObject{{"before", before}, {"after", FileOps::fingerprintBytes(it.value())}, {"mode", exists ? int(st.st_mode & 0777) : 0644}};
     }
     (*r)["persistence"] = files;
-    return save(env, *r, error);
+    return DisplayPreview::save(env, *r, error);
+}
+
+bool DisplayPreview::capturePersistence(const Env &env, QJsonObject *r, const QByteArray &module, const QByteArray &import, QString *error) {
+    return captureFiles(env, r, {{"module", module}, {"import", import}}, error);
+}
+
+bool DisplayPreview::saveSettings(const Env &env, QJsonObject *r, QString *error) {
+    QByteArray next;
+    const QString problem = planSettings(env, r->value("original").toArray().toVariantList(), r->value("layout").toArray().toVariantList(), &next);
+    if (!problem.isEmpty()) return fail(error, problem);
+    if (!captureFiles(env, r, {{"settings", next}}, error)) return false;
+    const auto hashes = r->value("fingerprints").toObject();
+    const auto path = settingsPath(env);
+    if (!safeDirectory(monitorDirectory(env), false, error) || QFileInfo(path).isSymLink()) return fail(error, "The monitor settings path changed.");
+    for (auto it = hashes.constBegin(); it != hashes.constEnd(); ++it)
+        if (it.value() != FileOps::fingerprint(it.key()))
+            return fail(error, "The display panel, configuration or workspace identities changed before saving.");
+    return FileOps::atomicWrite(path, next, error, 0600);
 }
 
 bool DisplayPreview::restorePersistence(const Env &env, const QJsonObject &r, QString *error) {
     if (!r.contains("persistence")) return true; // No persistence writer was started.
     if (!validToken(r.value("token").toString()) || !r.value("persistence").isObject()) return fail(error, "The persistence recovery record is malformed.");
     const auto files = r.value("persistence").toObject();
-    if (files.size() != 2 || !files.contains("module") || !files.contains("import")) return fail(error, "The persistence recovery record is incomplete.");
-    HyprModule target(env); QHash<QString, QByteArray> originals;
-    // Validate both destinations and every needed backup before the first write.
-    for (const auto &slot : {QString("module"), QString("import")}) {
+    if (!(files.size() == 1 && files.contains("settings")) &&
+        !(files.size() == 2 && files.contains("module") && files.contains("import"))) return fail(error, "The persistence recovery record is incomplete.");
+    QHash<QString, QByteArray> originals;
+    // Validate all destinations and every needed backup before the first write.
+    for (const auto &slot : files.keys()) {
         const auto file = files.value(slot).toObject(); const QString before = file.value("before").toString(), after = file.value("after").toString();
-        const QString path = slot == "module" ? target.path() : target.hyprlandPath();
+        const QString path = persistencePath(env, slot);
         const QRegularExpression hash("\\A[a-f0-9]{64}\\z");
         if ((before != "missing" && !hash.match(before).hasMatch()) || !hash.match(after).hasMatch() || file.value("mode").toInt(-1) < 0 || file.value("mode").toInt() > 0777
             || r.value("fingerprints").toObject().value(path) != before || !safeDirectory(QFileInfo(path).absolutePath(), false, error)) return fail(error, "The persistence recovery guards are malformed.");
@@ -177,8 +326,8 @@ bool DisplayPreview::restorePersistence(const Env &env, const QJsonObject &r, QS
             originals[slot] = bytes;
         }
     }
-    for (const auto &slot : {QString("module"), QString("import")}) {
-        const auto file = files.value(slot).toObject(); const QString path = slot == "module" ? target.path() : target.hyprlandPath();
+    for (const auto &slot : files.keys()) {
+        const auto file = files.value(slot).toObject(); const QString path = persistencePath(env, slot);
         const QString now = FileOps::fingerprint(path), before = file.value("before").toString();
         if (now == before) continue;
         if (now != file.value("after").toString()) return fail(error, "A display configuration file changed during recovery.");

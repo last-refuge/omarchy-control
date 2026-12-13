@@ -1,5 +1,6 @@
 #pragma once
 #include <QJsonObject>
+#include <QVariantList>
 #include "env.h"
 
 namespace DisplayPreview {
@@ -12,6 +13,13 @@ QJsonObject current(const Env &env, QString *error = nullptr);
 bool terminal(const QJsonObject &receipt);
 bool sameSession(const Env &env, const QJsonObject &receipt);
 QString pendingReason(const Env &env, const QString &exceptToken = {});
+bool physicalStore(const Env &env);
+QString settingsPath(const Env &env);
+QString workspacePath(const Env &env);
+// Resolve the actual workspace identities and prepare a single atomic replacement.
+// No directories or state are created by planning or previewing.
+QString planSettings(const Env &env, const QVariantList &original, const QVariantList &layout, QByteArray *planned = nullptr);
+bool saveSettings(const Env &env, QJsonObject *receipt, QString *error);
 bool capturePersistence(const Env &env, QJsonObject *receipt, const QByteArray &module, const QByteArray &import, QString *error);
 bool restorePersistence(const Env &env, const QJsonObject &receipt, QString *error);
 }

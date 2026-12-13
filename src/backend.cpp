@@ -464,9 +464,11 @@ void Backend::refreshRelated(const QString &id) {
     // A display setting moves what the arrangement shows.
     if (id.startsWith(QLatin1String("displays.")))
         m_displays.refresh();
-    // Blur rows share their file and their strength is made of two of them, and the
-    // three settings that switch blur on and off change what each of them shows.
-    static const QStringList blurSwitches{"appearance.transparency", "desktop.bar.background", "appearance.animations"};
+    if (id == QLatin1String("desktop.bar.visible") || id == QLatin1String("desktop.bar.position"))
+        refresh(QStringLiteral("desktop.dock.position"));
+    // Blur rows share their file and depend on the active glass toggles.
+    static const QStringList blurSwitches{"appearance.transparency", "desktop.bar.background", "appearance.animations",
+                                          "desktop.dock.background", "desktop.dock.visibility"};
     if (id.startsWith(QLatin1String("appearance.blur.")) || blurSwitches.contains(id))
         for (const auto &other : m_core->catalog.entries())
             if (other.id.startsWith(QLatin1String("appearance.blur.")) && other.id != id)
@@ -626,7 +628,7 @@ QString Backend::omarchyVersion() const {
 bool Backend::compatible() const {
     const QString version = omarchyVersion();
     // The tested baseline. Anything else keeps working but says so.
-    return version.isEmpty() || version.startsWith("4.5");
+    return version.isEmpty() || Compat::supportsOmarchy(version);
 }
 
 void Backend::loadPreferences() {

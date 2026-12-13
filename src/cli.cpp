@@ -241,6 +241,8 @@ int cmdUpdate(const Env &env, const QStringList &args, bool yes, bool json) {
 }
 
 int cmdCatalog(AppCore &core, bool json) {
+    if (json)
+        core.capabilities.scanServicesBlocking();
     QJsonArray rows;
     for (const auto &entry : core.catalog.entries()) {
         const auto availability = core.capabilities.availability(entry);
@@ -377,7 +379,8 @@ int cmdDoctor(AppCore &core, bool json) {
     QJsonObject report;
     report["omarchy"] = version;
     report["hyprland"] = core.capabilities.versions().value("hyprland").toString();
-    report["compatible"] = version.startsWith("4.5");
+    const bool compatible = Compat::supportsOmarchy(version);
+    report["compatible"] = compatible;
     report["changedCommands"] = QJsonArray::fromStringList(core.compat.changedCommands(core.capabilities.versions().value("hyprland").toString()));
     report["capabilities"] = QJsonObject::fromVariantMap(core.capabilities.values());
     const auto moduleState = HyprModule(core.env).state();
@@ -413,6 +416,8 @@ int cmdDoctor(AppCore &core, bool json) {
     for (const auto &entry : core.catalog.entries()) {
         if (!entry.isAction() || entry.launch.value("kind").toString() == QLatin1String("page"))
             continue;
+        if (core.capabilities.availability(entry).kind == "version")
+            continue;
         ++routes;
         const QStringList argv = HelperLauncher::resolve(entry.launch, core.env, hasUwsm);
         if (argv.isEmpty() || !core.capabilities.hasCommand(argv.first()))
@@ -433,7 +438,7 @@ int cmdDoctor(AppCore &core, bool json) {
     if (json) {
         printJson(report);
     } else {
-        out() << "Omarchy " << version << (version.startsWith("4.5") ? " (tested baseline)\n" : " (newer than the tested baseline)\n");
+        out() << "Omarchy " << version << (compatible ? " (reviewed baseline)\n" : " (outside the reviewed baseline)\n");
         out() << "Hyprland " << report["hyprland"].toString() << ", shell " << (core.capabilities.has("shell") ? "responding" : "not responding") << "\n";
         out() << "Settings read: " << ok << " ok, " << unavailable << " not applicable here, " << failed << " failed\n";
         for (const auto &value : reads)
@@ -444,7 +449,7 @@ int cmdDoctor(AppCore &core, bool json) {
         out() << "Owned Lua module: " << report["ownedLuaModule"].toString() << ", import " << (report["ownedLuaImport"].toBool() ? "present" : "not added") << "\n";
         out() << "Display recovery check: " << (report["displayRecoveryCheck"].toObject().value("passed").toBool() ? "passed" : "not passed; display editing locked") << "\n";
     }
-    return failed == 0 && version.startsWith("4.5") ? 0 : 1;
+    return failed == 0 && compatible ? 0 : 1;
 }
 
 int cmdCoverage(AppCore &core, QStringList args, bool json) {

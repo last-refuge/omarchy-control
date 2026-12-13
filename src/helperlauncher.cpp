@@ -30,7 +30,13 @@ QStringList HelperLauncher::resolve(const QJsonObject &launch, const Env &env, b
         if (launch.contains("arg"))
             argv << launch.value("arg").toString();
     } else if (kind == QLatin1String("config")) {
-        argv << "omarchy" << "launch" << "config" << "editor" << env.expand(launch.value("file").toString());
+        // The dedicated config launcher was removed in 4.6. Keep the path
+        // as one argument, including spaces in user configuration directories.
+        const QString file = env.expand(launch.value("file").toString());
+        if (env.findExecutable("omarchy-launch-config-editor").isEmpty() && !env.findExecutable("omarchy-launch-editor").isEmpty())
+            argv << "omarchy-launch-editor" << file;
+        else
+            argv << "omarchy" << "launch" << "config" << "editor" << file;
     } else if (kind == QLatin1String("url")) {
         argv << "omarchy" << "launch" << "webapp" << launch.value("url").toString();
     }

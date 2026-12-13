@@ -1196,6 +1196,302 @@ class OmarchyControlTests : public QObject {
     Q_OBJECT
 
 private slots:
+    void omarchyReleaseSeriesAndReviewedVersions() {
+        QVERIFY(Compat::supportsOmarchy("4.5.0-3"));
+        QVERIFY(Compat::supportsOmarchy("4.6.0"));
+        QVERIFY(Compat::supportsOmarchy("4.6.1-2.1"));
+        QVERIFY(Compat::isOmarchy46("4.6.10-1"));
+        QVERIFY(!Compat::supportsOmarchy("4.6.10-1"));
+        for (const auto &version : {"", "4.6", "4.6.0-rc1", "4.6.1custom", "4.6.01", "4.50.0", "4.60.1", "4.7.0"}) {
+            QVERIFY(!Compat::supportsOmarchy(version));
+            QVERIFY(!Compat::isOmarchy46(version));
+        }
+    }
+    void reviewedAlternativesCheckOnlyActiveDelegates() {
+        Sandbox s;
+        s.env.enforceCompat = true;
+        s.command("wrapper", "echo legacy");
+        const QString legacy = FileOps::fingerprint(s.bin("wrapper"));
+        s.command("wrapper", "exec delegate");
+        s.command("delegate", "echo modern");
+        const QString wrapper = FileOps::fingerprint(s.bin("wrapper"));
+        const QString delegate = FileOps::fingerprint(s.bin("delegate"));
+        const QJsonObject pins{
+            {"commands", QJsonObject{{"wrapper", legacy}}},
+            {"reviewed46", QJsonObject{{"wrapper", QJsonArray{wrapper}}, {"delegate", QJsonArray{delegate}}}},
+            {"delegates46", QJsonObject{{"wrapper", QJsonArray{"delegate"}}}},
+            {"settings", QJsonObject{{"input.test", "wrapper"}}}
+        };
+        writeFile(s.dir.path() + "/compat.json", QJsonDocument(pins).toJson());
+        QVERIFY(Compat(s.env, s.dir.path()).changedForKey("input.test").isEmpty());
+        s.command("delegate", "echo modified");
+        Compat modified(s.env, s.dir.path());
+        QCOMPARE(modified.changedForKey("input.test"), QString("delegate"));
+        QCOMPARE(modified.changedCommands({}), QStringList{"delegate"});
+        modified.acceptAll({});
+        QVERIFY(modified.changedForKey("input.test").isEmpty());
+        QVERIFY(!modified.reviewedSource("wrapper", readAll(s.bin("wrapper"))));
+        QVERIFY(QFile::remove(s.bin("delegate")));
+        Compat missing(s.env, s.dir.path());
+        missing.acceptAll({});
+        QCOMPARE(missing.changedForKey("input.test"), QString("delegate"));
+        s.command("wrapper", "echo legacy");
+        QVERIFY(Compat(s.env, s.dir.path()).changedCommands({}).isEmpty());
+        s.command("wrapper", "echo unknown");
+        QCOMPARE(Compat(s.env, s.dir.path()).changedForKey("input.test"), QString("wrapper"));
+    }
+    void omarchy46PinsAreScopedAndComplete() {
+        const auto pins = QJsonDocument::fromJson(readAll(":/data/compat.json")).object();
+        const auto variants = pins.value("reviewed46").toObject();
+        const auto delegates = pins.value("delegates46").toObject();
+        QCOMPARE(variants.value("omarchy-theme-set").toArray().size(), 2);
+        for (const auto &command : {"omarchy-default-browser", "omarchy-default-editor", "omarchy-hyprland-monitor-scaling"})
+            QVERIFY(!variants.contains(command));
+        for (const QString &name : delegates.keys()) {
+            QVERIFY(variants.contains(name));
+            for (const auto &dep : delegates.value(name).toArray())
+                QVERIFY2(!variants.value(dep.toString()).toArray().isEmpty(), qPrintable(dep.toString()));
+        }
+        for (const auto &hashes : variants)
+            for (const auto &hash : hashes.toArray())
+                QVERIFY(QRegularExpression("^[a-f0-9]{64}$").match(hash.toString()).hasMatch());
+    }
+    void omarchy46DiagnosticsDisableRawLogPublication() {
+        FactsDesk desk;
+        const QByteArray helper = R"SH(LOG_FILE=$(mktemp /tmp/omarchy-debug.XXXXXX.log)
+trap 'rm -f "$LOG_FILE"' EXIT
+[[ $LOG_FILE == "$HOME"/.local/state/omarchy-control/exports/collect-*/raw.log ]] || exit 42
+echo "private report" > "$LOG_FILE"
+if publish=$(mktemp /tmp/omarchy-debug.XXXXXX.log 2>/dev/null); then
+  cp "$LOG_FILE" "$publish" 2>/dev/null && mv -fT "$publish" /tmp/omarchy-debug.log 2>/dev/null || rm -f "$publish"
+fi
+cat "$LOG_FILE"
+
+OPTIONS=("View log" "Save in current directory")
+touch "$HOME/attempted-publication"
+)SH";
+        // No mktemp in the fixture. An attempted publication must be observable.
+        desk.s.command("mktemp", "touch \"$HOME/attempted-publication\"; exit 1");
+        desk.s.command("omarchy-debug", helper);
+        const auto exported = CliApi::execute(desk.s.env, {"diagnostics", "export"});
+        QVERIFY2(exported.exitCode == 0, qPrintable(QJsonDocument(exported.body).toJson()));
+        const auto path = exported.body.value("data").toObject().value("path").toString();
+        QVERIFY(readAll(path).contains("private report"));
+        QVERIFY(!QFile::exists(desk.s.env.home + "/attempted-publication"));
+        QVERIFY(QDir(desk.exports()).entryList({"collect-*"}, QDir::Dirs | QDir::NoDotAndDotDot).isEmpty());
+        desk.s.command("omarchy-debug", QByteArray(helper).replace("mv -fT", "mv -f"));
+        const auto changed = CliApi::execute(desk.s.env, {"diagnostics", "export"});
+        QCOMPARE(changed.body.value("error").toObject().value("code").toString(), QString("unsupported_configuration"));
+    }
+
+    void dockGlassIsRecognizedAsStockBlur() {
+        Sandbox s;
+        const QString dir = s.env.stateHome + "/omarchy/toggles/hypr/";
+        writeFile(dir + "dock-glassy.lua", "");
+        QCOMPARE(Blur::status(Blur::toggles(s.env), true), QString("dock"));
+        QVERIFY(Blur::statusReason(Blur::toggles(s.env), true).isEmpty());
+        writeFile(dir + "bar-glassy.lua", "");
+        QCOMPARE(Blur::status(Blur::toggles(s.env), true), QString("bar-dock"));
+        writeFile(dir + "no-animations.lua", "");
+        QVERIFY(Blur::statusReason(Blur::toggles(s.env), false).contains("not blurred"));
+    }
+
+    void dockModesRoundTripAndRespectVersion() {
+        Sandbox s;
+        s.omarchy(R"SH(
+case "$*" in
+  version) cat "$HOME/version";;
+  "bar position") echo top;;
+  "dock visibility"|"dock background"|"dock autohide"|"dock position") cat "$HOME/$2";;
+  "dock visibility "*|"dock background "*|"dock autohide "*|"dock position "*)
+    printf "%s" "$3" > "$HOME/$2"
+    if [[ $3 == glassy && -f "$HOME/fail-sync" ]]; then exit 1; fi;;
+  *) exit 1;;
+esac
+)SH");
+        writeFile(s.env.home + "/version", "4.6.1-1");
+        writeFile(s.env.home + "/visibility", "first-app");
+        writeFile(s.env.home + "/background", "auto");
+        writeFile(s.env.home + "/autohide", "off");
+        writeFile(s.env.home + "/position", "bottom");
+        AppCore core(s.env);
+        core.capabilities.scanServicesBlocking();
+        const QString visibility = "desktop.dock.visibility";
+        const QString background = "desktop.dock.background";
+        const QString legacy = "desktop.dock.autohide";
+        const QString position = "desktop.dock.position";
+        QCOMPARE(readSetting(core.engine, legacy).status, QString("unavailable"));
+        QCOMPARE(applySetting(core.engine, legacy, "true").phase, QString("failed"));
+        QVERIFY(!s.calls().contains("omarchy dock autohide"));
+        QVERIFY(!s.calls().contains("omarchy dock autohide on"));
+        const auto prompt = CliApi::execute(s.env, {"apply", visibility, "off", "--api-version", "1"});
+        QCOMPARE(prompt.body.value("error").toObject().value("code").toString(), QString("confirmation_required"));
+        QVERIFY(!s.calls().contains("omarchy dock visibility off"));
+        for (const auto &mode : QStringList{"always", "first-app", "off", "hidden"}) {
+            QCOMPARE(applySetting(core.engine, visibility, mode).phase, QString("committed"));
+            for (const auto &shelf : QStringList{"glassy", "auto", "none"}) {
+                QCOMPARE(applySetting(core.engine, background, shelf).phase, QString("committed"));
+                QCOMPARE(readSetting(core.engine, background).value, shelf);
+                QCOMPARE(readSetting(core.engine, visibility).value, mode);
+            }
+        }
+        QCOMPARE(applySetting(core.engine, position, "top").phase, QString("failed"));
+        QVERIFY(!s.calls().contains("omarchy dock position top"));
+        writeFile(s.env.stateHome + "/omarchy/toggles/bar-off", "");
+        const Transaction moved = applySetting(core.engine, position, "top");
+        QCOMPARE(moved.phase, QString("committed"));
+        QCOMPARE(undoTx(core.engine, moved.id).phase, QString("committed"));
+        QCOMPARE(readSetting(core.engine, position).value, QString("bottom"));
+        writeFile(s.env.home + "/fail-sync", "1");
+        QCOMPARE(applySetting(core.engine, background, "glassy").phase, QString("rolled-back"));
+        QCOMPARE(readSetting(core.engine, background).value, QString("none"));
+        QTemporaryDir dir;
+        const QString path = dir.filePath("my-omarchy");
+        ProfileCapture::Selection selection;
+        selection.settings = {visibility, background};
+        QVERIFY(saveProfile(core, path, selection));
+        QCOMPARE(planned(planProfile(core, path), visibility).status, QString("unchanged"));
+        writeFile(s.env.home + "/visibility", "future-mode");
+        QCOMPARE(readSetting(core.engine, visibility).status, QString("unknown"));
+        QCOMPARE(applySetting(core.engine, visibility, "always").phase, QString("failed"));
+        QCOMPARE(readAll(s.env.home + "/visibility"), QByteArray("future-mode"));
+
+        writeFile(s.env.home + "/version", "4.5.0-3");
+        core.capabilities.scanServicesBlocking();
+        const ProfilePlan plan = planProfile(core, path);
+        QCOMPARE(planned(plan, visibility).status, QString("blocked"));
+        QCOMPARE(planned(plan, background).status, QString("blocked"));
+        QCOMPARE(readSetting(core.engine, visibility).status, QString("unavailable"));
+        QCOMPARE(applySetting(core.engine, background, "auto").phase, QString("failed"));
+        QCOMPARE(readSetting(core.engine, legacy).value, QString("false"));
+        QCOMPARE(applySetting(core.engine, legacy, "true").phase, QString("committed"));
+        QCOMPARE(readSetting(core.engine, legacy).value, QString("true"));
+        QVERIFY(s.calls().contains("omarchy dock autohide on"));
+        writeFile(s.env.configHome + "/omarchy/shell.json", R"({"disabledPlugins":["omarchy.dock"]})");
+        core.capabilities.scanFiles();
+        QCOMPARE(readSetting(core.engine, legacy).status, QString("unavailable"));
+        QCOMPARE(readSetting(core.engine, position).status, QString("unavailable"));
+    }
+
+    void displayPhysicalPersistence_data() {
+        QTest::addColumn<QString>("scenario");
+        QTest::newRow("Keep") << QString("keep");
+        QTest::newRow("panel edited during preview") << QString("edit");
+        QTest::newRow("connector reassigned during preview") << QString("remap");
+    }
+
+    void displayPhysicalPersistence() {
+        QFETCH(QString, scenario);
+        DisplayDesk desk;
+        QByteArray compositor(kStatefulCompositor);
+        compositor.replace("\"name\":\"eDP-1\"", "\"name\":\"eDP-1\",\"description\":\"Internal A\"");
+        compositor.replace("  eval)", "  eval)\n    [[ \"$*\" == *update_gdk_scale* ]] && exit 0");
+        desk.s.command("hyprctl", compositor);
+        writeFile(desk.env.omarchyPath + "/default/hypr/monitor-settings.lua", "-- loader\n");
+        const auto settings = DisplayPreview::settingsPath(desk.env);
+        const auto workspaces = DisplayPreview::workspacePath(desk.env);
+        const QByteArray disconnected("\t\t1.25\tOther panel\n");
+        const QByteArray before = disconnected + "1920x1200@60.00\t0x0\t1\t0\tInternal A\n";
+        writeFile(workspaces, "0\teDP-1\tInternal A\n1\t\tOther panel\n");
+        writeFile(settings, before);
+        HyprModule module(desk.env);
+        const auto originalImport = readAll(module.hyprlandPath());
+        const auto file = desk.layout(40);
+        const auto dry = desk.api({"display", "layout", file, "--dry-run"});
+        QVERIFY2(dry.value("ok").toBool(), qPrintable(QString::fromUtf8(QJsonDocument(dry).toJson())));
+        QCOMPARE(dry.value("data").toObject().value("filesOnKeep").toArray(), QJsonArray{settings});
+        const auto preview = desk.api({"display", "layout", file, "--yes"});
+        QVERIFY2(preview.value("ok").toBool(), qPrintable(QString::fromUtf8(QJsonDocument(preview).toJson())));
+        const auto token = preview.value("data").toObject().value("receipt").toObject().value("token").toString();
+        QCOMPARE(readAll(settings), before);
+        if (scenario == "edit") writeFile(settings, disconnected);
+        if (scenario == "remap") writeFile(workspaces, "0\teDP-1\tAnother display\n");
+        const auto kept = desk.api({"display", "preview", "keep", token, "--yes"});
+        if (scenario == "keep") {
+            QVERIFY2(kept.value("ok").toBool(), qPrintable(QString::fromUtf8(QJsonDocument(kept).toJson())));
+            QCOMPARE(readAll(settings), disconnected + "1920x1200@60.00\t40x0\t1\t0\tInternal A\n");
+            QCOMPARE(readAll(desk.s.dir.path() + "/x").trimmed(), QByteArray("40"));
+        } else {
+            QVERIFY(!kept.value("ok").toBool());
+            QTRY_COMPARE_WITH_TIMEOUT(DisplayPreview::load(desk.env, token).value("phase").toString(), QString("reverted"), 10000);
+            QCOMPARE(readAll(settings), scenario == "edit" ? disconnected : before);
+            QCOMPARE(readAll(desk.s.dir.path() + "/x").trimmed(), QByteArray("0"));
+        }
+        QCOMPARE(readAll(module.hyprlandPath()), originalImport);
+        QVERIFY(!QFile::exists(module.path()));
+    }
+
+    void displayPhysicalLayoutNeedsUnambiguousOwnership() {
+        DisplayDesk desk;
+        writeFile(desk.env.omarchyPath + "/default/hypr/monitor-settings.lua", "-- loader\n");
+        const auto workspaces = DisplayPreview::workspacePath(desk.env);
+        const auto settings = DisplayPreview::settingsPath(desk.env);
+        const auto config = desk.env.configHome + "/hypr/monitors.lua";
+        const QVariantMap row{{"output", "eDP-1"}, {"description", "Panel"}, {"enabled", true},
+            {"mode", "1920x1200@60.00"}, {"scale", 1.25}, {"x", -10}, {"y", 0}, {"transform", 1}};
+        const auto plan = [&] { return DisplayPreview::planSettings(desk.env, {row}, {row}); };
+        QVERIFY(!plan().isEmpty());
+        writeFile(workspaces, "0\teDP-1\tPanel\n1\tDP-2\tPanel\n");
+        QVERIFY(!plan().isEmpty());
+        writeFile(workspaces, "0\teDP-1\tPanel #2\n1\t\tPanel\n");
+        writeFile(config, "-- omarchy_monitor_panel_settings = false\n");
+        QByteArray bytes;
+        QVERIFY(DisplayPreview::planSettings(desk.env, {row}, {row}, &bytes).isEmpty());
+        QCOMPARE(bytes, QByteArray("1920x1200@60.00\t-10x0\t1.25\t1\tPanel #2\n"));
+        QVERIFY(!QFile::exists(settings));
+        for (const QString &key : {"enabled", "mirrorOf", "vrr"}) {
+            auto edit = row;
+            if (key == "mirrorOf") edit[key] = "DP-1";
+            else edit[key] = key == "vrr";
+            QVERIFY(!DisplayPreview::planSettings(desk.env, {row}, {edit}).isEmpty());
+        }
+        writeFile(config, "omarchy_monitor_panel_settings = false\n");
+        QVERIFY(!plan().isEmpty());
+        writeFile(config, "-- defaults\n");
+        QVERIFY(QFile::link(config, settings));
+        QVERIFY(!plan().isEmpty());
+        QVERIFY(QFile::remove(settings));
+        writeFile(settings, "malformed\n");
+        QVERIFY(!plan().isEmpty());
+    }
+
+
+    void routesRespectOmarchySeriesAndPreserveLegacyMeaning() {
+        Sandbox s;
+        s.omarchy("case \"$*\" in version) echo 4.6.1-2;; esac");
+        s.command("omarchy-drive-password", "exit 1");
+        s.command("omarchy-launch-editor", "exit 0");
+        writeFile(s.env.home + "/.config/omarchy/defaults/agent", "codex\n");
+        writeFile(s.env.stateHome + "/omarchy/defaults/agent", "old\n");
+        AppCore core(s.env);
+        core.capabilities.scanServicesBlocking();
+        QCOMPARE(readSetting(core.engine, "apps.default.agent").value, QString("codex"));
+        for (const auto *id : {"setup.direct-boot", "refresh.sddm", "appearance.unlock",
+                               "appearance.plymouth", "agent.account.mode", "setup.default.agent.kiro-cli"}) {
+            const auto *entry = core.catalog.find(id);
+            QVERIFY(entry);
+            const auto availability = core.capabilities.availability(*entry);
+            QVERIFY(!availability.available);
+            QCOMPARE(availability.kind, QString("version"));
+            QVERIFY(!availability.reason.isEmpty());
+        }
+        const auto *combined = core.catalog.find("update.password.combined");
+        QVERIFY(combined && !combined->confirm.isEmpty());
+        QVERIFY(core.capabilities.availability(*combined).available);
+        QCOMPARE(combined->launch.value("command").toString(), QString("omarchy-drive-password --login"));
+        QCOMPARE(core.catalog.find("update.password.drive")->launch.value("command").toString(), QString("omarchy-drive-password"));
+        QCOMPARE(core.catalog.find("update.password.user")->launch.value("command").toString(), QString("passwd"));
+        const QJsonObject config{{"kind", "config"}, {"file", "~/test file.lua"}};
+        QCOMPARE(HelperLauncher::resolve(config, s.env, false), (QStringList{"omarchy-launch-editor", s.env.home + "/test file.lua"}));
+        s.omarchy("case \"$*\" in version) echo 4.5.0-3;; esac");
+        s.command("omarchy-setup-direct-boot", "exit 0");
+        core.capabilities.scanServicesBlocking();
+        QVERIFY(!core.capabilities.availability(*combined).available);
+        QVERIFY(core.capabilities.availability(*core.catalog.find("setup.direct-boot")).available);
+        QVERIFY(!core.capabilities.availability(*core.catalog.find("install.service.spotify")).available);
+        QVERIFY(!s.calls().contains("omarchy-drive-password --login"));
+    }
+
     // ---- File editing ---------------------------------------------------------
     void jsonSetChangesOnlyTheTargetBytes() {
         QByteArray doc = "{\n  // keep me\n  \"zeta\": 1,\n  \"idle\": { \"lock\": 300, /* note */ \"screensaver\": 150 },\n  \"alpha\": [1, 2,]\n}\n";
@@ -3818,7 +4114,8 @@ esac)SH");
             else
                 expected << entry->id;
         }
-        QCOMPARE(expected.size() + natives.size(), 195);
+        QCOMPARE(expected.size() + natives.size(), 196);
+        QVERIFY(placed.contains("panel.agents"));
         QCOMPARE(placed.size(), QSet<QString>(placed.begin(), placed.end()).size());
         placed.sort();
         expected.sort();
@@ -3869,12 +4166,13 @@ esac)SH");
         QStringList expected;
         for (const auto *entry : catalog.entriesForPage("accounts"))
             expected << entry->id;
-        QCOMPARE(expected.size(), 20);
+        QCOMPARE(expected.size(), 21);
         placed.sort();
         expected.sort();
         QCOMPARE(placed, expected);
         QCOMPARE(byPanel.value("Security status"), QStringList({"accounts.sshd", "accounts.firewall"}));
-        QCOMPARE(byPanel.value("Password and sign-in").size(), 6);
+        QCOMPARE(byPanel.value("Password and sign-in").size(), 7);
+        QVERIFY(byPanel.value("Password and sign-in").contains("update.password.combined"));
         QCOMPARE(byPanel.value("Remote login"), QStringList({"setup.security.sshd", "setup.security.ssh-agent", "remove.security.sshd"}));
         QCOMPARE(byPanel.value("Firewall"), QStringList({"firewall.status", "firewall.enable", "firewall.disable", "firewall.allow", "firewall.delete"}));
         QCOMPARE(byPanel.value("Sudo and Docker").size(), 3);
@@ -9590,6 +9888,26 @@ exit 0)SH");
         QTRY_VERIFY(s.calls().filter("omarchy-launch-floating-terminal-with-presentation").size() >= 2);
     }
 
+    void desktopShowsOnlyTheApplicableDockControls() {
+        for (bool modern : {false, true}) {
+            Sandbox s;
+            desktopFixture(s);
+            if (modern)
+                s.omarchy(QByteArray(kFakeBar).replace("4.5.0-3", "4.6.1"));
+            DesktopPage page(s);
+            page.show();
+            QTRY_COMPARE(page.backend.omarchyVersion(), modern ? QString("4.6.1") : QString("4.5.0-3"));
+            QTRY_VERIFY(page.row("desktop.dock.position"));
+            QTRY_COMPARE(bool(page.row("desktop.dock.autohide")), !modern);
+            QTRY_COMPARE(bool(page.row("desktop.dock.visibility")), modern);
+            QTRY_COMPARE(bool(page.row("desktop.dock.background")), modern);
+            if (modern) {
+                page.show("desktop.dock.autohide");
+                QTRY_VERIFY(page.row("desktop.dock.autohide"));
+                QVERIFY(!s.calls().contains("omarchy dock autohide"));
+            }
+        }
+    }
     void theAccountsPageReadsItsServicesAndRunsItsTools() {
         Sandbox s;
         desktopFixture(s);
@@ -9601,8 +9919,9 @@ exit 0)SH");
         page.open("accounts");
         QTRY_VERIFY(page.row("firewall.disable"));
         QStringList rows = page.rowIds();
-        QCOMPARE(rows.size(), 20);
-        QCOMPARE(QSet<QString>(rows.begin(), rows.end()).size(), 20);
+        QCOMPARE(rows.size(), 21);
+        QCOMPARE(QSet<QString>(rows.begin(), rows.end()).size(), 21);
+        QVERIFY(rows.contains("update.password.combined"));
         // The readings, each in its tone: SSH off is neutral, the firewall service running is good.
         QTRY_COMPARE(page.row("accounts.sshd")->property("tone").toString(), QString("neutral"));
         QTRY_COMPARE(page.row("accounts.firewall")->property("tone").toString(), QString("good"));
@@ -12259,7 +12578,7 @@ esac)SH");
             for (const QString &key : traits.activation)
                 QVERIFY2(ProfileTraits::describeActivation(key) != key, qPrintable(entry.id + ": " + key));
         }
-        QCOMPARE(portable, 41);
+        QCOMPARE(portable, 43);
     }
     void profileRoundTripsBetweenMachines() {
         QTemporaryDir store;

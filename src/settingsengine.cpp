@@ -1,4 +1,5 @@
 #include "settingsengine.h"
+#include "displaypreview.h"
 #include "launchereditor.h"
 
 #include <QCoreApplication>
@@ -10,6 +11,7 @@
 #include <QLocale>
 #include <QRegularExpression>
 #include <QTimer>
+#include <algorithm>
 #include <cmath>
 #include <memory>
 
@@ -452,10 +454,22 @@ void SettingsEngine::read(const QString &id, ReadCallback callback) {
         CommandOptions options;
         options.timeoutMs = entry->read.value("timeout").toInt(8000);
         const QJsonObject spec = entry->read;
-        m_runner->run(expandArgv(argv), options, this, [callback, spec, argv, target](const CommandResult &command) {
+        m_runner->run(expandArgv(argv), options, this, [callback, spec, argv, target, entry](const CommandResult &command) {
             ReadResult result;
             bool ok = false;
             const QString value = SettingsEngine::parseOutput(command, spec, &ok);
+            if (ok && entry->id.startsWith(QLatin1String("desktop.dock."))) {
+                // Both generations use fixed vocabularies. A partial response or
+                // new mode must never become the baseline for a change or undo.
+                bool recognized = spec.value("map").toObject().contains(command.outText());
+                for (const auto &choice : entry->choices)
+                    recognized |= choice.toObject().value("value").toString() == value;
+                if (command.truncated || !recognized) {
+                    result.reason = tr("The current dock setting could not be recognized.");
+                    callback(result);
+                    return;
+                }
+            }
             if (ok) {
                 result.status = "ok";
                 result.value = value;
@@ -493,6 +507,18 @@ void SettingsEngine::readChoices(const QString &id, ChoicesCallback callback) {
         choices << choice;
     }
     const QString kind = entry->choicesFrom.value("kind").toString();
+    if (id == QLatin1String("desktop.dock.position") && Compat::isOmarchy46(m_capabilities->versions().value("omarchy").toString())
+        && !QFileInfo::exists(m_runner->env().stateHome + "/omarchy/toggles/bar-off")) {
+        // Match the stock menu. The 4.6 dock can share the bar's edge only
+        // while the bar is hidden. Ask the helper so defaults work too.
+        read("desktop.bar.position", [choices, callback](const ReadResult &bar) mutable {
+            const auto removed = choices.removeIf([&](const QVariant &option) {
+                return option.toMap().value("value").toString() == bar.value;
+            });
+            callback(bar.status == QLatin1String("ok") && removed == 1 ? choices : QVariantList{});
+        });
+        return;
+    }
     if (kind == QLatin1String("icons")) {
         if (!m_icons) {
             callback(choices);
@@ -617,6 +643,16 @@ ChangePlan SettingsEngine::plan(const QString &id, const QString &rawValue, cons
             return plan;
         }
     } else if (entry->type == QLatin1String("choice")) {
+        if (id == QLatin1String("desktop.dock.position") && Compat::isOmarchy46(m_capabilities->versions().value("omarchy").toString())
+            && !QFileInfo::exists(m_runner->env().stateHome + "/omarchy/toggles/bar-off")
+            && std::none_of(knownChoices.cbegin(), knownChoices.cend(), [&](const QVariant &choice) {
+                return choice.toMap().value("value").toString() == value;
+            })) {
+            plan.errorCode = knownChoices.isEmpty() ? "choices_unavailable" : "choice_unavailable";
+            plan.error = knownChoices.isEmpty() ? tr("The bar position could not be confirmed.")
+                                                : tr("Choose a different edge from the visible bar.");
+            return plan;
+        }
         bool known = false;
         for (const auto &choice : entry->choices) {
             const auto object = choice.toObject();
@@ -685,6 +721,11 @@ ChangePlan SettingsEngine::plan(const QString &id, const QString &rawValue, cons
         plan.confirmText = entry->confirmWhen.value(value).toString();
 
     if (id == QLatin1String("displays.scale")) {
+        if (DisplayPreview::physicalStore(m_runner->env())) {
+            plan.errorCode = "configuration_conflict";
+            plan.error = tr("Preview scale changes under Arrangement so the whole layout can be restored.");
+            return plan;
+        }
         // A saved layout loads after monitors.lua, where this command writes, so the
         // change would quietly vanish at the next reload.
         HyprModule module(m_runner->env());
@@ -826,6 +867,7 @@ void SettingsEngine::readBlur(const CatalogEntry *entry, ReadCallback callback) 
             result.extra.insert("enabled", enabled);
             result.extra.insert("windows", toggles.windows);
             result.extra.insert("bar", toggles.bar);
+            result.extra.insert("dock", toggles.dock);
             result.extra.insert("noAnimations", toggles.noAnimations);
             callback(result);
             return;
@@ -841,7 +883,7 @@ void SettingsEngine::readBlur(const CatalogEntry *entry, ReadCallback callback) 
         }
         module.load();
         const QHash<QString, QString> glass = Blur::glassValues(env);
-        const bool glassApplies = toggles.windows || toggles.bar || !enabled;
+        const bool glassApplies = toggles.windows || toggles.bar || toggles.dock || !enabled;
         const QStringList base = presets.isEmpty() ? pathOf(entry->write.value("path").toArray()).mid(0, 2) : pathOf(entry->write.value("base").toArray());
         QHash<QString, QString> values;
         bool fromHere = false, fromGlass = false;
@@ -1121,6 +1163,15 @@ void SettingsEngine::apply(const QString &id, const QString &value, ApplyCallbac
         read(id, [this, id, entry, plan, callback, kind, runId](const ReadResult &current) {
             const bool known = current.status == QLatin1String("ok") || current.status == QLatin1String("custom");
             const QString writeKind = entry->write.value("kind").toString();
+            if (id.startsWith(QLatin1String("desktop.dock.")) && current.status != QLatin1String("ok")) {
+                Transaction failed;
+                failed.settingId = id;
+                failed.label = entry->label;
+                failed.phase = "failed";
+                failed.message = current.reason;
+                callback(failed);
+                return;
+            }
             if (writeKind == QLatin1String("automatic-timezone")) {
                 submitAutomaticTimezone(*entry, current, plan.normalized, kind, callback, runId);
                 return;
@@ -1176,7 +1227,9 @@ void SettingsEngine::apply(const QString &id, const QString &value, ApplyCallbac
             const CatalogEntry *e = entry;
             request.apply = [this, id, e, write, value, before](ChangeCoordinator::Done done) {
                 applyCommand(*e, write, value, before, Catalog::targetOf(id), [this, id, e, value, before, done](bool ok, const QString &error) {
-                    if (ok || valuesMatch(*e, before, value)) {
+                    // A dock setter can save the value and then fail to sync
+                    // Hyprland. Let the coordinator roll back that partial write.
+                    if (ok || valuesMatch(*e, before, value) || id.startsWith(QLatin1String("desktop.dock."))) {
                         done(ok, error);
                         return;
                     }

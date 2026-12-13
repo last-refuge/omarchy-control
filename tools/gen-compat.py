@@ -1,18 +1,29 @@
 #!/usr/bin/env python3
 """Records which Omarchy command each typed setting's write was reviewed against.
 
-Writes src/data/compat.json from the catalog, the discovery inventory, and the
-commands installed here. Run this only after re-reading a changed command's source
-and confirming its adapter still fits. It is the reviewer's signature.
+Run tools/gen-compat.py --sources build/omarchy-audit after unpacking official
+omarchy-{4.5.0,4.6.0,4.6.1}/bin trees there. Preserve original LF bytes.
+Use --check to compare without writing. Never pin all installed files blindly.
 """
-import hashlib, json, os, re, subprocess, sys
+import argparse, hashlib, json, os
+from pathlib import Path
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--sources", type=Path, required=True)
+parser.add_argument("--check", action="store_true")
+args = parser.parse_args()
+
+
+def digest(version, binary):
+    path = args.sources / ("omarchy-" + version) / "bin" / binary
+    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-inventory = json.load(open(ROOT + "/docs/inventory-2026-11-05.json"))
+inventory = json.loads(Path(ROOT, "docs/inventory-2026-11-05.json").read_text(encoding="utf-8"))
 routes = sorted(((c["route"], c["binary"]) for c in inventory["commands"]), key=lambda r: -len(r[0]))
-settings = json.load(open(ROOT + "/src/data/settings.json"))
+settings = json.loads(Path(ROOT, "src/data/settings.json").read_text(encoding="utf-8"))
 
-out = {"omarchy": subprocess.run(["omarchy", "version"], capture_output=True, text=True).stdout.strip(), "hyprland": "0.56", "settings": {}, "commands": {}}
+out = {"omarchy": "4.5.0-3", "hyprland": "0.56", "settings": {}, "commands": {}}
 for entry in settings:
     write = entry.get("write") or {}
     if write.get("kind") != "cmd":
@@ -22,16 +33,14 @@ for entry in settings:
     if not binary:
         continue
     out["settings"][entry["id"]] = binary
-    with open("/usr/bin/" + binary, "rb") as f:
-        out["commands"][binary] = hashlib.sha256(f.read()).hexdigest()
+    out["commands"][binary] = digest("4.5.0", binary)
 # Settings resting on how several commands behave together, not on one setter. The icon
 # pack relies on what omarchy-theme-set-gnome writes, on omarchy-theme-set running hooks
 # after that, and on omarchy-hook running the owned hook.
 for setting, binaries in {"appearance.icons": ["omarchy-hook", "omarchy-theme-set", "omarchy-theme-set-gnome"]}.items():
     out["settings"][setting] = binaries
     for binary in binaries:
-        with open("/usr/bin/" + binary, "rb") as f:
-            out["commands"][binary] = hashlib.sha256(f.read()).hexdigest()
+        out["commands"][binary] = digest("4.5.0", binary)
 # Non-setting adapters include profile restores, device helpers and private debug
 # collection. Profile themes are installed from Git the way
 # omarchy-theme-install does, into the same folder under the same name; the bar's layout
@@ -57,8 +66,44 @@ for adapter, binaries in {"profile.themes": ["omarchy-theme-install"],
                           "bluetooth.device": ["omarchy-bluetooth-device", "omarchy-bluetooth-power"]}.items():
     out["adapters"][adapter] = binaries
     for binary in binaries:
-        with open("/usr/bin/" + binary, "rb") as f:
-            out["commands"][binary] = hashlib.sha256(f.read()).hexdigest()
-json.dump(out, open(ROOT + "/src/data/compat.json", "w"), indent=1, sort_keys=True)
-open(ROOT + "/src/data/compat.json", "a").write("\n")
-print(f"{len(out['settings'])} settings pinned to {len(out['commands'])} commands, on Omarchy {out['omarchy']}")
+        out["commands"][binary] = digest("4.5.0", binary)
+
+# Explicit review set. Do not include default-browser (extension installation),
+# default-editor (MIME rewrites), or monitor-scaling (physical layout writes).
+reviewed = set("""
+audio-output-sink bar bluetooth-power brightness-display debug default-terminal
+display-text-size dns dock font-set hyprland-corners hyprland-window-transparency
+hyprland-workspace-layout-default language plugin-remove shell shell-config
+theme-bg-set theme-set theme-set-gnome toggle-animations toggle-nightlight
+toggle-touchpad toggle-touchscreen weather-location
+""".split())
+
+# These dependencies apply only to the corresponding 4.6 entry point. In
+# particular, do not require a 4.5 machine to have any new delegated commands.
+delegates = {
+    "bar": ["shell-config"],
+    "dock": ["shell-config"],
+    "debug": ["battery-status"],
+    "language": ["locale-session", "font-set"],
+    "theme-bg-set": ["theme-bg-boot-intro", "shell"],
+    "theme-set": ["theme-set-icons", "theme-set-gnome", "shell"],
+    "toggle-animations": ["hyprland-animations-off"],
+    "toggle-nightlight": ["runs-hyprsunset"],
+    "toggle-touchpad": ["device-touchpad", "toggle-input-device"],
+    "toggle-touchscreen": ["device-touchscreen", "toggle-input-device"],
+}
+out["delegates46"] = {"omarchy-" + key: ["omarchy-" + name for name in names]
+                      for key, names in delegates.items()}
+out["reviewed46"] = {}
+for name in reviewed.union(*delegates.values()):
+    binary = "omarchy-" + name
+    out["reviewed46"][binary] = sorted({digest(v, binary) for v in ("4.6.0", "4.6.1")})
+
+destination = Path(ROOT, "src/data/compat.json")
+content = json.dumps(out, indent=1, sort_keys=True) + "\n"
+if args.check:
+    if destination.read_text(encoding="utf-8") != content:
+        parser.error("compat.json does not match the reviewed sources and catalog")
+else:
+    destination.write_bytes(content.encode("utf-8"))
+print(f"{len(out['settings'])} settings, {len(out['commands'])} baseline commands, {len(reviewed)} reviewed changes")

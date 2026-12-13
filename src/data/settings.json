@@ -1072,12 +1072,16 @@
   "map": {
    "windows": "Behind Glassy windows and menus",
    "bar": "Behind the bar",
+   "dock": "Behind the dock",
+   "bar-dock": "Behind the bar and dock",
    "on": "On",
    "off": "Off"
   },
   "tones": {
    "windows": "good",
    "bar": "good",
+   "dock": "good",
+   "bar-dock": "good",
    "on": "good",
    "off": "muted"
   },
@@ -1558,6 +1562,7 @@
  },
  {
   "id": "appearance.plymouth",
+  "omarchySeries": "4.5",
   "page": "appearance",
   "section": "Boot and unlock",
   "label": "Boot screen theme",
@@ -1981,6 +1986,7 @@
  },
  {
   "id": "desktop.dock.autohide",
+  "omarchySeries": "4.5",
   "page": "desktop",
   "section": "Dock",
   "label": "Hide the dock automatically",
@@ -2027,6 +2033,135 @@
    "portability": "portable",
    "category": "desktop",
    "stock": "false"
+  }
+ },
+ {
+  "id": "desktop.dock.visibility",
+  "omarchySeries": "4.6",
+  "page": "desktop",
+  "section": "Dock",
+  "label": "Dock visibility",
+  "type": "choice",
+  "domain": "C02",
+  "integration": "native",
+  "description": "Show the dock all the time, hide it when a window opens, reveal it at the screen edge, or turn it off.",
+  "keywords": [
+   "auto hide",
+   "autohide",
+   "first app"
+  ],
+  "sources": [
+   "appearance.dock.visibility*"
+  ],
+  "read": {
+   "kind": "cmd",
+   "argv": [
+    "omarchy",
+    "dock",
+    "visibility"
+   ]
+  },
+  "write": {
+   "kind": "cmd",
+   "argv": [
+    "omarchy",
+    "dock",
+    "visibility",
+    "{value}"
+   ]
+  },
+  "choices": [
+   {
+    "value": "always",
+    "label": "Always show"
+   },
+   {
+    "value": "first-app",
+    "label": "Hide on first app"
+   },
+   {
+    "value": "hidden",
+    "label": "Reveal at edge"
+   },
+   {
+    "value": "off",
+    "label": "Off"
+   }
+  ],
+  "confirmWhen": {
+   "off": "Turning off the dock brings minimized windows back to their workspaces. Turning it back on will not minimize them again."
+  },
+  "recovery": "auto-undo",
+  "note": "customdock",
+  "scope": "per-user",
+  "profile": {
+   "portability": "portable",
+   "category": "desktop",
+   "stock": "first-app",
+   "activation": [
+    "reloads-hyprland"
+   ]
+  }
+ },
+ {
+  "id": "desktop.dock.background",
+  "omarchySeries": "4.6",
+  "page": "desktop",
+  "section": "Dock",
+  "label": "Dock background",
+  "type": "choice",
+  "domain": "C02",
+  "integration": "native",
+  "description": "Automatic adds a glassy background when the workspace has a window.",
+  "keywords": [
+   "blur",
+   "transparent",
+   "clear"
+  ],
+  "sources": [
+   "appearance.dock.background*"
+  ],
+  "read": {
+   "kind": "cmd",
+   "argv": [
+    "omarchy",
+    "dock",
+    "background"
+   ]
+  },
+  "write": {
+   "kind": "cmd",
+   "argv": [
+    "omarchy",
+    "dock",
+    "background",
+    "{value}"
+   ]
+  },
+  "choices": [
+   {
+    "value": "auto",
+    "label": "Automatic"
+   },
+   {
+    "value": "glassy",
+    "label": "Glassy"
+   },
+   {
+    "value": "none",
+    "label": "Transparent"
+   }
+  ],
+  "recovery": "auto-undo",
+  "note": "customdock",
+  "scope": "per-user",
+  "profile": {
+   "portability": "portable",
+   "category": "desktop",
+   "stock": "auto",
+   "activation": [
+    "reloads-hyprland"
+   ]
   }
  },
  {
@@ -4497,7 +4632,7 @@
   "sources": [],
   "read": {
    "kind": "filetext",
-   "file": "~/.local/state/omarchy/defaults/agent",
+   "file": "~/.config/omarchy/defaults/agent",
    "default": ""
   },
   "map": {

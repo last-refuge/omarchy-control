@@ -12,6 +12,7 @@
 // plugin system: nothing outside the binary can add a command to run.
 struct CatalogEntry {
     QString id, page, section, label, description, type, domain, integration;
+    QString omarchySeries;  // Empty for destinations shared across command families.
     QStringList keywords, sources, crossPages, effects, requiresCommands, requiresCaps, requiresHardware;
     QJsonObject read, write, launch, choicesFrom, confirmWhen, valueMap;
     QJsonArray choices, reset;
