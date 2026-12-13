@@ -5,7 +5,7 @@ set -eu
 
 ROOT="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
 "$ROOT/build/omarchy-control" coverage --json \
-  --inventory "$ROOT/docs/inventory-2026-11-05.json" \
+  --inventory "$ROOT/docs/inventory-2026-12-09.json" \
   --evidence "$ROOT/docs/live-evidence.json" >"$ROOT/docs/coverage-ledger.json"
-"$ROOT/build/omarchy-control" coverage --inventory "$ROOT/docs/inventory-2026-11-05.json" >/dev/null
+"$ROOT/build/omarchy-control" coverage --inventory "$ROOT/docs/inventory-2026-12-09.json" >/dev/null
 echo "Wrote $ROOT/docs/coverage-ledger.json"

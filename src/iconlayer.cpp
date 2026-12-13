@@ -316,13 +316,16 @@ QString incompatibility(const Env &env) {
     QByteArray text;
     if (!FileOps::readFile(env.omarchyPath + "/shell/services/AppLibrary.qml", &text))
         return tr("Omarchy's launcher was not found, so there is nothing for these icons to change.");
-    // What the layer relies on: ~/.icons is read first, only app and device folders count,
-    // SVGs are listed before PNGs, and the index is asked before the themed lookup.
-    const bool homeFirst = text.contains("dirs=\"$HOME/.icons $HOME/.local/share/icons\"");
-    const bool appsOnly = text.contains("\"*/apps/*\"");
-    const bool svgFirst = text.contains(".svg$/ { print; next }");
+    // What the layer relies on: ~/.icons is read before the system folders, only app and
+    // device folders count, SVGs are listed before PNGs, and the index is asked before the
+    // themed lookup. 4.5 built the index command as one string; 4.6 builds a bash array
+    // and a small awk pass, so accept both shapes.
+    const bool homeFirst = text.contains("dirs=(\"$HOME/.icons\"")
+        || text.contains("dirs=\"$HOME/.icons $HOME/.local/share/icons\"");
+    const bool appsOnly = text.contains("*/apps/*");
+    const bool svgFirst = text.contains(".svg$/");
     const qsizetype function = text.indexOf("function iconSource(");
-    const qsizetype index = function < 0 ? -1 : text.indexOf("root.iconIndex[value]", function);
+    const qsizetype index = function < 0 ? -1 : text.indexOf("root.iconIndex", function);
     const qsizetype themed = function < 0 ? -1 : text.indexOf("Quickshell.iconPath(value, true)", function);
     if (homeFirst && appsOnly && svgFirst && index > function && themed > index)
         return {};

@@ -196,14 +196,19 @@ done
 mkdir -p "$ROOT/omarchy/shell/services"
 cat >"$ROOT/omarchy/shell/services/AppLibrary.qml" <<'T'
   function iconSource(icon) {
-    var found = root.iconIndex[value]
-    var themed = Quickshell.iconPath(value, true)
+    function indexedUrl(name) {
+      var path = root.iconIndex && Object.prototype.hasOwnProperty.call(root.iconIndex, name) ? root.iconIndex[name] : ""
+      return path ? Util.fileUrl(path) : ""
+    }
+    var found = indexedUrl(String(icon || ""))
+    if (found) return found
+    return Quickshell.iconPath(value, true)
   }
   function iconIndexScanCommand() {
     return [
-      'dirs="$HOME/.icons $HOME/.local/share/icons";',
+      'dirs=("$HOME/.icons" "${XDG_DATA_HOME:-$HOME/.local/share}/icons");',
       'find "$base" -path "*/apps/*" -o -path "*/devices/*"',
-      'awk /.svg$/ { print; next } { png[++n] = $0 }'
+      'awk "{ is_png = !/\\.svg$/; }"'
     ].join(' ')
   }
 T

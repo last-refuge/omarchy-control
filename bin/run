@@ -1,0 +1,13 @@
+#!/bin/sh
+# Builds (if needed) and starts the built app for testing. Passes any arguments
+# through to the binary, e.g. `bin/run doctor`.
+set -eu
+
+ROOT="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
+BIN="$ROOT/build/omarchy-control"
+
+if [ ! -x "$BIN" ]; then
+    "$ROOT/bin/build"
+fi
+
+exec "$BIN" "$@"

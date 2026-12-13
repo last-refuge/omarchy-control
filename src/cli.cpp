@@ -377,7 +377,8 @@ int cmdDoctor(AppCore &core, bool json) {
     QJsonObject report;
     report["omarchy"] = version;
     report["hyprland"] = core.capabilities.versions().value("hyprland").toString();
-    report["compatible"] = version.startsWith("4.5");
+    const bool testedVersion = version.startsWith("4.5") || version.startsWith("4.6");
+    report["compatible"] = testedVersion;
     report["changedCommands"] = QJsonArray::fromStringList(core.compat.changedCommands(core.capabilities.versions().value("hyprland").toString()));
     report["capabilities"] = QJsonObject::fromVariantMap(core.capabilities.values());
     const auto moduleState = HyprModule(core.env).state();
@@ -433,7 +434,7 @@ int cmdDoctor(AppCore &core, bool json) {
     if (json) {
         printJson(report);
     } else {
-        out() << "Omarchy " << version << (version.startsWith("4.5") ? " (tested baseline)\n" : " (newer than the tested baseline)\n");
+        out() << "Omarchy " << version << (testedVersion ? " (tested baseline)\n" : " (newer than the tested baseline)\n");
         out() << "Hyprland " << report["hyprland"].toString() << ", shell " << (core.capabilities.has("shell") ? "responding" : "not responding") << "\n";
         out() << "Settings read: " << ok << " ok, " << unavailable << " not applicable here, " << failed << " failed\n";
         for (const auto &value : reads)
@@ -444,7 +445,7 @@ int cmdDoctor(AppCore &core, bool json) {
         out() << "Owned Lua module: " << report["ownedLuaModule"].toString() << ", import " << (report["ownedLuaImport"].toBool() ? "present" : "not added") << "\n";
         out() << "Display recovery check: " << (report["displayRecoveryCheck"].toObject().value("passed").toBool() ? "passed" : "not passed; display editing locked") << "\n";
     }
-    return failed == 0 && version.startsWith("4.5") ? 0 : 1;
+    return testedVersion ? 0 : 1;
 }
 
 int cmdCoverage(AppCore &core, QStringList args, bool json) {

@@ -1,8 +1,8 @@
 {
-    "claimedCommands": 301,
-    "claimedMenu": 356,
-    "entries": 516,
-    "excludedCommands": 132,
+    "claimedCommands": 283,
+    "claimedMenu": 330,
+    "entries": 518,
+    "excludedCommands": 183,
     "excludedMenu": 0,
     "exclusions": {
         "commands": [
@@ -307,8 +307,200 @@
                 "reason": "Reached through Branding."
             },
             {
-                "pattern": "omarchy screensaver",
-                "reason": "The screensaver itself; reached through Screensaver."
+                "pattern": "omarchy agent usage",
+                "reason": "Agent usage helper; not a setting."
+            },
+            {
+                "pattern": "omarchy agent account exec",
+                "reason": "Agent account helper; not a setting."
+            },
+            {
+                "pattern": "omarchy agent account dispatch",
+                "reason": "Agent account helper; not a setting."
+            },
+            {
+                "pattern": "omarchy agent account state",
+                "reason": "Agent account helper; not a setting."
+            },
+            {
+                "pattern": "omarchy agent account home",
+                "reason": "Agent account helper; not a setting."
+            },
+            {
+                "pattern": "omarchy agent account transfer",
+                "reason": "Agent account helper; not a setting."
+            },
+            {
+                "pattern": "omarchy boot sync",
+                "reason": "Boot sync helper; not a setting."
+            },
+            {
+                "pattern": "omarchy boot cmdline",
+                "reason": "Boot cmdline helper; not a setting."
+            },
+            {
+                "pattern": "omarchy boot partitions",
+                "reason": "Boot partitions helper; not a setting."
+            },
+            {
+                "pattern": "omarchy camera relay",
+                "reason": "Camera relay helper; not a setting."
+            },
+            {
+                "pattern": "omarchy update lock",
+                "reason": "Update lock helper; not a setting."
+            },
+            {
+                "pattern": "omarchy update status",
+                "reason": "Update status helper; not a setting."
+            },
+            {
+                "pattern": "omarchy theme set",
+                "reason": "Theme set internals."
+            },
+            {
+                "pattern": "omarchy games retro cores",
+                "reason": "Retro cores helper; not a setting."
+            },
+            {
+                "pattern": "omarchy games retro install",
+                "reason": "Retro install helper; not a setting."
+            },
+            {
+                "pattern": "omarchy models warmup",
+                "reason": "Model warmup helper; not a setting."
+            },
+            {
+                "pattern": "omarchy models launchers",
+                "reason": "Model launcher helper; not a setting."
+            },
+            {
+                "pattern": "omarchy locale generate",
+                "reason": "Locale generate helper; not a setting."
+            },
+            {
+                "pattern": "omarchy locale session",
+                "reason": "Locale session helper; not a setting."
+            },
+            {
+                "pattern": "omarchy agent account threshold",
+                "reason": "Agent account helper; not a setting."
+            },
+            {
+                "pattern": "omarchy agent instructions",
+                "reason": "Agent instructions helper; not a setting."
+            },
+            {
+                "pattern": "omarchy agent look app",
+                "reason": "Agent look helper; not a setting."
+            },
+            {
+                "pattern": "omarchy agent look page",
+                "reason": "Agent look helper; not a setting."
+            },
+            {
+                "pattern": "omarchy agent look plugin",
+                "reason": "Agent look helper; not a setting."
+            },
+            {
+                "pattern": "omarchy agent look theme",
+                "reason": "Agent look helper; not a setting."
+            },
+            {
+                "pattern": "omarchy agent make",
+                "reason": "Agent make helper; not a setting."
+            },
+            {
+                "pattern": "omarchy agent resume",
+                "reason": "Agent resume helper; not a setting."
+            },
+            {
+                "pattern": "omarchy audio mv7plus",
+                "reason": "Audio mv7plus helper (status); not a setting."
+            },
+            {
+                "pattern": "omarchy battery limit",
+                "reason": "Battery limit helper; not a setting."
+            },
+            {
+                "pattern": "omarchy bluetooth",
+                "reason": "Bluetooth helper (status); not a setting."
+            },
+            {
+                "pattern": "omarchy boot secure",
+                "reason": "Boot secure helper; not a setting."
+            },
+            {
+                "pattern": "omarchy boot switch",
+                "reason": "Boot switch helper; not a setting."
+            },
+            {
+                "pattern": "omarchy camera",
+                "reason": "Camera helper (status); not a setting."
+            },
+            {
+                "pattern": "omarchy camera tuning",
+                "reason": "Camera tuning helper; not a setting."
+            },
+            {
+                "pattern": "omarchy control",
+                "reason": "Control panel helper; not a setting."
+            },
+            {
+                "pattern": "omarchy device gpu hybrid",
+                "reason": "Device GPU helper; not a setting."
+            },
+            {
+                "pattern": "omarchy device keyboard toprow",
+                "reason": "Device keyboard helper; not a setting."
+            },
+            {
+                "pattern": "omarchy dictation hex",
+                "reason": "Dictation hex helper; not a setting."
+            },
+            {
+                "pattern": "omarchy hibernation encrypted",
+                "reason": "Hibernation helper; not a setting."
+            },
+            {
+                "pattern": "omarchy hyprland monitor resolution",
+                "reason": "Hyprland monitor helper; not a setting."
+            },
+            {
+                "pattern": "omarchy hyprland monitor rotate",
+                "reason": "Hyprland monitor helper; not a setting."
+            },
+            {
+                "pattern": "omarchy local ai",
+                "reason": "Local AI helper; not a setting."
+            },
+            {
+                "pattern": "omarchy menu region",
+                "reason": "Menu region helper; not a setting."
+            },
+            {
+                "pattern": "omarchy network ethernet",
+                "reason": "Network ethernet helper; not a setting."
+            },
+            {
+                "pattern": "omarchy network wifi",
+                "reason": "Network wifi helper; not a setting."
+            },
+            {
+                "pattern": "omarchy region set",
+                "reason": "Region set helper; not a setting."
+            },
+            {
+                "pattern": "omarchy rollcall",
+                "reason": "Rollcall helper; not a setting."
+            },
+            {
+                "pattern": "omarchy runs browser",
+                "reason": "Runs browser helper; not a setting."
+            },
+            {
+                "pattern": "omarchy task manager",
+                "reason": "Task manager helper; not a setting."
             },
             {
                 "pattern": "omarchy pkg aur accessible",
@@ -389,10 +581,6 @@
             {
                 "pattern": "omarchy webapp *",
                 "reason": "Reached through Install Web App and Remove Web App."
-            },
-            {
-                "pattern": "omarchy plymouth *",
-                "reason": "Reached through Choose boot and unlock theme."
             },
             {
                 "pattern": "omarchy font *",
@@ -522,9 +710,9 @@
                 "yaru"
             ],
             "source_references": [
-                "gsettings get org.gnome.desktop.interface icon-theme",
-                "gsettings set org.gnome.desktop.interface icon-theme",
-                "omarchy-theme-set-gnome",
+                "omarchy icons current",
+                "omarchy icons list",
+                "omarchy icons set",
                 "appearance.icons"
             ],
             "supported_versions": "omarchy 4.5.x",
@@ -1329,22 +1517,45 @@
             ],
             "apply_restart_semantics": "",
             "domain": "C02",
-            "id": "desktop.dock.autohide",
-            "implementation_status": "verified",
+            "id": "desktop.dock.visibility",
+            "implementation_status": "implemented",
             "integration_mode": "native",
             "known_limitation": "customdock",
             "read_method": "cmd",
             "recovery_class": "auto-undo",
             "searchable_labels": [
-                "Hide the dock automatically",
-                "auto hide"
+                "Dock visibility",
+                "auto hide",
+                "always on"
             ],
             "source_references": [
-                "appearance.dock.autohide",
-                "appearance.dock.always-on"
+                "appearance.dock.visibility*"
             ],
             "supported_versions": "omarchy 4.5.x",
-            "validation_evidence": "apply, read back, and undo with real Omarchy scripts and real Hyprland in an isolated nested session, 2026-11-06 (tools/nested-check.py)",
+            "validation_evidence": "fixture-tests",
+            "write_or_launch_method": "cmd"
+        },
+        {
+            "applicable_capability": [
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C02",
+            "id": "desktop.dock.background",
+            "implementation_status": "implemented",
+            "integration_mode": "native",
+            "known_limitation": "customdock",
+            "read_method": "cmd",
+            "recovery_class": "auto-undo",
+            "searchable_labels": [
+                "Dock background",
+                "blur",
+                "transparent"
+            ],
+            "source_references": [
+                "appearance.dock.background*"
+            ],
+            "supported_versions": "omarchy 4.5.x",
+            "validation_evidence": "fixture-tests",
             "write_or_launch_method": "cmd"
         },
         {
@@ -2541,6 +2752,30 @@
             "applicable_capability": [
             ],
             "apply_restart_semantics": "",
+            "domain": "C02",
+            "id": "system.region.formats",
+            "implementation_status": "implemented",
+            "integration_mode": "native",
+            "known_limitation": "",
+            "read_method": "cmd",
+            "recovery_class": "best-effort",
+            "searchable_labels": [
+                "Region formats",
+                "locale",
+                "formats",
+                "region"
+            ],
+            "source_references": [
+                "setup.region.formats*"
+            ],
+            "supported_versions": "omarchy 4.5.x",
+            "validation_evidence": "fixture-tests",
+            "write_or_launch_method": "cmd"
+        },
+        {
+            "applicable_capability": [
+            ],
+            "apply_restart_semantics": "",
             "domain": "C15",
             "id": "system.timezone",
             "implementation_status": "implemented",
@@ -2647,7 +2882,7 @@
                 "about"
             ],
             "source_references": [
-                "about",
+                "system.about",
                 "omarchy launch about"
             ],
             "supported_versions": "omarchy 4.5.x",
@@ -2899,7 +3134,6 @@
                 "arch"
             ],
             "source_references": [
-                "learn.arch",
                 "omarchy launch webapp"
             ],
             "supported_versions": "omarchy 4.5.x",
@@ -2922,7 +3156,6 @@
                 "neovim"
             ],
             "source_references": [
-                "learn.neovim",
                 "omarchy launch webapp"
             ],
             "supported_versions": "omarchy 4.5.x",
@@ -2945,7 +3178,6 @@
                 "bash"
             ],
             "source_references": [
-                "learn.bash",
                 "omarchy launch webapp"
             ],
             "supported_versions": "omarchy 4.5.x",
@@ -2968,7 +3200,6 @@
                 "tmux"
             ],
             "source_references": [
-                "learn.tmux-keybindings",
                 "omarchy menu tmux keybindings"
             ],
             "supported_versions": "omarchy 4.5.x",
@@ -3689,7 +3920,6 @@
                 "monitors"
             ],
             "source_references": [
-                "setup.monitors",
                 "omarchy launch config editor"
             ],
             "supported_versions": "omarchy 4.5.x",
@@ -3712,7 +3942,7 @@
                 "keybindings"
             ],
             "source_references": [
-                "setup.keybindings",
+                "setup.keyboard.keybindings",
                 "omarchy launch config editor"
             ],
             "supported_versions": "omarchy 4.5.x",
@@ -3758,7 +3988,7 @@
                 "keyboard layouts"
             ],
             "source_references": [
-                "setup.typing.keyboard",
+                "setup.keyboard.inputs",
                 "omarchy setup keyboard"
             ],
             "supported_versions": "omarchy 4.5.x",
@@ -3781,7 +4011,7 @@
                 "input methods"
             ],
             "source_references": [
-                "setup.typing.input",
+                "setup.keyboard.input-methods",
                 "omarchy setup input"
             ],
             "supported_versions": "omarchy 4.5.x",
@@ -3827,7 +4057,6 @@
                 "amp"
             ],
             "source_references": [
-                "setup.default.agent.amp",
                 "omarchy default agent"
             ],
             "supported_versions": "omarchy 4.5.x",
@@ -3850,7 +4079,6 @@
                 "antigravity"
             ],
             "source_references": [
-                "setup.default.agent.agy",
                 "omarchy default agent"
             ],
             "supported_versions": "omarchy 4.5.x",
@@ -3873,7 +4101,6 @@
                 "claude"
             ],
             "source_references": [
-                "setup.default.agent.claude",
                 "omarchy default agent"
             ],
             "supported_versions": "omarchy 4.5.x",
@@ -3896,7 +4123,6 @@
                 "codex"
             ],
             "source_references": [
-                "setup.default.agent.codex",
                 "omarchy default agent"
             ],
             "supported_versions": "omarchy 4.5.x",
@@ -3919,7 +4145,6 @@
                 "command code"
             ],
             "source_references": [
-                "setup.default.agent.commandcode",
                 "omarchy default agent"
             ],
             "supported_versions": "omarchy 4.5.x",
@@ -3942,7 +4167,6 @@
                 "copilot"
             ],
             "source_references": [
-                "setup.default.agent.copilot",
                 "omarchy default agent"
             ],
             "supported_versions": "omarchy 4.5.x",
@@ -3965,7 +4189,6 @@
                 "crush"
             ],
             "source_references": [
-                "setup.default.agent.crush",
                 "omarchy default agent"
             ],
             "supported_versions": "omarchy 4.5.x",
@@ -3988,7 +4211,6 @@
                 "cursor cli"
             ],
             "source_references": [
-                "setup.default.agent.cursor-agent",
                 "omarchy default agent"
             ],
             "supported_versions": "omarchy 4.5.x",
@@ -4011,7 +4233,6 @@
                 "deepseek harness"
             ],
             "source_references": [
-                "setup.default.agent.dsh",
                 "omarchy default agent"
             ],
             "supported_versions": "omarchy 4.5.x",
@@ -4034,7 +4255,6 @@
                 "devin cli"
             ],
             "source_references": [
-                "setup.default.agent.devin",
                 "omarchy default agent"
             ],
             "supported_versions": "omarchy 4.5.x",
@@ -4057,7 +4277,6 @@
                 "freebuff"
             ],
             "source_references": [
-                "setup.default.agent.freebuff",
                 "omarchy default agent"
             ],
             "supported_versions": "omarchy 4.5.x",
@@ -4080,7 +4299,6 @@
                 "grok"
             ],
             "source_references": [
-                "setup.default.agent.grok",
                 "omarchy default agent"
             ],
             "supported_versions": "omarchy 4.5.x",
@@ -4103,7 +4321,6 @@
                 "hermes"
             ],
             "source_references": [
-                "setup.default.agent.hermes",
                 "omarchy default agent"
             ],
             "supported_versions": "omarchy 4.5.x",
@@ -4126,7 +4343,6 @@
                 "kilo"
             ],
             "source_references": [
-                "setup.default.agent.kilo",
                 "omarchy default agent"
             ],
             "supported_versions": "omarchy 4.5.x",
@@ -4149,7 +4365,6 @@
                 "kimi"
             ],
             "source_references": [
-                "setup.default.agent.kimi",
                 "omarchy default agent"
             ],
             "supported_versions": "omarchy 4.5.x",
@@ -4172,7 +4387,6 @@
                 "kiro cli"
             ],
             "source_references": [
-                "setup.default.agent.kiro-cli",
                 "omarchy default agent"
             ],
             "supported_versions": "omarchy 4.5.x",
@@ -4195,7 +4409,6 @@
                 "minimax code"
             ],
             "source_references": [
-                "setup.default.agent.mcode",
                 "omarchy default agent"
             ],
             "supported_versions": "omarchy 4.5.x",
@@ -4218,7 +4431,6 @@
                 "muse code"
             ],
             "source_references": [
-                "setup.default.agent.muse",
                 "omarchy default agent"
             ],
             "supported_versions": "omarchy 4.5.x",
@@ -4241,7 +4453,6 @@
                 "omp"
             ],
             "source_references": [
-                "setup.default.agent.omp",
                 "omarchy default agent"
             ],
             "supported_versions": "omarchy 4.5.x",
@@ -4264,7 +4475,6 @@
                 "openclaw"
             ],
             "source_references": [
-                "setup.default.agent.openclaw",
                 "omarchy default agent"
             ],
             "supported_versions": "omarchy 4.5.x",
@@ -4287,7 +4497,6 @@
                 "opencode"
             ],
             "source_references": [
-                "setup.default.agent.opencode",
                 "omarchy default agent"
             ],
             "supported_versions": "omarchy 4.5.x",
@@ -4310,7 +4519,6 @@
                 "ori"
             ],
             "source_references": [
-                "setup.default.agent.ori",
                 "omarchy default agent"
             ],
             "supported_versions": "omarchy 4.5.x",
@@ -4333,7 +4541,6 @@
                 "pi"
             ],
             "source_references": [
-                "setup.default.agent.pi",
                 "omarchy default agent"
             ],
             "supported_versions": "omarchy 4.5.x",
@@ -4356,7 +4563,6 @@
                 "qwen code"
             ],
             "source_references": [
-                "setup.default.agent.qwen",
                 "omarchy default agent"
             ],
             "supported_versions": "omarchy 4.5.x",
@@ -4632,7 +4838,7 @@
                 "git"
             ],
             "source_references": [
-                "setup.config.git",
+                "setup.git",
                 "omarchy setup git"
             ],
             "supported_versions": "omarchy 4.5.x",
@@ -4678,7 +4884,6 @@
                 "direct boot"
             ],
             "source_references": [
-                "setup.direct-boot",
                 "omarchy setup direct boot"
             ],
             "supported_versions": "omarchy 4.5.x",
@@ -4701,7 +4906,7 @@
                 "reset computer"
             ],
             "source_references": [
-                "setup.reset",
+                "remove.factory-reset",
                 "omarchy setup factory reset"
             ],
             "supported_versions": "omarchy 4.5.x",
@@ -5231,7 +5436,6 @@
                 "chromium account"
             ],
             "source_references": [
-                "install.service.chromium-account",
                 "omarchy install chromium google account"
             ],
             "supported_versions": "omarchy 4.5.x",
@@ -5415,7 +5619,6 @@
                 "spotify"
             ],
             "source_references": [
-                "install.service.spotify",
                 "omarchy install service spotify"
             ],
             "supported_versions": "omarchy 4.5.x",
@@ -5714,7 +5917,7 @@
                 "amp desktop"
             ],
             "source_references": [
-                "install.ai.amp",
+                "install.ai.desktop.amp",
                 "omarchy install and launch"
             ],
             "supported_versions": "omarchy 4.5.x",
@@ -5737,7 +5940,7 @@
                 "chatgpt desktop"
             ],
             "source_references": [
-                "install.ai.chatgpt",
+                "install.ai.desktop.chatgpt",
                 "omarchy install ai chatgpt"
             ],
             "supported_versions": "omarchy 4.5.x",
@@ -5760,7 +5963,7 @@
                 "claude desktop"
             ],
             "source_references": [
-                "install.ai.claude",
+                "install.ai.desktop.claude",
                 "omarchy install ai claude"
             ],
             "supported_versions": "omarchy 4.5.x",
@@ -5783,7 +5986,7 @@
                 "grok bot"
             ],
             "source_references": [
-                "install.ai.grok-bot",
+                "install.ai.desktop.grok-bot",
                 "omarchy install and launch"
             ],
             "supported_versions": "omarchy 4.5.x",
@@ -5806,7 +6009,7 @@
                 "hermes desktop"
             ],
             "source_references": [
-                "install.ai.hermes",
+                "install.ai.desktop.hermes",
                 "omarchy install ai hermes"
             ],
             "supported_versions": "omarchy 4.5.x",
@@ -5829,7 +6032,7 @@
                 "lm studio"
             ],
             "source_references": [
-                "install.ai.lm-studio",
+                "install.ai.desktop.lm-studio",
                 "omarchy install app"
             ],
             "supported_versions": "omarchy 4.5.x",
@@ -5852,7 +6055,7 @@
                 "openclaw"
             ],
             "source_references": [
-                "install.ai.openclaw",
+                "install.ai.desktop.openclaw",
                 "omarchy install ai openclaw"
             ],
             "supported_versions": "omarchy 4.5.x",
@@ -5875,7 +6078,7 @@
                 "perplexity"
             ],
             "source_references": [
-                "install.ai.perplexity",
+                "install.ai.desktop.perplexity",
                 "omarchy install and launch"
             ],
             "supported_versions": "omarchy 4.5.x",
@@ -5898,7 +6101,7 @@
                 "t3 code"
             ],
             "source_references": [
-                "install.ai.t3-code",
+                "install.ai.desktop.t3-code",
                 "omarchy install ai t3 code"
             ],
             "supported_versions": "omarchy 4.5.x",
@@ -6819,7 +7022,7 @@
                 "hermes desktop"
             ],
             "source_references": [
-                "remove.ai.hermes",
+                "remove.ai.desktop.hermes",
                 "omarchy remove ai hermes"
             ],
             "supported_versions": "omarchy 4.5.x",
@@ -7095,7 +7298,7 @@
                 "amp desktop"
             ],
             "source_references": [
-                "remove.ai.amp",
+                "remove.ai.desktop.amp",
                 "omarchy remove ai amp"
             ],
             "supported_versions": "omarchy 4.5.x",
@@ -7118,7 +7321,7 @@
                 "chatgpt desktop"
             ],
             "source_references": [
-                "remove.ai.chatgpt",
+                "remove.ai.desktop.chatgpt",
                 "omarchy remove ai chatgpt"
             ],
             "supported_versions": "omarchy 4.5.x",
@@ -7141,7 +7344,7 @@
                 "claude desktop"
             ],
             "source_references": [
-                "remove.ai.claude",
+                "remove.ai.desktop.claude",
                 "omarchy remove ai claude"
             ],
             "supported_versions": "omarchy 4.5.x",
@@ -7210,7 +7413,7 @@
                 "grok bot"
             ],
             "source_references": [
-                "remove.ai.grok-bot",
+                "remove.ai.desktop.grok-bot",
                 "omarchy remove ai grok bot"
             ],
             "supported_versions": "omarchy 4.5.x",
@@ -7233,7 +7436,7 @@
                 "lm studio"
             ],
             "source_references": [
-                "remove.ai.lm-studio",
+                "remove.ai.desktop.lm-studio",
                 "omarchy remove ai lm studio"
             ],
             "supported_versions": "omarchy 4.5.x",
@@ -7256,7 +7459,7 @@
                 "ollama"
             ],
             "source_references": [
-                "remove.ai.ollama",
+                "remove.ai.cli.ollama",
                 "omarchy remove ai ollama"
             ],
             "supported_versions": "omarchy 4.5.x",
@@ -7279,7 +7482,7 @@
                 "openclaw"
             ],
             "source_references": [
-                "remove.ai.openclaw",
+                "remove.ai.desktop.openclaw",
                 "omarchy remove ai openclaw"
             ],
             "supported_versions": "omarchy 4.5.x",
@@ -7302,7 +7505,7 @@
                 "perplexity"
             ],
             "source_references": [
-                "remove.ai.perplexity",
+                "remove.ai.desktop.perplexity",
                 "omarchy remove ai perplexity"
             ],
             "supported_versions": "omarchy 4.5.x",
@@ -7325,7 +7528,7 @@
                 "t3 code"
             ],
             "source_references": [
-                "remove.ai.t3-code",
+                "remove.ai.desktop.t3-code",
                 "omarchy remove ai t3 code"
             ],
             "supported_versions": "omarchy 4.5.x",
@@ -8039,7 +8242,7 @@
                 "timezone"
             ],
             "source_references": [
-                "update.timezone",
+                "setup.region.timezone",
                 "omarchy menu timezone"
             ],
             "supported_versions": "omarchy 4.5.x",
@@ -8269,7 +8472,6 @@
                 "plymouth"
             ],
             "source_references": [
-                "update.config.plymouth",
                 "omarchy refresh plymouth"
             ],
             "supported_versions": "omarchy 4.5.x",
@@ -8430,7 +8632,7 @@
                 "drive encryption"
             ],
             "source_references": [
-                "update.password.drive",
+                "update.password",
                 "omarchy drive password"
             ],
             "supported_versions": "omarchy 4.5.x",
@@ -8453,7 +8655,7 @@
                 "user"
             ],
             "source_references": [
-                "update.password.user"
+                "update.password"
             ],
             "supported_versions": "omarchy 4.5.x",
             "validation_evidence": "route-reviewed",
@@ -8610,7 +8812,6 @@
                 "boot splash"
             ],
             "source_references": [
-                "appearance.unlock",
                 "omarchy plymouth switcher",
                 "omarchy plymouth set",
                 "omarchy plymouth set by theme",
@@ -8658,7 +8859,7 @@
                 "local models"
             ],
             "source_references": [
-                "install.ai.ollama"
+                "install.ai.cli.ollama"
             ],
             "supported_versions": "omarchy 4.5.x",
             "validation_evidence": "route-reviewed",
@@ -12408,12 +12609,111 @@
     "modes": {
         "advanced-config": 22,
         "external-helper": 22,
-        "native": 116,
+        "native": 118,
         "omarchy-panel": 22,
         "omarchy-wizard": 334
     },
     "unclassifiedCommands": [
+        "omarchy device touchpad",
+        "omarchy device touchscreen",
+        "omarchy games vibes copy",
+        "omarchy games vibes install",
+        "omarchy games vibes launch",
+        "omarchy games vibes remove",
+        "omarchy games vibes update",
+        "omarchy icons extras",
+        "omarchy icons install",
+        "omarchy icons remove",
+        "omarchy icons switcher",
+        "omarchy icons update",
+        "omarchy models",
+        "omarchy region"
     ],
     "unclassifiedMenu": [
+        "system.snapshots",
+        "system.snapshots.restore",
+        "system.firmware",
+        "setup.default.dictation.hex",
+        "setup.security.passwordless-login",
+        "setup.security.secure-boot",
+        "setup.region.language",
+        "setup.region.edition.global",
+        "setup.region.edition.cn",
+        "setup.network.hostname",
+        "install.style.icons",
+        "install.style.font.maple",
+        "install.browser.chromium",
+        "install.browser.ladybird",
+        "install.service.dingtalk",
+        "install.service.wechat",
+        "install.ai.desktop.antigravity",
+        "install.ai.desktop.herdr",
+        "install.ai.cli.claude",
+        "install.ai.cli.codex",
+        "install.ai.cli.opencode",
+        "install.ai.cli.amp",
+        "install.ai.cli.antigravity",
+        "install.ai.cli.copilot",
+        "install.ai.cli.crush",
+        "install.ai.cli.cursor",
+        "install.ai.cli.deepseek",
+        "install.ai.cli.devin",
+        "install.ai.cli.freebuff",
+        "install.ai.cli.grok",
+        "install.ai.cli.kilo",
+        "install.ai.cli.kimi",
+        "install.ai.cli.minimax",
+        "install.ai.cli.muse",
+        "install.ai.cli.oh-my-pi",
+        "install.ai.cli.ori",
+        "install.ai.cli.qwen",
+        "install.cli.basecamp",
+        "install.cli.cloudflare",
+        "install.cli.github",
+        "install.cli.hey",
+        "install.cli.hunk",
+        "install.ai.desktop.opencode",
+        "install.gaming.epic",
+        "install.gaming.vibes",
+        "install.gaming.moonlight",
+        "install.gaming.tools",
+        "remove.icons",
+        "remove.browser.chromium",
+        "remove.browser.ladybird",
+        "remove.ai.desktop.antigravity",
+        "remove.dictation.hex",
+        "remove.ai.cli.claude",
+        "remove.ai.cli.codex",
+        "remove.ai.cli.opencode",
+        "remove.ai.cli.amp",
+        "remove.ai.cli.antigravity",
+        "remove.ai.cli.copilot",
+        "remove.ai.cli.crush",
+        "remove.ai.cli.cursor",
+        "remove.ai.cli.deepseek",
+        "remove.ai.cli.devin",
+        "remove.ai.cli.freebuff",
+        "remove.ai.cli.grok",
+        "remove.ai.cli.kilo",
+        "remove.ai.cli.kimi",
+        "remove.ai.cli.minimax",
+        "remove.ai.cli.muse",
+        "remove.ai.cli.oh-my-pi",
+        "remove.ai.cli.ori",
+        "remove.ai.cli.qwen",
+        "remove.cli.basecamp",
+        "remove.cli.cloudflare",
+        "remove.cli.github",
+        "remove.cli.hey",
+        "remove.cli.hunk",
+        "remove.ai.desktop.opencode",
+        "remove.gaming.epic",
+        "remove.gaming.moonlight",
+        "remove.gaming.vibes",
+        "remove.gaming.tools",
+        "update.icons",
+        "update.games",
+        "update.process.browser",
+        "update.config.dock"
     ]
 }
