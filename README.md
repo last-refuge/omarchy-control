@@ -138,7 +138,7 @@ Run `omarchy-control compat` to inspect changed helpers. The 4.6 browser, editor
 
 ### Coverage
 
-| 118 | 23 | 335 | 22 | 22 |
+| 132 | 23 | 335 | 22 | 22 |
 | :---: | :---: | :---: | :---: | :---: |
 | native settings and pages | Omarchy panels | guided routes | specialist apps | config files |
 

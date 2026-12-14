@@ -1043,6 +1043,47 @@
   }
  },
  {
+  "id": "appearance.resize_border",
+  "page": "appearance",
+  "section": "Windows",
+  "label": "Resize on border",
+  "type": "toggle",
+  "domain": "C03",
+  "integration": "native",
+  "description": "Drag a window's border or gap to resize it.",
+  "keywords": [
+   "resize",
+   "drag"
+  ],
+  "sources": [],
+  "read": {
+   "kind": "hypr",
+   "option": "general:resize_on_border"
+  },
+  "write": {
+   "kind": "hypr",
+   "path": [
+    "general",
+    "resize_on_border"
+   ]
+  },
+  "recovery": "auto-undo",
+  "requiresCaps": [
+   "hyprland"
+  ],
+  "scope": "per-user",
+  "reloads": "Reloads Hyprland's configuration.",
+  "owned": true,
+  "profile": {
+   "portability": "portable",
+   "category": "windows",
+   "inherit": true,
+   "activation": [
+    "reloads-hyprland"
+   ]
+  }
+ },
+ {
   "id": "appearance.blur.status",
   "page": "appearance",
   "section": "Blur",
@@ -2233,6 +2274,91 @@
   }
  },
  {
+  "id": "desktop.column_width",
+  "page": "desktop",
+  "section": "Workspaces",
+  "label": "Scrolling column width",
+  "type": "float",
+  "domain": "C03",
+  "integration": "native",
+  "description": "Share of the screen a new column takes in the scrolling layout.",
+  "keywords": [
+   "scrolling",
+   "column"
+  ],
+  "sources": [],
+  "read": {
+   "kind": "hypr",
+   "option": "scrolling:column_width"
+  },
+  "write": {
+   "kind": "hypr",
+   "path": [
+    "scrolling",
+    "column_width"
+   ]
+  },
+  "recovery": "auto-undo",
+  "requiresCaps": [
+   "hyprland"
+  ],
+  "scope": "per-user",
+  "reloads": "Reloads Hyprland's configuration.",
+  "owned": true,
+  "min": 0.1,
+  "max": 1,
+  "step": 0.05,
+  "profile": {
+   "portability": "portable",
+   "category": "windows",
+   "inherit": true,
+   "activation": [
+    "reloads-hyprland"
+   ]
+  }
+ },
+ {
+  "id": "desktop.focus_on_activate",
+  "page": "desktop",
+  "section": "Workspaces",
+  "label": "Apps can take focus",
+  "type": "toggle",
+  "domain": "C03",
+  "integration": "native",
+  "description": "Focus a window when its app asks, like a link opening in the browser.",
+  "keywords": [
+   "focus",
+   "activate"
+  ],
+  "sources": [],
+  "read": {
+   "kind": "hypr",
+   "option": "misc:focus_on_activate"
+  },
+  "write": {
+   "kind": "hypr",
+   "path": [
+    "misc",
+    "focus_on_activate"
+   ]
+  },
+  "recovery": "auto-undo",
+  "requiresCaps": [
+   "hyprland"
+  ],
+  "scope": "per-user",
+  "reloads": "Reloads Hyprland's configuration.",
+  "owned": true,
+  "profile": {
+   "portability": "portable",
+   "category": "windows",
+   "inherit": true,
+   "activation": [
+    "reloads-hyprland"
+   ]
+  }
+ },
+ {
   "id": "desktop.dnd",
   "page": "desktop",
   "section": "Notifications",
@@ -2906,6 +3032,217 @@
   }
  },
  {
+  "id": "input.scroll_factor",
+  "page": "input",
+  "section": "Mouse",
+  "label": "Wheel scroll speed",
+  "type": "float",
+  "domain": "C05",
+  "integration": "native",
+  "description": "",
+  "keywords": [
+   "scroll",
+   "wheel"
+  ],
+  "sources": [],
+  "read": {
+   "kind": "hypr",
+   "option": "input:scroll_factor"
+  },
+  "write": {
+   "kind": "hypr",
+   "path": [
+    "input",
+    "scroll_factor"
+   ]
+  },
+  "recovery": "auto-undo",
+  "requiresCaps": [
+   "hyprland"
+  ],
+  "scope": "per-user",
+  "reloads": "Reloads Hyprland's configuration.",
+  "owned": true,
+  "min": 0.1,
+  "max": 3,
+  "step": 0.1,
+  "profile": {
+   "portability": "portable",
+   "category": "input",
+   "inherit": true,
+   "activation": [
+    "reloads-hyprland"
+   ]
+  }
+ },
+ {
+  "id": "input.no_warps",
+  "page": "input",
+  "section": "Mouse",
+  "label": "Keep pointer in place",
+  "type": "toggle",
+  "domain": "C05",
+  "integration": "native",
+  "description": "Don't move the pointer to the window that gets focus.",
+  "keywords": [
+   "cursor",
+   "warp"
+  ],
+  "sources": [],
+  "read": {
+   "kind": "hypr",
+   "option": "cursor:no_warps"
+  },
+  "write": {
+   "kind": "hypr",
+   "path": [
+    "cursor",
+    "no_warps"
+   ]
+  },
+  "recovery": "auto-undo",
+  "requiresCaps": [
+   "hyprland"
+  ],
+  "scope": "per-user",
+  "reloads": "Reloads Hyprland's configuration.",
+  "owned": true,
+  "profile": {
+   "portability": "portable",
+   "category": "input",
+   "inherit": true,
+   "activation": [
+    "reloads-hyprland"
+   ]
+  }
+ },
+ {
+  "id": "input.hide_typing",
+  "page": "input",
+  "section": "Mouse",
+  "label": "Hide pointer while typing",
+  "type": "toggle",
+  "domain": "C05",
+  "integration": "native",
+  "description": "It comes back as soon as you move it.",
+  "keywords": [
+   "cursor"
+  ],
+  "sources": [],
+  "read": {
+   "kind": "hypr",
+   "option": "cursor:hide_on_key_press"
+  },
+  "write": {
+   "kind": "hypr",
+   "path": [
+    "cursor",
+    "hide_on_key_press"
+   ]
+  },
+  "recovery": "auto-undo",
+  "requiresCaps": [
+   "hyprland"
+  ],
+  "scope": "per-user",
+  "reloads": "Reloads Hyprland's configuration.",
+  "owned": true,
+  "profile": {
+   "portability": "portable",
+   "category": "input",
+   "inherit": true,
+   "activation": [
+    "reloads-hyprland"
+   ]
+  }
+ },
+ {
+  "id": "input.hide_idle",
+  "page": "input",
+  "section": "Mouse",
+  "label": "Hide idle pointer after",
+  "type": "int",
+  "domain": "C05",
+  "integration": "native",
+  "description": "0 keeps the pointer visible.",
+  "keywords": [
+   "cursor",
+   "timeout"
+  ],
+  "sources": [],
+  "read": {
+   "kind": "hypr",
+   "option": "cursor:inactive_timeout"
+  },
+  "write": {
+   "kind": "hypr",
+   "path": [
+    "cursor",
+    "inactive_timeout"
+   ]
+  },
+  "recovery": "auto-undo",
+  "requiresCaps": [
+   "hyprland"
+  ],
+  "scope": "per-user",
+  "reloads": "Reloads Hyprland's configuration.",
+  "owned": true,
+  "min": 0,
+  "max": 60,
+  "step": 1,
+  "unit": "s",
+  "profile": {
+   "portability": "portable",
+   "category": "input",
+   "inherit": true,
+   "activation": [
+    "reloads-hyprland"
+   ]
+  }
+ },
+ {
+  "id": "input.middle_paste",
+  "page": "input",
+  "section": "Mouse",
+  "label": "Middle-click paste",
+  "type": "toggle",
+  "domain": "C05",
+  "integration": "native",
+  "description": "Paste the last selected text with the middle button.",
+  "keywords": [
+   "primary selection",
+   "paste"
+  ],
+  "sources": [],
+  "read": {
+   "kind": "hypr",
+   "option": "misc:middle_click_paste"
+  },
+  "write": {
+   "kind": "hypr",
+   "path": [
+    "misc",
+    "middle_click_paste"
+   ]
+  },
+  "recovery": "auto-undo",
+  "requiresCaps": [
+   "hyprland"
+  ],
+  "scope": "per-user",
+  "reloads": "Reloads Hyprland's configuration.",
+  "owned": true,
+  "profile": {
+   "portability": "portable",
+   "category": "input",
+   "inherit": true,
+   "activation": [
+    "reloads-hyprland"
+   ]
+  }
+ },
+ {
   "id": "input.tp_natural",
   "page": "input",
   "section": "Touchpad",
@@ -3172,6 +3509,288 @@
     "label": "Four fingers"
    }
   ],
+  "requiresHardware": [
+   "touchpad"
+  ],
+  "profile": {
+   "portability": "portable",
+   "category": "input",
+   "inherit": true,
+   "activation": [
+    "reloads-hyprland"
+   ]
+  }
+ },
+ {
+  "id": "input.tp_tapdrag",
+  "page": "input",
+  "section": "Touchpad",
+  "label": "Tap and drag",
+  "type": "toggle",
+  "domain": "C05",
+  "integration": "native",
+  "description": "Tap, then touch again and move to drag.",
+  "keywords": [
+   "drag"
+  ],
+  "sources": [],
+  "read": {
+   "kind": "hypr",
+   "option": "input:touchpad:tap-and-drag"
+  },
+  "write": {
+   "kind": "hypr",
+   "path": [
+    "input",
+    "touchpad",
+    "tap_and_drag"
+   ]
+  },
+  "recovery": "auto-undo",
+  "requiresCaps": [
+   "hyprland"
+  ],
+  "scope": "per-user",
+  "reloads": "Reloads Hyprland's configuration.",
+  "owned": true,
+  "requiresHardware": [
+   "touchpad"
+  ],
+  "profile": {
+   "portability": "portable",
+   "category": "input",
+   "inherit": true,
+   "activation": [
+    "reloads-hyprland"
+   ]
+  }
+ },
+ {
+  "id": "input.tp_draglock",
+  "page": "input",
+  "section": "Touchpad",
+  "label": "Drag lock",
+  "type": "choice",
+  "domain": "C05",
+  "integration": "native",
+  "description": "Keep dragging when you lift your finger for a moment mid-drag.",
+  "keywords": [
+   "drag"
+  ],
+  "sources": [],
+  "read": {
+   "kind": "hypr",
+   "option": "input:touchpad:drag_lock"
+  },
+  "write": {
+   "kind": "hypr",
+   "path": [
+    "input",
+    "touchpad",
+    "drag_lock"
+   ]
+  },
+  "recovery": "auto-undo",
+  "requiresCaps": [
+   "hyprland"
+  ],
+  "scope": "per-user",
+  "reloads": "Reloads Hyprland's configuration.",
+  "owned": true,
+  "choices": [
+   {
+    "value": "0",
+    "label": "Off"
+   },
+   {
+    "value": "1",
+    "label": "Short pause"
+   },
+   {
+    "value": "2",
+    "label": "Until tapped"
+   }
+  ],
+  "requiresHardware": [
+   "touchpad"
+  ],
+  "profile": {
+   "portability": "portable",
+   "category": "input",
+   "inherit": true,
+   "activation": [
+    "reloads-hyprland"
+   ]
+  }
+ },
+ {
+  "id": "input.tp_middle",
+  "page": "input",
+  "section": "Touchpad",
+  "label": "Press both buttons for middle click",
+  "type": "toggle",
+  "domain": "C05",
+  "integration": "native",
+  "description": "",
+  "keywords": [
+   "middle click"
+  ],
+  "sources": [],
+  "read": {
+   "kind": "hypr",
+   "option": "input:touchpad:middle_button_emulation"
+  },
+  "write": {
+   "kind": "hypr",
+   "path": [
+    "input",
+    "touchpad",
+    "middle_button_emulation"
+   ]
+  },
+  "recovery": "auto-undo",
+  "requiresCaps": [
+   "hyprland"
+  ],
+  "scope": "per-user",
+  "reloads": "Reloads Hyprland's configuration.",
+  "owned": true,
+  "requiresHardware": [
+   "touchpad"
+  ],
+  "profile": {
+   "portability": "portable",
+   "category": "input",
+   "inherit": true,
+   "activation": [
+    "reloads-hyprland"
+   ]
+  }
+ },
+ {
+  "id": "input.swipe_distance",
+  "page": "input",
+  "section": "Touchpad",
+  "label": "Workspace swipe distance",
+  "type": "int",
+  "domain": "C05",
+  "integration": "native",
+  "description": "How far your fingers travel for a full workspace switch.",
+  "keywords": [
+   "gesture",
+   "swipe"
+  ],
+  "sources": [],
+  "read": {
+   "kind": "hypr",
+   "option": "gestures:workspace_swipe_distance"
+  },
+  "write": {
+   "kind": "hypr",
+   "path": [
+    "gestures",
+    "workspace_swipe_distance"
+   ]
+  },
+  "recovery": "auto-undo",
+  "requiresCaps": [
+   "hyprland"
+  ],
+  "scope": "per-user",
+  "reloads": "Reloads Hyprland's configuration.",
+  "owned": true,
+  "min": 100,
+  "max": 1000,
+  "step": 50,
+  "unit": "px",
+  "requiresHardware": [
+   "touchpad"
+  ],
+  "profile": {
+   "portability": "portable",
+   "category": "input",
+   "inherit": true,
+   "activation": [
+    "reloads-hyprland"
+   ]
+  }
+ },
+ {
+  "id": "input.swipe_invert",
+  "page": "input",
+  "section": "Touchpad",
+  "label": "Invert workspace swipe",
+  "type": "toggle",
+  "domain": "C05",
+  "integration": "native",
+  "description": "Swap which way left and right swipes move between workspaces.",
+  "keywords": [
+   "gesture",
+   "swipe"
+  ],
+  "sources": [],
+  "read": {
+   "kind": "hypr",
+   "option": "gestures:workspace_swipe_invert"
+  },
+  "write": {
+   "kind": "hypr",
+   "path": [
+    "gestures",
+    "workspace_swipe_invert"
+   ]
+  },
+  "recovery": "auto-undo",
+  "requiresCaps": [
+   "hyprland"
+  ],
+  "scope": "per-user",
+  "reloads": "Reloads Hyprland's configuration.",
+  "owned": true,
+  "requiresHardware": [
+   "touchpad"
+  ],
+  "profile": {
+   "portability": "portable",
+   "category": "input",
+   "inherit": true,
+   "activation": [
+    "reloads-hyprland"
+   ]
+  }
+ },
+ {
+  "id": "input.swipe_new",
+  "page": "input",
+  "section": "Touchpad",
+  "label": "Swipe past the last workspace",
+  "type": "toggle",
+  "domain": "C05",
+  "integration": "native",
+  "description": "Swiping beyond the last workspace opens a new empty one.",
+  "keywords": [
+   "gesture",
+   "swipe"
+  ],
+  "sources": [],
+  "read": {
+   "kind": "hypr",
+   "option": "gestures:workspace_swipe_create_new"
+  },
+  "write": {
+   "kind": "hypr",
+   "path": [
+    "gestures",
+    "workspace_swipe_create_new"
+   ]
+  },
+  "recovery": "auto-undo",
+  "requiresCaps": [
+   "hyprland"
+  ],
+  "scope": "per-user",
+  "reloads": "Reloads Hyprland's configuration.",
+  "owned": true,
   "requiresHardware": [
    "touchpad"
   ],

@@ -1,7 +1,7 @@
 {
     "claimedCommands": 302,
     "claimedMenu": 356,
-    "entries": 520,
+    "entries": 534,
     "excludedCommands": 131,
     "excludedMenu": 0,
     "exclusions": {
@@ -886,6 +886,29 @@
             "applicable_capability": [
                 "hyprland"
             ],
+            "apply_restart_semantics": "Reloads Hyprland's configuration.",
+            "domain": "C03",
+            "id": "appearance.resize_border",
+            "implementation_status": "implemented",
+            "integration_mode": "native",
+            "known_limitation": "",
+            "read_method": "hypr",
+            "recovery_class": "auto-undo",
+            "searchable_labels": [
+                "Resize on border",
+                "resize",
+                "drag"
+            ],
+            "source_references": [
+            ],
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
+            "validation_evidence": "fixture-tests",
+            "write_or_launch_method": "hypr"
+        },
+        {
+            "applicable_capability": [
+                "hyprland"
+            ],
             "apply_restart_semantics": "",
             "domain": "C03",
             "id": "appearance.blur.status",
@@ -1424,6 +1447,52 @@
         },
         {
             "applicable_capability": [
+                "hyprland"
+            ],
+            "apply_restart_semantics": "Reloads Hyprland's configuration.",
+            "domain": "C03",
+            "id": "desktop.column_width",
+            "implementation_status": "implemented",
+            "integration_mode": "native",
+            "known_limitation": "",
+            "read_method": "hypr",
+            "recovery_class": "auto-undo",
+            "searchable_labels": [
+                "Scrolling column width",
+                "scrolling",
+                "column"
+            ],
+            "source_references": [
+            ],
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
+            "validation_evidence": "fixture-tests",
+            "write_or_launch_method": "hypr"
+        },
+        {
+            "applicable_capability": [
+                "hyprland"
+            ],
+            "apply_restart_semantics": "Reloads Hyprland's configuration.",
+            "domain": "C03",
+            "id": "desktop.focus_on_activate",
+            "implementation_status": "implemented",
+            "integration_mode": "native",
+            "known_limitation": "",
+            "read_method": "hypr",
+            "recovery_class": "auto-undo",
+            "searchable_labels": [
+                "Apps can take focus",
+                "focus",
+                "activate"
+            ],
+            "source_references": [
+            ],
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
+            "validation_evidence": "fixture-tests",
+            "write_or_launch_method": "hypr"
+        },
+        {
+            "applicable_capability": [
                 "shell"
             ],
             "apply_restart_semantics": "",
@@ -1735,6 +1804,120 @@
         },
         {
             "applicable_capability": [
+                "hyprland"
+            ],
+            "apply_restart_semantics": "Reloads Hyprland's configuration.",
+            "domain": "C05",
+            "id": "input.scroll_factor",
+            "implementation_status": "implemented",
+            "integration_mode": "native",
+            "known_limitation": "",
+            "read_method": "hypr",
+            "recovery_class": "auto-undo",
+            "searchable_labels": [
+                "Wheel scroll speed",
+                "scroll",
+                "wheel"
+            ],
+            "source_references": [
+            ],
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
+            "validation_evidence": "fixture-tests",
+            "write_or_launch_method": "hypr"
+        },
+        {
+            "applicable_capability": [
+                "hyprland"
+            ],
+            "apply_restart_semantics": "Reloads Hyprland's configuration.",
+            "domain": "C05",
+            "id": "input.no_warps",
+            "implementation_status": "implemented",
+            "integration_mode": "native",
+            "known_limitation": "",
+            "read_method": "hypr",
+            "recovery_class": "auto-undo",
+            "searchable_labels": [
+                "Keep pointer in place",
+                "cursor",
+                "warp"
+            ],
+            "source_references": [
+            ],
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
+            "validation_evidence": "fixture-tests",
+            "write_or_launch_method": "hypr"
+        },
+        {
+            "applicable_capability": [
+                "hyprland"
+            ],
+            "apply_restart_semantics": "Reloads Hyprland's configuration.",
+            "domain": "C05",
+            "id": "input.hide_typing",
+            "implementation_status": "implemented",
+            "integration_mode": "native",
+            "known_limitation": "",
+            "read_method": "hypr",
+            "recovery_class": "auto-undo",
+            "searchable_labels": [
+                "Hide pointer while typing",
+                "cursor"
+            ],
+            "source_references": [
+            ],
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
+            "validation_evidence": "fixture-tests",
+            "write_or_launch_method": "hypr"
+        },
+        {
+            "applicable_capability": [
+                "hyprland"
+            ],
+            "apply_restart_semantics": "Reloads Hyprland's configuration.",
+            "domain": "C05",
+            "id": "input.hide_idle",
+            "implementation_status": "implemented",
+            "integration_mode": "native",
+            "known_limitation": "",
+            "read_method": "hypr",
+            "recovery_class": "auto-undo",
+            "searchable_labels": [
+                "Hide idle pointer after",
+                "cursor",
+                "timeout"
+            ],
+            "source_references": [
+            ],
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
+            "validation_evidence": "fixture-tests",
+            "write_or_launch_method": "hypr"
+        },
+        {
+            "applicable_capability": [
+                "hyprland"
+            ],
+            "apply_restart_semantics": "Reloads Hyprland's configuration.",
+            "domain": "C05",
+            "id": "input.middle_paste",
+            "implementation_status": "implemented",
+            "integration_mode": "native",
+            "known_limitation": "",
+            "read_method": "hypr",
+            "recovery_class": "auto-undo",
+            "searchable_labels": [
+                "Middle-click paste",
+                "primary selection",
+                "paste"
+            ],
+            "source_references": [
+            ],
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
+            "validation_evidence": "fixture-tests",
+            "write_or_launch_method": "hypr"
+        },
+        {
+            "applicable_capability": [
                 "hyprland",
                 "touchpad"
             ],
@@ -1869,6 +2052,147 @@
             ],
             "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "apply, read back, and undo with real Omarchy scripts and real Hyprland in an isolated nested session, 2026-11-06 (tools/nested-check.py)",
+            "write_or_launch_method": "hypr"
+        },
+        {
+            "applicable_capability": [
+                "hyprland",
+                "touchpad"
+            ],
+            "apply_restart_semantics": "Reloads Hyprland's configuration.",
+            "domain": "C05",
+            "id": "input.tp_tapdrag",
+            "implementation_status": "implemented",
+            "integration_mode": "native",
+            "known_limitation": "",
+            "read_method": "hypr",
+            "recovery_class": "auto-undo",
+            "searchable_labels": [
+                "Tap and drag",
+                "drag"
+            ],
+            "source_references": [
+            ],
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
+            "validation_evidence": "fixture-tests",
+            "write_or_launch_method": "hypr"
+        },
+        {
+            "applicable_capability": [
+                "hyprland",
+                "touchpad"
+            ],
+            "apply_restart_semantics": "Reloads Hyprland's configuration.",
+            "domain": "C05",
+            "id": "input.tp_draglock",
+            "implementation_status": "implemented",
+            "integration_mode": "native",
+            "known_limitation": "",
+            "read_method": "hypr",
+            "recovery_class": "auto-undo",
+            "searchable_labels": [
+                "Drag lock",
+                "drag"
+            ],
+            "source_references": [
+            ],
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
+            "validation_evidence": "fixture-tests",
+            "write_or_launch_method": "hypr"
+        },
+        {
+            "applicable_capability": [
+                "hyprland",
+                "touchpad"
+            ],
+            "apply_restart_semantics": "Reloads Hyprland's configuration.",
+            "domain": "C05",
+            "id": "input.tp_middle",
+            "implementation_status": "implemented",
+            "integration_mode": "native",
+            "known_limitation": "",
+            "read_method": "hypr",
+            "recovery_class": "auto-undo",
+            "searchable_labels": [
+                "Press both buttons for middle click",
+                "middle click"
+            ],
+            "source_references": [
+            ],
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
+            "validation_evidence": "fixture-tests",
+            "write_or_launch_method": "hypr"
+        },
+        {
+            "applicable_capability": [
+                "hyprland",
+                "touchpad"
+            ],
+            "apply_restart_semantics": "Reloads Hyprland's configuration.",
+            "domain": "C05",
+            "id": "input.swipe_distance",
+            "implementation_status": "implemented",
+            "integration_mode": "native",
+            "known_limitation": "",
+            "read_method": "hypr",
+            "recovery_class": "auto-undo",
+            "searchable_labels": [
+                "Workspace swipe distance",
+                "gesture",
+                "swipe"
+            ],
+            "source_references": [
+            ],
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
+            "validation_evidence": "fixture-tests",
+            "write_or_launch_method": "hypr"
+        },
+        {
+            "applicable_capability": [
+                "hyprland",
+                "touchpad"
+            ],
+            "apply_restart_semantics": "Reloads Hyprland's configuration.",
+            "domain": "C05",
+            "id": "input.swipe_invert",
+            "implementation_status": "implemented",
+            "integration_mode": "native",
+            "known_limitation": "",
+            "read_method": "hypr",
+            "recovery_class": "auto-undo",
+            "searchable_labels": [
+                "Invert workspace swipe",
+                "gesture",
+                "swipe"
+            ],
+            "source_references": [
+            ],
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
+            "validation_evidence": "fixture-tests",
+            "write_or_launch_method": "hypr"
+        },
+        {
+            "applicable_capability": [
+                "hyprland",
+                "touchpad"
+            ],
+            "apply_restart_semantics": "Reloads Hyprland's configuration.",
+            "domain": "C05",
+            "id": "input.swipe_new",
+            "implementation_status": "implemented",
+            "integration_mode": "native",
+            "known_limitation": "",
+            "read_method": "hypr",
+            "recovery_class": "auto-undo",
+            "searchable_labels": [
+                "Swipe past the last workspace",
+                "gesture",
+                "swipe"
+            ],
+            "source_references": [
+            ],
+            "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
+            "validation_evidence": "fixture-tests",
             "write_or_launch_method": "hypr"
         },
         {
@@ -12548,7 +12872,7 @@
     "modes": {
         "advanced-config": 22,
         "external-helper": 22,
-        "native": 118,
+        "native": 132,
         "omarchy-panel": 23,
         "omarchy-wizard": 335
     },

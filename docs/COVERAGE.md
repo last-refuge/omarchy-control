@@ -8,12 +8,12 @@ Generated from the catalog by `bin/coverage` into the [ledger](coverage-ledger.j
 
 | Route | Count |
 | --- | --- |
-| Native typed settings and pages | 118 |
+| Native typed settings and pages | 132 |
 | Omarchy panels | 23 |
 | Guided setup routes | 335 |
 | Specialist apps and links | 22 |
 | Advanced config files | 22 |
-| **Total destinations** | **520** |
+| **Total destinations** | **534** |
 
 | Inventory | Routed | Excluded with a reason | Unclassified |
 | --- | --- | --- | --- |

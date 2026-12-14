@@ -31,6 +31,20 @@ case "${args[0]}" in
       input:touchpad:clickfinger_behavior) echo '{"bool":true}';;
       input:touchpad:disable_while_typing) echo '{"bool":true}';;
       input:touchpad:drag_3fg) echo '{"int":0}';;
+      input:touchpad:tap-and-drag) echo '{"bool":true}';;
+      input:touchpad:drag_lock) echo '{"int":0}';;
+      input:touchpad:middle_button_emulation) echo '{"bool":false}';;
+      input:scroll_factor) echo '{"float":1.000000}';;
+      cursor:no_warps) echo '{"bool":false}';;
+      cursor:hide_on_key_press) echo '{"bool":true}';;
+      cursor:inactive_timeout) echo '{"float":0.000000}';;
+      misc:middle_click_paste) echo '{"bool":true}';;
+      misc:focus_on_activate) echo '{"bool":true}';;
+      general:resize_on_border) echo '{"bool":true}';;
+      scrolling:column_width) echo '{"float":0.490000}';;
+      gestures:workspace_swipe_distance) echo '{"int":300}';;
+      gestures:workspace_swipe_invert) echo '{"bool":true}';;
+      gestures:workspace_swipe_create_new) echo '{"bool":true}';;
       # Blur as Hyprland would hold it: Omarchy's defaults turn it off, a Glassy toggle
       # loads glass.lua, no-animations turns it off again unless Glassy windows load
       # after it, and Control's blur file comes last. Plain bash: the sandbox has no Python.
