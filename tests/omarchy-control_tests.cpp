@@ -9553,7 +9553,7 @@ private slots:
         QStringList expected;
         for (const auto *entry : catalog.entriesForPage("input"))
             expected << entry->id;
-        QCOMPARE(expected.size(), 36);
+        QCOMPARE(expected.size(), 47);
         QStringList sortedPlaced = placed, sortedExpected = expected;
         sortedPlaced.sort();
         sortedExpected.sort();
@@ -9561,8 +9561,8 @@ private slots:
         // The touchpad switch is the Touchpad panel's heading, and counts once there.
         QCOMPARE(header, QString("input.touchpad"));
         QCOMPARE(byPanel.value("Keyboard").size(), 4);
-        QCOMPARE(byPanel.value("Mouse").size(), 4);
-        QCOMPARE(byPanel.value("Touchpad").size(), 8);
+        QCOMPARE(byPanel.value("Mouse").size(), 9);
+        QCOMPARE(byPanel.value("Touchpad").size(), 14);
         QCOMPARE(byPanel.value("Touchscreen").size(), 1);
         QCOMPARE(byPanel.value("Typing").size(), 3);
         QCOMPARE(byPanel.value("Dictation").size(), 8);
@@ -12578,7 +12578,7 @@ esac)SH");
             for (const QString &key : traits.activation)
                 QVERIFY2(ProfileTraits::describeActivation(key) != key, qPrintable(entry.id + ": " + key));
         }
-        QCOMPARE(portable, 43);
+        QCOMPARE(portable, 57);
     }
     void profileRoundTripsBetweenMachines() {
         QTemporaryDir store;
@@ -12704,7 +12704,7 @@ esac)SH");
         // Touchpad choices cannot be read without a touchpad, so they are shown, not saved.
         QCOMPARE(items.value("input.tp_natural").change, QString("excluded"));
         QVERIFY(items.value("input.tp_natural").reason.contains("touchpad"));
-        QCOMPARE(result.profile.settings.size(), 7);
+        QCOMPARE(result.profile.settings.size(), 12);
         // A category that does not exist is refused, not guessed at.
         selection = {};
         selection.categories = {"everything"};
