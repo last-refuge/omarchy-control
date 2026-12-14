@@ -177,6 +177,10 @@ try:
         ("displays.scale", "1.25"),
         ("input.repeat_rate", "31"), ("input.repeat_delay", "300"), ("input.numlock", "true"), ("input.sensitivity", "0.25"), ("input.accel", "flat"),
         ("input.natural_mouse", "true"), ("input.follow_mouse", "2"),
+        ("desktop.column_width", "0.6"), ("desktop.focus_on_activate", "false"), ("appearance.resize_border", "false"),
+        ("input.scroll_factor", "1.5"), ("input.no_warps", "true"), ("input.hide_typing", "false"), ("input.hide_idle", "5"), ("input.middle_paste", "false"),
+        ("input.tp_tapdrag", "false"), ("input.tp_draglock", "2"), ("input.tp_middle", "true"),
+        ("input.swipe_distance", "450"), ("input.swipe_invert", "false"), ("input.swipe_new", "false"),
         ("power.idle.lock", "600"), ("power.idle.screensaver", "60"), ("power.stayawake", "true"), ("power.screensaver", "false"), ("power.suspend", "false"),
         ("apps.default.editor", "vim"),
     ]

@@ -2623,6 +2623,64 @@ esac
         QVERIFY(readAll(s.env.configHome + "/hypr/hyprland.lua").contains("hypr.mine"));
         Q_UNUSED(stock);
     }
+    void hyprWindowAndInputSettingsRoundTrip_data() {
+        QTest::addColumn<QString>("id");
+        QTest::addColumn<QString>("page");
+        QTest::addColumn<QString>("section");
+        QTest::addColumn<QString>("option");
+        QTest::addColumn<QString>("luaKey");
+        QTest::addColumn<QString>("stock");
+        QTest::addColumn<QString>("value");
+        QTest::newRow("column width") << "desktop.column_width" << "desktop" << "Workspaces" << "scrolling:column_width" << "column_width" << R"({"float":0.490000})" << "0.6";
+        QTest::newRow("focus on activate") << "desktop.focus_on_activate" << "desktop" << "Workspaces" << "misc:focus_on_activate" << "focus_on_activate" << R"({"bool":true})" << "false";
+        QTest::newRow("resize on border") << "appearance.resize_border" << "appearance" << "Windows" << "general:resize_on_border" << "resize_on_border" << R"({"bool":true})" << "false";
+        QTest::newRow("wheel scroll speed") << "input.scroll_factor" << "input" << "Mouse" << "input:scroll_factor" << "scroll_factor" << R"({"float":1.000000})" << "1.5";
+        QTest::newRow("no warps") << "input.no_warps" << "input" << "Mouse" << "cursor:no_warps" << "no_warps" << R"({"bool":false})" << "true";
+        QTest::newRow("hide while typing") << "input.hide_typing" << "input" << "Mouse" << "cursor:hide_on_key_press" << "hide_on_key_press" << R"({"bool":true})" << "false";
+        QTest::newRow("hide idle pointer") << "input.hide_idle" << "input" << "Mouse" << "cursor:inactive_timeout" << "inactive_timeout" << R"({"float":0.000000})" << "5";
+        QTest::newRow("middle-click paste") << "input.middle_paste" << "input" << "Mouse" << "misc:middle_click_paste" << "middle_click_paste" << R"({"bool":true})" << "false";
+        QTest::newRow("tap and drag") << "input.tp_tapdrag" << "input" << "Touchpad" << "input:touchpad:tap-and-drag" << "tap_and_drag" << R"({"bool":true})" << "false";
+        QTest::newRow("drag lock") << "input.tp_draglock" << "input" << "Touchpad" << "input:touchpad:drag_lock" << "drag_lock" << R"({"int":0})" << "2";
+        QTest::newRow("middle button emulation") << "input.tp_middle" << "input" << "Touchpad" << "input:touchpad:middle_button_emulation" << "middle_button_emulation" << R"({"bool":false})" << "true";
+        QTest::newRow("swipe distance") << "input.swipe_distance" << "input" << "Touchpad" << "gestures:workspace_swipe_distance" << "workspace_swipe_distance" << R"({"int":300})" << "450";
+        QTest::newRow("swipe invert") << "input.swipe_invert" << "input" << "Touchpad" << "gestures:workspace_swipe_invert" << "workspace_swipe_invert" << R"({"bool":true})" << "false";
+        QTest::newRow("swipe create new") << "input.swipe_new" << "input" << "Touchpad" << "gestures:workspace_swipe_create_new" << "workspace_swipe_create_new" << R"({"bool":true})" << "false";
+    }
+    void hyprWindowAndInputSettingsRoundTrip() {
+        QFETCH(QString, id);
+        QFETCH(QString, page);
+        QFETCH(QString, section);
+        QFETCH(QString, option);
+        QFETCH(QString, luaKey);
+        QFETCH(QString, stock);
+        QFETCH(QString, value);
+        Sandbox s;
+        const QString state = s.dir.path() + "/hypr-" + QString(option).replace(':', '_');
+        const QString kind = value == "true" || value == "false" ? "bool" : "float";
+        s.minimalHyprland("[ \"${args[0]}\" = reload ] && v=$(sed -n 's/^ *" + luaKey + " = \\([^,]*\\),$/\\1/p' \"$HOME/.config/hypr/omarchy-control.lua\" | tail -n 1) && [ -n \"$v\" ] && echo \"{\\\"" + kind + "\\\":$v}\" > '" + state + "'\nexit 0");
+        writeFile(state, stock.toUtf8());
+        AppCore core(s.env);
+        core.capabilities.scanServicesBlocking();
+
+        const auto *entry = core.catalog.find(id);
+        QVERIFY(entry);
+        QCOMPARE(entry->page, page);
+        QCOMPARE(entry->section, section);
+        QCOMPARE(entry->read.value("option").toString(), option);
+        QCOMPARE(entry->write.value("path").toArray().last().toString(), luaKey);
+
+        bool ok = false;
+        ReadResult read = readSetting(core.engine, id);
+        QCOMPARE(read.value, SettingsEngine::parseHyprOption(stock.toUtf8(), &ok));
+        QVERIFY(!read.isOverride);
+
+        const Transaction tx = applySetting(core.engine, id, value);
+        QCOMPARE(tx.phase, QString("committed"));
+        QVERIFY(readAll(s.env.configHome + "/hypr/omarchy-control.lua").contains((luaKey + " = " + value).toUtf8()));
+        read = readSetting(core.engine, id);
+        QCOMPARE(read.value, value);
+        QVERIFY(read.isOverride);
+    }
     void hyprOverrideRollsBackOnNewConfigError() {
         Sandbox s;
         s.minimalHyprland();
