@@ -125,18 +125,44 @@
   "omarchy-weather-location": "c0ff6801196e6b8d3ee609172366ff5672c10a37dead92474e5d16bdffe86693"
  },
  "delegates46": {
+  "omarchy-agent-account-threshold": [
+   "omarchy-agent-account-state"
+  ],
   "omarchy-bar": [
    "omarchy-shell-config"
+  ],
+  "omarchy-camera": [
+   "omarchy-camera-tuning"
   ],
   "omarchy-debug": [
    "omarchy-battery-status"
   ],
+  "omarchy-default-agent": [
+   "omarchy-agent-launcher",
+   "omarchy-agent-account-dispatch",
+   "omarchy-agent-instructions"
+  ],
+  "omarchy-default-browser": [
+   "omarchy-cmd-default-browser"
+  ],
   "omarchy-dock": [
    "omarchy-shell-config"
+  ],
+  "omarchy-icons-set": [
+   "omarchy-theme-set-icons",
+   "omarchy-icons-list",
+   "omarchy-icons-current"
   ],
   "omarchy-language": [
    "omarchy-locale-session",
    "omarchy-font-set"
+  ],
+  "omarchy-refresh-dock": [
+   "omarchy-dock",
+   "omarchy-shell-config"
+  ],
+  "omarchy-region-formats": [
+   "omarchy-locale-session"
   ],
   "omarchy-theme-bg-set": [
    "omarchy-theme-bg-boot-intro",
@@ -165,11 +191,32 @@
  "hyprland": "0.56",
  "omarchy": "4.5.0-3",
  "reviewed46": {
+  "omarchy-agent-account-dispatch": [
+   "f3ec7fd3917cb3f1606a9a3b2077adaf0465c1522e0c3b63b841314f9745bedb"
+  ],
+  "omarchy-agent-account-state": [
+   "332ff6d36df0dcdf6dbcfe7f8c56c86c147d1d915ec36c06d7b30c853c04c14d"
+  ],
+  "omarchy-agent-account-threshold": [
+   "9d4d259e00cec33a5c31996b99953bec0503c46739972b617a03c8d486499953"
+  ],
+  "omarchy-agent-instructions": [
+   "482f883b07148180c14701da03edecbad764a28945b2c7b24ac1b4265434cb8c"
+  ],
+  "omarchy-agent-launcher": [
+   "b951f2c6ead32c43a162f7c0afa126dc4cba10b8eb28e5a86f1dcf131e42046d"
+  ],
+  "omarchy-audio-mv7plus": [
+   "636ebffeed230fdc69c8865435f7dec466310432be3a4bb8559f4ccab6f2429b"
+  ],
   "omarchy-audio-output-sink": [
    "02786468c8646d8f65a8ab6355cb4f1e460aff21d2f22c1034da1011c445c97c"
   ],
   "omarchy-bar": [
    "bcfefcf3a7c952afe5a25e766e97f186d93137b01debd18a1b976c74b97b775a"
+  ],
+  "omarchy-battery-limit": [
+   "588155995129859915c1fd01edaa671c27fc1650326d0f3a6449f369dc1c9e9f"
   ],
   "omarchy-battery-status": [
    "ee8326a689df888ff5b03166e17bbad6e3166d5bbd65219f3edbc631256cae83"
@@ -180,8 +227,27 @@
   "omarchy-brightness-display": [
    "f55f1b10bec427b5ab8ef45befe9c81504dd3f7078c9dac7f953094043dd6c22"
   ],
+  "omarchy-camera": [
+   "d7d3de9f722180c47e4655198d61865c23a2b068072d7cdc154b454c974a0760"
+  ],
+  "omarchy-camera-tuning": [
+   "0f09aa5dc574c0b56e533c01d7abae6989794e9992cd47dfe58bfb9cc59156bd",
+   "8b8267600859aa4692accc35618114b32c8cb25ae3014d845abfe527a97aeaa2"
+  ],
+  "omarchy-cmd-default-browser": [
+   "7e877b60ec80f7d00ca0480aff22acf50eeacdafe4cf98585556e055a95073c5"
+  ],
   "omarchy-debug": [
    "bd179cae4182d262b58c38a2b665c53c0f530fb257e8feda672f966a440e6f59"
+  ],
+  "omarchy-default-agent": [
+   "ee4b6e9aeec8b5a424d624827164223750d07d7d54a7e5f2fc31ac9ddf5081d3"
+  ],
+  "omarchy-default-browser": [
+   "8a6700b9ce844236a9cc9154d4999d7018dacfaf08ba44a83e5b866812bc376f"
+  ],
+  "omarchy-default-editor": [
+   "424b2a7540355ea7acf4e7bfad2e80fa6fd11cbca5f60e40db0e9bd7d295d551"
   ],
   "omarchy-default-terminal": [
    "ac5522661a587c56aae26b06c76cd055b088a4c6f3fccaa577387873615bebad"
@@ -216,6 +282,15 @@
   "omarchy-hyprland-workspace-layout-default": [
    "ff066acaf9b821a0fd8f2771bae6f68fb47208d11514d62dfb6bff7c185c648f"
   ],
+  "omarchy-icons-current": [
+   "3990094c13773e88e74930002a1c33385d2fd35fa6a954632f0f72ec3cd50e4c"
+  ],
+  "omarchy-icons-list": [
+   "88ddb21507768b95b78eb9b72c3183f8100684262d1a2d75a957a4a624e7e848"
+  ],
+  "omarchy-icons-set": [
+   "e46c9e31fa23324f3735683731eb34c64093e73f12285d37e12cd148bdf30a33"
+  ],
   "omarchy-language": [
    "7069db256c8fd10a2fd23245c656f5438e8d9e473e10030759d86650f99851e6"
   ],
@@ -224,6 +299,12 @@
   ],
   "omarchy-plugin-remove": [
    "9cab051f3c6cd8575d46395e0dd6dc84d536a0aefe69579b690ad1962bdef824"
+  ],
+  "omarchy-refresh-dock": [
+   "f8806affe2efe92e11bb71aa2ff0a8dbd3ebda2c3d34e15df8379916694c2fa2"
+  ],
+  "omarchy-region-formats": [
+   "c4b85b784a27cfa5679f3cfa35e985db18dfba3f31210c76877e31abca3fbb98"
   ],
   "omarchy-runs-hyprsunset": [
    "f427f692e0b4d00dfe17e5fa51feb86978d4e2e93e8aa681d3544f7d59ce2889"
@@ -269,6 +350,9 @@
    "7d4bfc9ffece2d5a070e1eb6dc57629c83046f17239c0166918f22d13a92f5a7"
   ]
  },
+ "reviewedHyprland": [
+  "0.57.2"
+ ],
  "settings": {
   "appearance.animations": "omarchy-toggle-animations",
   "appearance.background": "omarchy-theme-bg-set",
@@ -282,6 +366,7 @@
    "omarchy-theme-set",
    "omarchy-theme-set-gnome"
   ],
+  "appearance.omarchy_icons": "omarchy-icons-set",
   "appearance.singlewindow": "omarchy-hyprland-toggle",
   "appearance.textsize": "omarchy-display-text-size",
   "appearance.theme": "omarchy-theme-set",
@@ -309,12 +394,14 @@
   "input.touchscreen": "omarchy-toggle-touchscreen",
   "network.band": "omarchy-network-band",
   "network.dns": "omarchy-dns",
+  "power.charge_limit": "omarchy-battery-limit",
   "power.profile": "omarchy-powerprofiles-set",
   "power.profile.ac": "omarchy-powerprofiles-set",
   "power.profile.battery": "omarchy-powerprofiles-set",
   "power.screensaver": "omarchy-toggle-screensaver",
   "power.stayawake": "omarchy-toggle-idle",
   "power.suspend": "omarchy-toggle-suspend",
+  "system.formats": "omarchy-region-formats",
   "system.language": "omarchy-language",
   "system.weather": "omarchy-weather-location"
  }

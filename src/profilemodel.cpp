@@ -14,6 +14,7 @@
 #include <cstring>
 #include <functional>
 
+#include "compat.h"
 #include "fileops.h"
 
 namespace {
@@ -664,7 +665,7 @@ bool Profile::hasUnsupportedSections() const {
     return !packages.isEmpty() || !desktop.isEmpty() || !files.isEmpty() || !assets.isEmpty();
 }
 
-ProfileTraits ProfileTraits::of(const CatalogEntry &entry) {
+ProfileTraits ProfileTraits::of(const CatalogEntry &entry, const QString &omarchyVersion) {
     ProfileTraits traits;
     const QJsonObject block = entry.profile;
     traits.portability = block.value("portability").toString();
@@ -673,6 +674,13 @@ ProfileTraits ProfileTraits::of(const CatalogEntry &entry) {
     traits.inherit = block.value("inherit").toBool();
     traits.hasStock = block.contains("stock");
     traits.stock = block.value("stock").toString();
+    // Compare against the target computer's defaults. If the version
+    // probe failed, a saved profile must not silently replace a local choice.
+    if (block.contains("stock46")) {
+        traits.hasStock = Compat::supportsOmarchy(omarchyVersion);
+        if (Compat::isOmarchy46(omarchyVersion))
+            traits.stock = block.value("stock46").toString();
+    }
     for (const QJsonValue &value : block.value("after").toArray())
         traits.after << value.toString();
     for (const QJsonValue &value : block.value("activation").toArray())

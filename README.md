@@ -128,21 +128,23 @@ Under **System & maintenance → Language and time**, **Automatic time zone upda
 
 The window follows your theme and language live, works by keyboard alone, and mirrors for right-to-left languages. Its translations were made with AI agents, starting from Omarchy's own, and are open to review by native speakers. While it runs, its icon sits in the bar's tray: closing the window keeps it there, and a click brings the window back to the workspace you are on. Quit from the tray's menu, or with <kbd>Q</kbd>. Without a tray, closing quits. Screenshots use a synthetic machine with fictional values.
 
-### Omarchy 4.6 in the v0.7.1 development build
+### Omarchy 4.6 in v0.7.1
 
 Control recognizes Omarchy 4.6.0 and 4.6.1 alongside 4.5.x. On 4.6, open **Desktop → Dock** to choose visibility and background. On 4.5 the automatic hiding switch stays available. Profiles skip incompatible dock controls and explain why.
 
-On 4.6, **Keep** saves supported extended layouts using Omarchy's physical monitor identities. If Control detects older display rules, ambiguous monitors or a layout it cannot safely save, use the Omarchy display panel. Control leaves existing rules in place. See [Display previews](docs/DISPLAY-PREVIEWS.md).
+Choose [Omarchy artwork, regional formats, gestures and battery limits](docs/EVERYDAY-46.md) independently of desktop icon packs, language and power profiles. Open [Agents and models, Device controls or Rollcall](docs/FEATURES.md) to refresh local model and account information, tune supported cameras and microphones, or run hardware checks.
 
-Run `omarchy-control compat` to inspect changed helpers. The 4.6 browser, editor and direct scaling helpers still require review before writing. Full desktop and hardware acceptance is pending. See the [4.6 plan and remaining work](docs/OMARCHY-4.6-PLAN.md).
+On 4.6, **Displays → Arrangement** previews scale and layout changes together. **Keep** saves supported extended layouts by physical monitor identity. [Preview migration](docs/DISPLAY-PREVIEWS.md) can move an existing Control layout to that store after checking for conflicts. Mirror and extend use Omarchy's display panel.
+
+Run `omarchy-control compat` to inspect changed helpers. Direct scaling stays blocked on 4.6. Browser and editor preference changes avoid the broader setup workflows. See the [4.6 support plan](docs/OMARCHY-4.6-PLAN.md) for outstanding hardware and release checks.
 
 ### Coverage
 
-| 118 | 23 | 335 | 22 | 22 |
+| 127 | 26 | 437 | 24 | 22 |
 | :---: | :---: | :---: | :---: | :---: |
 | native settings and pages | Omarchy panels | guided routes | specialist apps | config files |
 
-Every public Omarchy command and menu row in the 4.5 inventory has a destination or a recorded reason for exclusion, [reported by route](docs/COVERAGE.md).
+Every public Omarchy command and menu row in the 4.5 and 4.6.1 inventories has a destination or a recorded reason for exclusion, [reported by route](docs/COVERAGE.md).
 
 ## How changes stay safe
 

@@ -395,6 +395,30 @@
   {
    "pattern": "omarchy brightness *",
    "reason": "Used by the Screen brightness setting and backlight action."
+  },
+  {
+   "pattern": "omarchy agent look app",
+   "reason": "Developer screenshot harness that runs an arbitrary build."
+  },
+  {
+   "pattern": "omarchy agent look plugin",
+   "reason": "Developer preview of a plugin under construction."
+  },
+  {
+   "pattern": "omarchy agent look page",
+   "reason": "Website screenshot and console diagnostics for developers."
+  },
+  {
+   "pattern": "omarchy agent look theme",
+   "reason": "Renders a theme for development without changing the desktop."
+  },
+  {
+   "pattern": "omarchy control",
+   "reason": "The installed Control application itself."
+  },
+  {
+   "pattern": "omarchy dictation hex",
+   "reason": "Recording belongs to the dictation shortcut. The backend is selected in Input."
   }
  ],
  "menu": [

@@ -15,6 +15,10 @@
   "evidence": "apply, read back, and undo with real Omarchy scripts and real Hyprland in an isolated nested session, 2026-11-06 (tools/nested-check.py)",
   "status": "verified"
  },
+ "appearance.background.intros": {
+  "evidence": "fixture-tests, live read ok 2026-12-16 (Omarchy 4.6.1-1)",
+  "status": "implemented"
+ },
  "appearance.blur.brightness": {
   "evidence": "apply, read back, and undo with real Omarchy scripts and real Hyprland in an isolated nested session, 2026-11-09 (tools/nested-check.py)",
   "status": "verified"
@@ -42,6 +46,10 @@
  "appearance.blur.special": {
   "evidence": "apply, read back, and undo with real Omarchy scripts and real Hyprland in an isolated nested session, 2026-11-09 (tools/nested-check.py)",
   "status": "verified"
+ },
+ "appearance.blur.status": {
+  "evidence": "fixture-tests, live read ok 2026-12-16 (Omarchy 4.6.1-1)",
+  "status": "implemented"
  },
  "appearance.blur.strength": {
   "evidence": "apply, read back, and undo with real Omarchy scripts and real Hyprland in an isolated nested session, 2026-11-09 (tools/nested-check.py)",
@@ -93,6 +101,14 @@
  },
  "appearance.icons": {
   "evidence": "fixture-tests; live read ok 2026-11-06 (Omarchy 4.5.0-3)",
+  "status": "implemented"
+ },
+ "appearance.icons.launcher": {
+  "evidence": "fixture-tests, live read ok 2026-12-16 (Omarchy 4.6.1-1)",
+  "status": "implemented"
+ },
+ "appearance.omarchy_icons": {
+  "evidence": "fixture-tests, live read ok 2026-12-16 (Omarchy 4.6.1-1)",
   "status": "implemented"
  },
  "appearance.plymouth": {
@@ -167,9 +183,17 @@
   "evidence": "apply, read back, and undo with real Omarchy scripts and real Hyprland in an isolated nested session, 2026-11-06 (tools/nested-check.py)",
   "status": "verified"
  },
+ "desktop.dock.background": {
+  "evidence": "fixture-tests, live read ok 2026-12-16 (Omarchy 4.6.1-1)",
+  "status": "implemented"
+ },
  "desktop.dock.position": {
   "evidence": "apply, read back, and undo with real Omarchy scripts and real Hyprland in an isolated nested session, 2026-11-06 (tools/nested-check.py)",
   "status": "verified"
+ },
+ "desktop.dock.visibility": {
+  "evidence": "fixture-tests, live read ok 2026-12-16 (Omarchy 4.6.1-1)",
+  "status": "implemented"
  },
  "desktop.layout": {
   "evidence": "apply, read back, and undo with real Omarchy scripts and real Hyprland in an isolated nested session, 2026-11-06 (tools/nested-check.py)",
@@ -218,6 +242,14 @@
  "input.follow_mouse": {
   "evidence": "apply, read back, and undo with real Omarchy scripts and real Hyprland in an isolated nested session, 2026-11-06 (tools/nested-check.py)",
   "status": "verified"
+ },
+ "input.gestures": {
+  "evidence": "fixture-tests, live read custom 2026-12-16 (Omarchy 4.6.1-1)",
+  "status": "implemented"
+ },
+ "input.keyboard.toprow": {
+  "evidence": "fixture-tests, live read ok 2026-12-16 (Omarchy 4.6.1-1)",
+  "status": "implemented"
  },
  "input.natural_mouse": {
   "evidence": "apply, read back, and undo with real Omarchy scripts and real Hyprland in an isolated nested session, 2026-11-06 (tools/nested-check.py)",
@@ -271,12 +303,20 @@
   "evidence": "apply, read back, and undo with real Omarchy scripts and real Hyprland in an isolated nested session, 2026-11-06 (tools/nested-check.py)",
   "status": "verified"
  },
+ "native.rollcall": {
+  "evidence": "live report 2026-12-16 (Omarchy 4.6.1-1), 8 passed and 2 skipped",
+  "status": "implemented"
+ },
  "network.band": {
   "evidence": "fixture-tests; live read ok 2026-11-06 (Omarchy 4.5.0-3)",
   "status": "implemented"
  },
  "network.dns": {
   "evidence": "fixture-tests; live read ok 2026-11-06 (Omarchy 4.5.0-3)",
+  "status": "implemented"
+ },
+ "power.charge_limit": {
+  "evidence": "fixture-tests, live read ok 2026-12-16 (Omarchy 4.6.1-1)",
   "status": "implemented"
  },
  "power.hibernation": {
@@ -319,6 +359,14 @@
   "evidence": "fixture-tests; live read ok 2026-11-06 (Omarchy 4.5.0-3)",
   "status": "implemented"
  },
+ "system.edition": {
+  "evidence": "fixture-tests, live read ok 2026-12-16 (Omarchy 4.6.1-1)",
+  "status": "implemented"
+ },
+ "system.formats": {
+  "evidence": "fixture-tests, live read ok 2026-12-16 (Omarchy 4.6.1-1)",
+  "status": "implemented"
+ },
  "system.kernel": {
   "evidence": "fixture-tests; live read ok 2026-11-06 (Omarchy 4.5.0-3)",
   "status": "implemented"
@@ -337,6 +385,10 @@
  },
  "system.timezone": {
   "evidence": "fixture-tests; live read ok 2026-11-06 (Omarchy 4.5.0-3)",
+  "status": "implemented"
+ },
+ "system.timezone.auto": {
+  "evidence": "fixture-tests, live read ok 2026-12-16 (Omarchy 4.6.1-1)",
   "status": "implemented"
  },
  "system.version": {

@@ -4,6 +4,7 @@
 #include <QHash>
 #include <QList>
 #include <QObject>
+#include <QPointer>
 #include <QStringList>
 #include <functional>
 
@@ -72,7 +73,8 @@ private:
     struct Pending {
         QStringList argv;
         CommandOptions options;
-        QObject *context = nullptr;
+        // Track the owner from submission, including time spent in the queue.
+        QPointer<QObject> context;
         bool hasContext = false;
         Callback callback;
     };

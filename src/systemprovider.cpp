@@ -3,6 +3,7 @@
 #include "iconthemes.h"
 
 #include <QCoreApplication>
+#include <QDateTime>
 #include <QDir>
 #include <QDirIterator>
 #include <QFile>
@@ -69,6 +70,62 @@ static QString readLine(const QString &path) {
     return file.open(QIODevice::ReadOnly) ? QString::fromUtf8(file.readLine(4096)).trimmed() : QString();
 }
 
+// The shell saves a sparse hourly log on hour boundaries, power changes and
+// display sleep. Keep unobserved hours empty and never fabricate a reading.
+static QByteArray batteryLog(const QString &path) {
+    const QFileInfo info(path);
+    QFile file(path);
+    if (!info.isFile() || info.isSymLink() || info.size() > 65536 || !file.open(QIODevice::ReadOnly))
+        return {};
+    return file.read(65536);
+}
+
+static void batteryHistory(const Env &env, QVariantMap &battery) {
+    const auto state = env.process.value("XDG_STATE_HOME", env.stateHome);
+    const auto usage = QJsonDocument::fromJson(batteryLog(state + "/omarchy/battery/usage.json")).object();
+    const auto current = QDateTime::currentSecsSinceEpoch() / 3600 * 3600;
+    QVariantList history;
+    int recorded = 0, screen = 0, screenHours = 0;
+    for (int i = 23; i >= 0; --i) {
+        const auto start = current - i * 3600;
+        const auto hour = usage.value(QString::number(start)).toObject();
+        QVariantMap point{{"start", start}};
+        const double level = hour.value("level").toDouble(-1);
+        if (level >= 0 && level <= 100) {
+            point["level"] = level;
+            ++recorded;
+        }
+        const int seconds = hour.value("screen").toInt(-1);
+        if (seconds >= 0 && seconds <= 3600) {
+            screen += seconds;
+            ++screenHours;
+        }
+        history << point;
+    }
+    if (recorded) battery["history"] = history;
+    if (screenHours) {
+        battery["screenOnSeconds"] = screen;
+        battery["screenHoursRecorded"] = screenHours;
+    }
+
+    // The sleep hook omits invalid telemetry. Ignore short and plugged-in
+    // sessions using the same criteria as omarchy-battery-status.
+    QHash<QByteArray, QByteArray> sleep;
+    for (const auto &line : batteryLog(env.sys("/run/omarchy/last-sleep")).split('\n')) {
+        const auto pair = line.split('\t');
+        if (pair.size() != 2) continue;
+        if (sleep.contains(pair.first())) return;
+        sleep.insert(pair.first(), pair.last());
+    }
+    const int duration = sleep.value("duration_s").toInt();
+    bool valid = false;
+    const double drain = sleep.value("delta_pct").toDouble(&valid);
+    if (sleep.value("ac_plugged") == "0" && duration >= 300 && valid && drain >= 0 && drain <= 100) {
+        battery["lastSleepSeconds"] = duration;
+        battery["lastSleepDrain"] = drain;
+    }
+}
+
 static bool traversableParents(QString path) {
     for (;;) {
         const QFileInfo parent(QFileInfo(path).absolutePath());
@@ -122,7 +179,7 @@ void SystemProvider::refreshFacts(const QString &section) {
             for (const auto &name : QDir(path).entryList(QDir::Dirs | QDir::NoDotAndDotDot)) {
                 const QString base = path + "/" + name, type = readLine(base + "/type");
                 if (type.isEmpty()) { presenceKnown = false; complete = false; continue; }
-                if (type != QLatin1String("Battery")) continue;
+                if (type != QLatin1String("Battery") || readLine(base + "/present") == "0" || readLine(base + "/scope") == "Device") continue;
                 bool known = false, cyclesKnown = false;
                 const int percent = readLine(base + "/capacity").toInt(&known), cycles = readLine(base + "/cycle_count").toInt(&cyclesKnown);
                 known &= percent >= 0 && percent <= 100; cyclesKnown &= cycles >= 0;
@@ -130,11 +187,23 @@ void SystemProvider::refreshFacts(const QString &section) {
                 QVariantMap device{{"name", name}, {"path", base}, {"present", true}, {"percent", known ? percent : -1}, {"capacityKnown", known},
                                    {"status", status}, {"statusKnown", !status.isEmpty()}, {"cyclesKnown", cyclesKnown}};
                 if (cyclesKnown) device["cycles"] = cycles;
+                for (const auto &prefix : {QStringLiteral("energy"), QStringLiteral("charge")}) {
+                    const qint64 full = readLine(base + "/" + prefix + "_full").toLongLong();
+                    const qint64 design = readLine(base + "/" + prefix + "_full_design").toLongLong();
+                    if (full <= 0) continue;
+                    if (prefix == "energy") device["fullWh"] = double(full) / 1000000;
+                    if (design <= 0) continue;
+                    device["healthPercent"] = qRound(qMin(100.0, 100.0 * full / design));
+                    break;
+                }
+                const int threshold = readLine(base + "/charge_control_end_threshold").toInt();
+                if (threshold > 0 && threshold < 100) device["chargeLimitPercent"] = threshold;
                 devices << device;
                 complete &= known && !status.isEmpty();
             }
         }
         m_battery = devices.isEmpty() ? QVariantMap{} : devices.first().toMap();
+        if (!devices.isEmpty()) batteryHistory(env, m_battery);
         m_battery["devices"] = devices; m_battery["presenceKnown"] = presenceKnown || !devices.isEmpty();
         if (presenceKnown || !devices.isEmpty()) m_battery["present"] = !devices.isEmpty();
         state("battery", complete ? "ok" : !devices.isEmpty() ? "partial" : "unavailable", complete ? QString() : "Battery presence or readings could not be read completely.", path);

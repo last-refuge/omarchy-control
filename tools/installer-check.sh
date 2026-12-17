@@ -4,10 +4,16 @@
 #   tools/installer-check.sh <directory with the package and SHA256SUMS>
 set -eu
 
+# The installer skips sudo when run as root, bypassing the disposable pacman wrapper.
+if (( EUID == 0 )); then
+  echo "Run installer checks as an unprivileged user." >&2
+  exit 2
+fi
+
 ROOT="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
 DIST="$(cd "${1:?Usage: tools/installer-check.sh <dist directory>}" && pwd)"
 WORK="$(mktemp -d)"
-INSTALLER="$ROOT/install.sh"
+INSTALLER="$WORK/integration-installer.sh"
 trap 'rm -rf "$WORK"' EXIT
 
 fail() { echo "FAIL: $*"; exit 1; }
@@ -15,6 +21,22 @@ pass() { echo "PASS: $*"; }
 
 PACKAGE="$(basename "$(ls "$DIST"/omarchy-control-[0-9]*.pkg.tar.zst)")"
 VERSION="$(sed -nE 's/^omarchy-control-([0-9.]+)-.*/\1/p' <<<"$PACKAGE")"
+
+# Redirect activation before the first invocation. The helper is absent for
+# the basic checks and supplied as a fixture for the activation checks.
+python3 - "$ROOT/install.sh" "$INSTALLER" "$WORK/agent-helper" <<'PY'
+from pathlib import Path
+import shlex, sys
+source = Path(sys.argv[1]).read_text()
+key = "local integration=/usr/lib/omarchy-control/agent-integration/user-recovery"
+if source.count(key) != 1:
+    raise SystemExit("Cannot isolate the installer's activation helper")
+Path(sys.argv[2]).write_text(source.replace(key, "local integration=" + shlex.quote(sys.argv[3])))
+PY
+mkdir "$WORK/hooks"
+for hook in 90-omarchy-control-agent-install.hook 90-omarchy-control-agent-remove.hook; do
+  ln -s /dev/null "$WORK/hooks/$hook"
+done
 
 mirror() {
   rm -rf "$WORK/mirror"
@@ -39,7 +61,7 @@ CONF
 echo "sudo \$*" >>"$WORK/sudo.log"
 [ "\$1" = pacman ] || exit 99
 shift
-exec fakeroot pacman --config "$WORK/pacman.conf" --root "$WORK/root" --dbpath "$WORK/root/var/lib/pacman" --cachedir "$WORK/cache" --noprogressbar -dd "\$@"
+exec fakeroot pacman --config "$WORK/pacman.conf" --root "$WORK/root" --dbpath "$WORK/root/var/lib/pacman" --cachedir "$WORK/cache" --hookdir "$WORK/hooks" --noscriptlet --noprogressbar -dd "\$@"
 SUDO
   chmod +x "$WORK/bin/sudo"
   : >"$WORK/sudo.log"
@@ -69,6 +91,13 @@ run_installer --yes --version "$VERSION" >"$WORK/log" 2>&1 || fail "pinned insta
 pass "installs a pinned version"
 
 fresh_root
+cp -r "$WORK/mirror/download/v$VERSION" "$WORK/mirror/download/v0.0.0"
+if run_installer --yes --version 0.0.0 >"$WORK/log" 2>&1; then fail "accepted the wrong pinned package"; fi
+grep -q 'requested version' "$WORK/log" || fail "did not identify wrong package version"
+[ ! -s "$WORK/sudo.log" ] || fail "pacman ran for the wrong pinned version"
+pass "refuses a checksum-valid package for a different version"
+
+fresh_root
 printf 'not the package' >"$WORK/mirror/latest/download/$PACKAGE"
 if run_installer --yes >"$WORK/log" 2>&1; then fail "accepted a tampered package"; fi
 grep -q 'did not match' "$WORK/log" || fail "wrong message for a tampered package: $(cat "$WORK/log")"
@@ -90,7 +119,7 @@ grep -q 'no terminal' "$WORK/log" || fail "wrong message with no terminal: $(cat
 pass "without a terminal it stops and explains --yes"
 
 # A download cut off midway must run nothing at all.
-head -c "$(($(wc -c <"$ROOT/install.sh") - 15))" "$ROOT/install.sh" >"$WORK/cut.sh"
+head -c "$(($(wc -c <"$INSTALLER") - 15))" "$INSTALLER" >"$WORK/cut.sh"
 fresh_root
 PATH="$WORK/bin:$PATH" OMARCHY_CONTROL_RELEASES="file://$WORK/mirror" bash "$WORK/cut.sh" --yes >"$WORK/log" 2>&1 || true
 [ ! -s "$WORK/sudo.log" ] || fail "a truncated script ran pacman"
@@ -114,31 +143,17 @@ else:
                       "outcome": "activated" if case == "deferred" else case,
                       "userManagerActivation": "deferred" if case == "deferred" else "confirmed"}))
 PY
-python3 - "$ROOT/install.sh" "$WORK/integration-installer.sh" "$WORK/agent-helper" <<'PY'
-from pathlib import Path
-import shlex, sys
-source = Path(sys.argv[1]).read_text()
-key = "local integration=/usr/lib/omarchy-control/agent-integration/user-recovery"
-assert source.count(key) == 1
-Path(sys.argv[2]).write_text(source.replace(key, "local integration=" + shlex.quote(sys.argv[3])))
-PY
-INSTALLER="$WORK/integration-installer.sh"
 mirror
 fresh_root
 for selected in activated deferred opted_out failure malformed; do
   OC_INSTALLER_ACTIVATION_CASE="$selected" OC_INSTALLER_ACTIVATION_LOG="$WORK/activation.log" run_installer --yes >"$WORK/log" 2>&1 || fail "activation outcome made the installed app look uninstalled"
-  if ((EUID == 0)); then
-    grep -q 'root was not registered' "$WORK/log" || fail "root was offered user registration"
-    [ ! -e "$WORK/activation.log" ] || fail "root invoked the activation helper"
-  else
-    case "$selected" in
-      activated) grep -q 'Agent skills registered for this user' "$WORK/log" || fail "missing verified registration result" ;;
-      deferred) grep -q 'scheduling is prepared for the next session' "$WORK/log" || fail "deferred manager activation was misreported" ;;
-      opted_out) grep -q 'remains opted out' "$WORK/log" || fail "opt-out was misreported" ;;
-      failure) grep -q 'registration needs review' "$WORK/log" || fail "failed registration was misreported" ;;
-      malformed) grep -q 'registration was not confirmed' "$WORK/log" || fail "unconfirmed registration was misreported" ;;
-    esac
-    [ "$(tail -n 1 "$WORK/activation.log")" = "$EUID" ] || fail "activation used a different user"
-  fi
+  case "$selected" in
+    activated) grep -q 'Agent skills registered for this user' "$WORK/log" || fail "missing verified registration result" ;;
+    deferred) grep -q 'scheduling is prepared for the next session' "$WORK/log" || fail "deferred manager activation was misreported" ;;
+    opted_out) grep -q 'remains opted out' "$WORK/log" || fail "opt-out was misreported" ;;
+    failure) grep -q 'registration needs review' "$WORK/log" || fail "failed registration was misreported" ;;
+    malformed) grep -q 'registration was not confirmed' "$WORK/log" || fail "unconfirmed registration was misreported" ;;
+  esac
+  [ "$(tail -n 1 "$WORK/activation.log")" = "$EUID" ] || fail "activation used a different user"
 done
-pass "invoking-user activation reports verified, opted-out and unconfirmed outcomes without registering root"
+pass "activation reports verified, opted-out and unconfirmed outcomes for the invoking user"

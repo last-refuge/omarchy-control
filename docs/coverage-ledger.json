@@ -1,8 +1,8 @@
 {
-    "claimedCommands": 302,
-    "claimedMenu": 356,
-    "entries": 520,
-    "excludedCommands": 131,
+    "claimedCommands": 345,
+    "claimedMenu": 415,
+    "entries": 636,
+    "excludedCommands": 138,
     "excludedMenu": 0,
     "exclusions": {
         "commands": [
@@ -401,6 +401,30 @@
             {
                 "pattern": "omarchy brightness *",
                 "reason": "Used by the Screen brightness setting and backlight action."
+            },
+            {
+                "pattern": "omarchy agent look app",
+                "reason": "Developer screenshot harness that runs an arbitrary build."
+            },
+            {
+                "pattern": "omarchy agent look plugin",
+                "reason": "Developer preview of a plugin under construction."
+            },
+            {
+                "pattern": "omarchy agent look page",
+                "reason": "Website screenshot and console diagnostics for developers."
+            },
+            {
+                "pattern": "omarchy agent look theme",
+                "reason": "Renders a theme for development without changing the desktop."
+            },
+            {
+                "pattern": "omarchy control",
+                "reason": "The installed Control application itself."
+            },
+            {
+                "pattern": "omarchy dictation hex",
+                "reason": "Recording belongs to the dictation shortcut. The backend is selected in Input."
             }
         ],
         "menu": [
@@ -494,7 +518,7 @@
                 "appearance.background.intro"
             ],
             "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
-            "validation_evidence": "fixture-tests",
+            "validation_evidence": "fixture-tests, live read ok 2026-12-16 (Omarchy 4.6.1-1)",
             "write_or_launch_method": "cmd"
         },
         {
@@ -524,12 +548,43 @@
             "source_references": [
                 "gsettings get org.gnome.desktop.interface icon-theme",
                 "gsettings set org.gnome.desktop.interface icon-theme",
-                "omarchy-theme-set-gnome",
-                "appearance.icons"
+                "omarchy-theme-set-gnome"
             ],
             "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "fixture-tests; live read ok 2026-11-06 (Omarchy 4.5.0-3)",
             "write_or_launch_method": "icons"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-icons-current",
+                "omarchy-icons-set",
+                "omarchy-icons-list",
+                "omarchy-theme-set-icons"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C01",
+            "id": "appearance.omarchy_icons",
+            "implementation_status": "implemented",
+            "integration_mode": "native",
+            "known_limitation": "",
+            "read_method": "cmd",
+            "recovery_class": "auto-undo",
+            "searchable_labels": [
+                "Omarchy icon set",
+                "Papercraft",
+                "Original",
+                "recolor",
+                "app icons"
+            ],
+            "source_references": [
+                "appearance.icons",
+                "omarchy icons current",
+                "omarchy icons set",
+                "omarchy icons list"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "fixture-tests, live read ok 2026-12-16 (Omarchy 4.6.1-1)",
+            "write_or_launch_method": "cmd"
         },
         {
             "applicable_capability": [
@@ -559,7 +614,7 @@
                 "shell/services/AppLibrary.qml"
             ],
             "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
-            "validation_evidence": "fixture-tests",
+            "validation_evidence": "fixture-tests, live read ok 2026-12-16 (Omarchy 4.6.1-1)",
             "write_or_launch_method": "json"
         },
         {
@@ -908,7 +963,7 @@
             "source_references": [
             ],
             "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
-            "validation_evidence": "fixture-tests",
+            "validation_evidence": "fixture-tests, live read ok 2026-12-16 (Omarchy 4.6.1-1)",
             "write_or_launch_method": "none"
         },
         {
@@ -1368,7 +1423,7 @@
                 "appearance.dock.visibility*"
             ],
             "supported_versions": "omarchy 4.6.0, 4.6.1",
-            "validation_evidence": "fixture-tests",
+            "validation_evidence": "fixture-tests, live read ok 2026-12-16 (Omarchy 4.6.1-1)",
             "write_or_launch_method": "cmd"
         },
         {
@@ -1392,7 +1447,7 @@
                 "appearance.dock.background*"
             ],
             "supported_versions": "omarchy 4.6.0, 4.6.1",
-            "validation_evidence": "fixture-tests",
+            "validation_evidence": "fixture-tests, live read ok 2026-12-16 (Omarchy 4.6.1-1)",
             "write_or_launch_method": "cmd"
         },
         {
@@ -1644,6 +1699,32 @@
         },
         {
             "applicable_capability": [
+                "omarchy-device-keyboard-toprow"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C05",
+            "id": "input.keyboard.toprow",
+            "implementation_status": "implemented",
+            "integration_mode": "native",
+            "known_limitation": "",
+            "read_method": "cmd",
+            "recovery_class": "auto-undo",
+            "searchable_labels": [
+                "Keyboard top row",
+                "F1",
+                "F12",
+                "Fn lock",
+                "media keys"
+            ],
+            "source_references": [
+                "omarchy device keyboard toprow"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "fixture-tests, live read ok 2026-12-16 (Omarchy 4.6.1-1)",
+            "write_or_launch_method": "none"
+        },
+        {
+            "applicable_capability": [
                 "hyprland"
             ],
             "apply_restart_semantics": "Reloads Hyprland's configuration.",
@@ -1890,11 +1971,38 @@
             ],
             "source_references": [
                 "omarchy toggle touchpad",
-                "trigger.hardware.touchpad-*"
+                "trigger.hardware.touchpad-*",
+                "omarchy device touchpad"
             ],
             "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "apply, read back, and undo with real Omarchy scripts and real Hyprland in an isolated nested session, 2026-11-06 (tools/nested-check.py)",
             "write_or_launch_method": "cmd"
+        },
+        {
+            "applicable_capability": [
+                "hyprland",
+                "touchpad"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C05",
+            "id": "input.gestures",
+            "implementation_status": "implemented",
+            "integration_mode": "native",
+            "known_limitation": "",
+            "read_method": "gestures",
+            "recovery_class": "auto-undo",
+            "searchable_labels": [
+                "Default touchpad gestures",
+                "swipe",
+                "trackpad",
+                "gestures"
+            ],
+            "source_references": [
+                "omarchy_default_gestures"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "fixture-tests, live read custom 2026-12-16 (Omarchy 4.6.1-1)",
+            "write_or_launch_method": "gestures"
         },
         {
             "applicable_capability": [
@@ -1915,7 +2023,8 @@
             ],
             "source_references": [
                 "omarchy toggle touchscreen",
-                "trigger.hardware.touchscreen-*"
+                "trigger.hardware.touchscreen-*",
+                "omarchy device touchscreen"
             ],
             "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "fixture-tests; live read ok 2026-11-06 (Omarchy 4.5.0-3)",
@@ -2050,7 +2159,9 @@
                 "cloudflare",
                 "google dns",
                 "1.1.1.1",
-                "8.8.8.8"
+                "8.8.8.8",
+                "AliDNS",
+                "223.5.5.5"
             ],
             "source_references": [
                 "omarchy dns",
@@ -2111,6 +2222,33 @@
             ],
             "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "fixture-tests; live read ok 2026-11-06 (Omarchy 4.5.0-3)",
+            "write_or_launch_method": "cmd"
+        },
+        {
+            "applicable_capability": [
+                "battery",
+                "omarchy-battery-limit"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C12",
+            "id": "power.charge_limit",
+            "implementation_status": "implemented",
+            "integration_mode": "native",
+            "known_limitation": "",
+            "read_method": "cmd",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Battery charge limit",
+                "charge cap",
+                "battery threshold",
+                "top up",
+                "top-up once"
+            ],
+            "source_references": [
+                "omarchy battery limit"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "fixture-tests, live read ok 2026-12-16 (Omarchy 4.6.1-1)",
             "write_or_launch_method": "cmd"
         },
         {
@@ -2316,7 +2454,8 @@
                 "chrome",
                 "firefox",
                 "default browser",
-                "open links"
+                "open links",
+                "ladybird"
             ],
             "source_references": [
                 "omarchy default browser",
@@ -2365,7 +2504,8 @@
                 "Text editor",
                 "default editor",
                 "vscode",
-                "neovim"
+                "neovim",
+                "plain"
             ],
             "source_references": [
                 "omarchy default editor",
@@ -2579,11 +2719,65 @@
             ],
             "source_references": [
                 "omarchy language",
-                "setup.language"
+                "setup.language",
+                "setup.region.language"
             ],
             "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "fixture-tests; live read ok 2026-11-06 (Omarchy 4.5.0-3)",
             "write_or_launch_method": "cmd"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-region-formats",
+                "omarchy-locale-session"
+            ],
+            "apply_restart_semantics": "Open apps keep their formats until reopened.",
+            "domain": "C15",
+            "id": "system.formats",
+            "implementation_status": "implemented",
+            "integration_mode": "native",
+            "known_limitation": "",
+            "read_method": "cmd",
+            "recovery_class": "auto-undo",
+            "searchable_labels": [
+                "Regional formats",
+                "locale",
+                "region",
+                "date format",
+                "units",
+                "currency"
+            ],
+            "source_references": [
+                "omarchy region formats",
+                "setup.region.formats"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "fixture-tests, live read ok 2026-12-16 (Omarchy 4.6.1-1)",
+            "write_or_launch_method": "cmd"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-region"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C15",
+            "id": "system.edition",
+            "implementation_status": "implemented",
+            "integration_mode": "native",
+            "known_limitation": "",
+            "read_method": "cmd",
+            "recovery_class": "auto-undo",
+            "searchable_labels": [
+                "Omarchy edition",
+                "global",
+                "China"
+            ],
+            "source_references": [
+                "omarchy region"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "fixture-tests, live read ok 2026-12-16 (Omarchy 4.6.1-1)",
+            "write_or_launch_method": "none"
         },
         {
             "applicable_capability": [
@@ -2631,7 +2825,7 @@
             "source_references": [
             ],
             "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
-            "validation_evidence": "fixture-tests",
+            "validation_evidence": "fixture-tests, live read ok 2026-12-16 (Omarchy 4.6.1-1)",
             "write_or_launch_method": "automatic-timezone"
         },
         {
@@ -3359,7 +3553,9 @@
             "recovery_class": "no-undo",
             "searchable_labels": [
                 "Screen recording: with no audio",
-                "with no audio"
+                "with no audio",
+                "super shift ctrl alt c",
+                "alt print"
             ],
             "source_references": [
                 "trigger.capture.screenrecord.no-audio",
@@ -3532,7 +3728,8 @@
             "source_references": [
                 "trigger.hardware.hybrid-gpu-on",
                 "omarchy toggle hybrid gpu",
-                "trigger.hardware.hybrid-gpu-off"
+                "trigger.hardware.hybrid-gpu-off",
+                "omarchy device gpu hybrid"
             ],
             "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
@@ -5543,7 +5740,8 @@
             "recovery_class": "no-undo",
             "searchable_labels": [
                 "Install Cursor",
-                "cursor"
+                "cursor",
+                "Grok Build"
             ],
             "source_references": [
                 "install.editor.cursor",
@@ -5777,7 +5975,8 @@
             ],
             "source_references": [
                 "install.ai.amp",
-                "omarchy install and launch"
+                "omarchy install and launch",
+                "install.ai.desktop.amp"
             ],
             "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
@@ -5800,7 +5999,8 @@
             ],
             "source_references": [
                 "install.ai.chatgpt",
-                "omarchy install ai chatgpt"
+                "omarchy install ai chatgpt",
+                "install.ai.desktop.chatgpt"
             ],
             "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
@@ -5823,7 +6023,8 @@
             ],
             "source_references": [
                 "install.ai.claude",
-                "omarchy install ai claude"
+                "omarchy install ai claude",
+                "install.ai.desktop.claude"
             ],
             "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
@@ -5846,7 +6047,8 @@
             ],
             "source_references": [
                 "install.ai.grok-bot",
-                "omarchy install and launch"
+                "omarchy install and launch",
+                "install.ai.desktop.grok-bot"
             ],
             "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
@@ -5869,7 +6071,8 @@
             ],
             "source_references": [
                 "install.ai.hermes",
-                "omarchy install ai hermes"
+                "omarchy install ai hermes",
+                "install.ai.desktop.hermes"
             ],
             "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
@@ -5892,7 +6095,8 @@
             ],
             "source_references": [
                 "install.ai.lm-studio",
-                "omarchy install app"
+                "omarchy install app",
+                "install.ai.desktop.lm-studio"
             ],
             "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
@@ -5915,7 +6119,8 @@
             ],
             "source_references": [
                 "install.ai.openclaw",
-                "omarchy install ai openclaw"
+                "omarchy install ai openclaw",
+                "install.ai.desktop.openclaw"
             ],
             "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
@@ -5938,7 +6143,8 @@
             ],
             "source_references": [
                 "install.ai.perplexity",
-                "omarchy install and launch"
+                "omarchy install and launch",
+                "install.ai.desktop.perplexity"
             ],
             "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
@@ -5961,7 +6167,8 @@
             ],
             "source_references": [
                 "install.ai.t3-code",
-                "omarchy install ai t3 code"
+                "omarchy install ai t3 code",
+                "install.ai.desktop.t3-code"
             ],
             "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
@@ -6882,7 +7089,8 @@
             ],
             "source_references": [
                 "remove.ai.hermes",
-                "omarchy remove ai hermes"
+                "omarchy remove ai hermes",
+                "remove.ai.desktop.hermes"
             ],
             "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
@@ -7158,7 +7366,8 @@
             ],
             "source_references": [
                 "remove.ai.amp",
-                "omarchy remove ai amp"
+                "omarchy remove ai amp",
+                "remove.ai.desktop.amp"
             ],
             "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
@@ -7181,7 +7390,8 @@
             ],
             "source_references": [
                 "remove.ai.chatgpt",
-                "omarchy remove ai chatgpt"
+                "omarchy remove ai chatgpt",
+                "remove.ai.desktop.chatgpt"
             ],
             "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
@@ -7204,7 +7414,8 @@
             ],
             "source_references": [
                 "remove.ai.claude",
-                "omarchy remove ai claude"
+                "omarchy remove ai claude",
+                "remove.ai.desktop.claude"
             ],
             "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
@@ -7273,7 +7484,8 @@
             ],
             "source_references": [
                 "remove.ai.grok-bot",
-                "omarchy remove ai grok bot"
+                "omarchy remove ai grok bot",
+                "remove.ai.desktop.grok-bot"
             ],
             "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
@@ -7296,7 +7508,8 @@
             ],
             "source_references": [
                 "remove.ai.lm-studio",
-                "omarchy remove ai lm studio"
+                "omarchy remove ai lm studio",
+                "remove.ai.desktop.lm-studio"
             ],
             "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
@@ -7319,7 +7532,8 @@
             ],
             "source_references": [
                 "remove.ai.ollama",
-                "omarchy remove ai ollama"
+                "omarchy remove ai ollama",
+                "remove.ai.cli.ollama"
             ],
             "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
@@ -7342,7 +7556,8 @@
             ],
             "source_references": [
                 "remove.ai.openclaw",
-                "omarchy remove ai openclaw"
+                "omarchy remove ai openclaw",
+                "remove.ai.desktop.openclaw"
             ],
             "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
@@ -7365,7 +7580,8 @@
             ],
             "source_references": [
                 "remove.ai.perplexity",
-                "omarchy remove ai perplexity"
+                "omarchy remove ai perplexity",
+                "remove.ai.desktop.perplexity"
             ],
             "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
@@ -7388,7 +7604,8 @@
             ],
             "source_references": [
                 "remove.ai.t3-code",
-                "omarchy remove ai t3 code"
+                "omarchy remove ai t3 code",
+                "remove.ai.desktop.t3-code"
             ],
             "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
@@ -8737,6 +8954,8 @@
         },
         {
             "applicable_capability": [
+                "omarchy-install-app",
+                "omarchy-cmd-present"
             ],
             "apply_restart_semantics": "",
             "domain": "C20",
@@ -8752,11 +8971,12 @@
                 "local models"
             ],
             "source_references": [
-                "install.ai.ollama"
+                "install.ai.ollama",
+                "install.ai.cli.ollama"
             ],
             "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
-            "write_or_launch_method": "terminal"
+            "write_or_launch_method": "shell"
         },
         {
             "applicable_capability": [
@@ -8982,10 +9202,16 @@
                 "Open Omarchy network panel",
                 "wifi",
                 "join",
-                "password"
+                "password",
+                "ethernet",
+                "IPv4",
+                "DHCP",
+                "Wi-Fi band"
             ],
             "source_references": [
-                "omarchy network status"
+                "omarchy network status",
+                "omarchy network wifi",
+                "omarchy network ethernet"
             ],
             "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
@@ -9055,7 +9281,9 @@
             "searchable_labels": [
                 "Open Tailscale panel",
                 "vpn",
-                "mesh"
+                "mesh",
+                "rename",
+                "hostname"
             ],
             "source_references": [
             ],
@@ -9241,6 +9469,7 @@
                 "headphones"
             ],
             "source_references": [
+                "omarchy bluetooth"
             ],
             "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
@@ -9333,7 +9562,9 @@
                 "screen"
             ],
             "source_references": [
-                "omarchy monitor state"
+                "omarchy monitor state",
+                "omarchy hyprland monitor resolution",
+                "omarchy hyprland monitor rotate"
             ],
             "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
@@ -9939,7 +10170,8 @@
             "searchable_labels": [
                 "Start the default agent",
                 "claude",
-                "codex"
+                "codex",
+                "super shift ctrl a"
             ],
             "source_references": [
                 "omarchy agent",
@@ -10088,7 +10320,11 @@
                 "Open Agents panel",
                 "account switching",
                 "threshold",
-                "local models"
+                "local models",
+                "super ctrl x",
+                "pair models",
+                "model sharing",
+                "download models"
             ],
             "source_references": [
                 "omarchy.agents"
@@ -10708,6 +10944,7 @@
                 "Restore a system snapshot"
             ],
             "source_references": [
+                "system.snapshots.restore"
             ],
             "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
@@ -12543,14 +12780,2534 @@
             "supported_versions": "omarchy 4.5.x, 4.6.0, 4.6.1",
             "validation_evidence": "route-reviewed",
             "write_or_launch_method": "page"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-install-ai-cli"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "install.ai.cli.amp",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Install Amp CLI",
+                "Amp CLI"
+            ],
+            "source_references": [
+                "install.ai.cli.amp"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "terminal"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-install-ai-cli"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "install.ai.cli.antigravity",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Install Antigravity CLI",
+                "Antigravity CLI"
+            ],
+            "source_references": [
+                "install.ai.cli.antigravity"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "terminal"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-install-ai-cli"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "install.ai.cli.claude",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Install Claude Code CLI",
+                "Claude Code CLI"
+            ],
+            "source_references": [
+                "install.ai.cli.claude"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "terminal"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-install-ai-cli"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "install.ai.cli.codex",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Install Codex CLI",
+                "Codex CLI"
+            ],
+            "source_references": [
+                "install.ai.cli.codex"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "terminal"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-install-ai-cli"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "install.ai.cli.copilot",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Install GitHub Copilot CLI",
+                "GitHub Copilot CLI"
+            ],
+            "source_references": [
+                "install.ai.cli.copilot"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "terminal"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-install-ai-cli"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "install.ai.cli.crush",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Install Crush CLI",
+                "Crush CLI"
+            ],
+            "source_references": [
+                "install.ai.cli.crush"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "terminal"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-install-ai-cli"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "install.ai.cli.cursor",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Install Cursor CLI",
+                "Cursor CLI"
+            ],
+            "source_references": [
+                "install.ai.cli.cursor"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "terminal"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-install-ai-cli"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "install.ai.cli.deepseek",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Install DeepSeek Harness CLI",
+                "DeepSeek Harness CLI"
+            ],
+            "source_references": [
+                "install.ai.cli.deepseek"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "terminal"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-install-ai-cli"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "install.ai.cli.devin",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Install Devin CLI",
+                "Devin CLI"
+            ],
+            "source_references": [
+                "install.ai.cli.devin"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "terminal"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-install-ai-cli"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "install.ai.cli.freebuff",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Install Freebuff CLI",
+                "Freebuff CLI"
+            ],
+            "source_references": [
+                "install.ai.cli.freebuff"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "terminal"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-install-ai-cli"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "install.ai.cli.grok",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Install Grok Build CLI",
+                "Grok Build CLI"
+            ],
+            "source_references": [
+                "install.ai.cli.grok"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "terminal"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-install-ai-cli"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "install.ai.cli.kilo",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Install Kilo CLI",
+                "Kilo CLI"
+            ],
+            "source_references": [
+                "install.ai.cli.kilo"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "terminal"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-install-ai-cli"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "install.ai.cli.kimi",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Install Kimi Code CLI",
+                "Kimi Code CLI"
+            ],
+            "source_references": [
+                "install.ai.cli.kimi"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "terminal"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-install-ai-cli"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "install.ai.cli.minimax",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Install MiniMax Code CLI",
+                "MiniMax Code CLI"
+            ],
+            "source_references": [
+                "install.ai.cli.minimax"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "terminal"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-install-ai-cli"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "install.ai.cli.muse",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Install Muse Code CLI",
+                "Muse Code CLI"
+            ],
+            "source_references": [
+                "install.ai.cli.muse"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "terminal"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-install-ai-cli"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "install.ai.cli.oh-my-pi",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Install Oh My Pi CLI",
+                "Oh My Pi CLI"
+            ],
+            "source_references": [
+                "install.ai.cli.oh-my-pi"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "terminal"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-install-ai-cli"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "install.ai.cli.opencode",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Install OpenCode CLI",
+                "OpenCode CLI"
+            ],
+            "source_references": [
+                "install.ai.cli.opencode"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "terminal"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-install-ai-cli"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "install.ai.cli.ori",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Install Ori CLI",
+                "Ori CLI"
+            ],
+            "source_references": [
+                "install.ai.cli.ori"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "terminal"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-install-ai-cli"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "install.ai.cli.qwen",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Install Qwen Code CLI",
+                "Qwen Code CLI"
+            ],
+            "source_references": [
+                "install.ai.cli.qwen"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "terminal"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-install-and-launch"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "install.ai.desktop.antigravity",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Install Antigravity Desktop",
+                "Antigravity Desktop"
+            ],
+            "source_references": [
+                "install.ai.desktop.antigravity"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "exec"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-install-ai-herdr"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "install.ai.desktop.herdr",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Install Herdr Desktop",
+                "Herdr Desktop"
+            ],
+            "source_references": [
+                "install.ai.desktop.herdr"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "terminal"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-install-and-launch"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "install.ai.desktop.opencode",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Install OpenCode Desktop",
+                "OpenCode Desktop"
+            ],
+            "source_references": [
+                "install.ai.desktop.opencode"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "exec"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-install-browser"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "install.browser.chromium",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Install Chromium",
+                "Chromium"
+            ],
+            "source_references": [
+                "install.browser.chromium"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "terminal"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-install-browser"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "install.browser.ladybird",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Install Ladybird",
+                "Ladybird"
+            ],
+            "source_references": [
+                "install.browser.ladybird"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "terminal"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-install-cli-basecamp"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "install.cli.basecamp",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Install Basecamp CLI",
+                "Basecamp"
+            ],
+            "source_references": [
+                "install.cli.basecamp"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "terminal"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-pkg-add-curated"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "install.cli.cloudflare",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Install Cloudflare CLI",
+                "Cloudflare"
+            ],
+            "source_references": [
+                "install.cli.cloudflare"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "terminal"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-pkg-add-curated"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "install.cli.github",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Install GitHub CLI",
+                "GitHub"
+            ],
+            "source_references": [
+                "install.cli.github"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "terminal"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-install-cli-hey"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "install.cli.hey",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Install HEY CLI",
+                "HEY"
+            ],
+            "source_references": [
+                "install.cli.hey"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "terminal"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-pkg-add-curated"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "install.cli.hunk",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Install Hunk CLI",
+                "Hunk"
+            ],
+            "source_references": [
+                "install.cli.hunk"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "terminal"
+        },
+        {
+            "applicable_capability": [
+                "x86",
+                "omarchy-install-gaming-epic"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "install.gaming.epic",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Install Epic Games",
+                "Epic Games"
+            ],
+            "source_references": [
+                "install.gaming.epic"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "terminal"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-install-and-launch"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "install.gaming.moonlight",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Install Moonlight",
+                "Moonlight"
+            ],
+            "source_references": [
+                "install.gaming.moonlight"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "exec"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-install-gaming-tools"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "install.gaming.tools",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Install Gaming Tools",
+                "Gaming Tools"
+            ],
+            "source_references": [
+                "install.gaming.tools"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "terminal"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-games-vibes-install"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "install.gaming.vibes",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Install a Game Vibes game from Git",
+                "a Game Vibes game from Git"
+            ],
+            "source_references": [
+                "install.gaming.vibes"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "terminal"
+        },
+        {
+            "applicable_capability": [
+                "x86",
+                "omarchy-install-and-launch"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "install.service.dingtalk",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Install DingTalk",
+                "DingTalk"
+            ],
+            "source_references": [
+                "install.service.dingtalk"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "exec"
+        },
+        {
+            "applicable_capability": [
+                "x86",
+                "omarchy-install-and-launch"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "install.service.wechat",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Install WeChat",
+                "WeChat"
+            ],
+            "source_references": [
+                "install.service.wechat"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "exec"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-install-font"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "install.style.font.maple",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Install Maple Mono CN",
+                "Maple Mono CN"
+            ],
+            "source_references": [
+                "install.style.font.maple"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "exec"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-icons-install"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "install.style.icons",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Install an Omarchy icon set",
+                "an Omarchy icon set"
+            ],
+            "source_references": [
+                "install.style.icons"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "terminal"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-remove-ai-cli"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "remove.ai.cli.amp",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Remove Amp CLI",
+                "Amp CLI"
+            ],
+            "source_references": [
+                "remove.ai.cli.amp"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "terminal"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-remove-ai-cli"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "remove.ai.cli.antigravity",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Remove Antigravity CLI",
+                "Antigravity CLI"
+            ],
+            "source_references": [
+                "remove.ai.cli.antigravity"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "terminal"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-remove-ai-cli"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "remove.ai.cli.claude",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Remove Claude Code CLI",
+                "Claude Code CLI"
+            ],
+            "source_references": [
+                "remove.ai.cli.claude"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "terminal"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-remove-ai-cli"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "remove.ai.cli.codex",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Remove Codex CLI",
+                "Codex CLI"
+            ],
+            "source_references": [
+                "remove.ai.cli.codex"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "terminal"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-remove-ai-cli"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "remove.ai.cli.copilot",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Remove GitHub Copilot CLI",
+                "GitHub Copilot CLI"
+            ],
+            "source_references": [
+                "remove.ai.cli.copilot"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "terminal"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-remove-ai-cli"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "remove.ai.cli.crush",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Remove Crush CLI",
+                "Crush CLI"
+            ],
+            "source_references": [
+                "remove.ai.cli.crush"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "terminal"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-remove-ai-cli"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "remove.ai.cli.cursor",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Remove Cursor CLI",
+                "Cursor CLI"
+            ],
+            "source_references": [
+                "remove.ai.cli.cursor"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "terminal"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-remove-ai-cli"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "remove.ai.cli.deepseek",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Remove DeepSeek Harness CLI",
+                "DeepSeek Harness CLI"
+            ],
+            "source_references": [
+                "remove.ai.cli.deepseek"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "terminal"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-remove-ai-cli"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "remove.ai.cli.devin",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Remove Devin CLI",
+                "Devin CLI"
+            ],
+            "source_references": [
+                "remove.ai.cli.devin"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "terminal"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-remove-ai-cli"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "remove.ai.cli.freebuff",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Remove Freebuff CLI",
+                "Freebuff CLI"
+            ],
+            "source_references": [
+                "remove.ai.cli.freebuff"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "terminal"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-remove-ai-cli"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "remove.ai.cli.grok",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Remove Grok Build CLI",
+                "Grok Build CLI"
+            ],
+            "source_references": [
+                "remove.ai.cli.grok"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "terminal"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-remove-ai-cli"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "remove.ai.cli.kilo",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Remove Kilo CLI",
+                "Kilo CLI"
+            ],
+            "source_references": [
+                "remove.ai.cli.kilo"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "terminal"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-remove-ai-cli"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "remove.ai.cli.kimi",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Remove Kimi Code CLI",
+                "Kimi Code CLI"
+            ],
+            "source_references": [
+                "remove.ai.cli.kimi"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "terminal"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-remove-ai-cli"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "remove.ai.cli.minimax",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Remove MiniMax Code CLI",
+                "MiniMax Code CLI"
+            ],
+            "source_references": [
+                "remove.ai.cli.minimax"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "terminal"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-remove-ai-cli"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "remove.ai.cli.muse",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Remove Muse Code CLI",
+                "Muse Code CLI"
+            ],
+            "source_references": [
+                "remove.ai.cli.muse"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "terminal"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-remove-ai-cli"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "remove.ai.cli.oh-my-pi",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Remove Oh My Pi CLI",
+                "Oh My Pi CLI"
+            ],
+            "source_references": [
+                "remove.ai.cli.oh-my-pi"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "terminal"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-remove-ai-cli"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "remove.ai.cli.opencode",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Remove OpenCode CLI",
+                "OpenCode CLI"
+            ],
+            "source_references": [
+                "remove.ai.cli.opencode"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "terminal"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-remove-ai-cli"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "remove.ai.cli.ori",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Remove Ori CLI",
+                "Ori CLI"
+            ],
+            "source_references": [
+                "remove.ai.cli.ori"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "terminal"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-remove-ai-cli"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "remove.ai.cli.qwen",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Remove Qwen Code CLI",
+                "Qwen Code CLI"
+            ],
+            "source_references": [
+                "remove.ai.cli.qwen"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "terminal"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-remove-ai-antigravity"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "remove.ai.desktop.antigravity",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Remove Antigravity Desktop",
+                "Antigravity Desktop"
+            ],
+            "source_references": [
+                "remove.ai.desktop.antigravity"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "terminal"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-pkg-drop"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "remove.ai.desktop.opencode",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Remove OpenCode Desktop",
+                "OpenCode Desktop"
+            ],
+            "source_references": [
+                "remove.ai.desktop.opencode"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "terminal"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-remove-browser"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "remove.browser.chromium",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Remove Chromium",
+                "Chromium"
+            ],
+            "source_references": [
+                "remove.browser.chromium"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "terminal"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-remove-browser"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "remove.browser.ladybird",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Remove Ladybird",
+                "Ladybird"
+            ],
+            "source_references": [
+                "remove.browser.ladybird"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "terminal"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-pkg-drop"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "remove.cli.basecamp",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Remove Basecamp CLI",
+                "Basecamp"
+            ],
+            "source_references": [
+                "remove.cli.basecamp"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "terminal"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-pkg-drop"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "remove.cli.cloudflare",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Remove Cloudflare CLI",
+                "Cloudflare"
+            ],
+            "source_references": [
+                "remove.cli.cloudflare"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "terminal"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-pkg-drop"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "remove.cli.github",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Remove GitHub CLI",
+                "GitHub"
+            ],
+            "source_references": [
+                "remove.cli.github"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "terminal"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-pkg-drop"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "remove.cli.hey",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Remove HEY CLI",
+                "HEY"
+            ],
+            "source_references": [
+                "remove.cli.hey"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "terminal"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-pkg-drop"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "remove.cli.hunk",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Remove Hunk CLI",
+                "Hunk"
+            ],
+            "source_references": [
+                "remove.cli.hunk"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "terminal"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-remove-dictation-hex"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "remove.dictation.hex",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Remove Hex",
+                "Hex"
+            ],
+            "source_references": [
+                "remove.dictation.hex"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "terminal"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-remove-gaming-epic"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "remove.gaming.epic",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Remove Epic Games",
+                "Epic Games"
+            ],
+            "source_references": [
+                "remove.gaming.epic"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "terminal"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-remove-gaming-moonlight"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "remove.gaming.moonlight",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Remove Moonlight",
+                "Moonlight"
+            ],
+            "source_references": [
+                "remove.gaming.moonlight"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "terminal"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-remove-gaming-tools"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "remove.gaming.tools",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Remove Gaming Tools",
+                "Gaming Tools"
+            ],
+            "source_references": [
+                "remove.gaming.tools"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "terminal"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-games-vibes-remove"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "remove.gaming.vibes",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Remove a Game Vibes game",
+                "a Game Vibes game"
+            ],
+            "source_references": [
+                "remove.gaming.vibes"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "exec"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-icons-remove"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "remove.icons",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Remove an Omarchy icon set",
+                "an Omarchy icon set"
+            ],
+            "source_references": [
+                "remove.icons"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "exec"
+        },
+        {
+            "applicable_capability": [
+                "shell",
+                "omarchy-menu"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C22",
+            "id": "system.snapshots",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Browse boot snapshots"
+            ],
+            "source_references": [
+                "system.snapshots"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "exec"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-system"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C22",
+            "id": "system.firmware",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Restart into firmware settings",
+                "BIOS",
+                "EFI"
+            ],
+            "source_references": [
+                "system.firmware"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "exec"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-boot-switch"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C22",
+            "id": "setup.boot.switch",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Migrate to systemd-boot"
+            ],
+            "source_references": [
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "terminal"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-setup-security-secure-boot",
+                "omarchy-boot-secure"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C17",
+            "id": "setup.security.secure-boot",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Set up Secure Boot"
+            ],
+            "source_references": [
+                "setup.security.secure-boot",
+                "omarchy boot secure"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "terminal"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-setup-security-passwordless-login"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C17",
+            "id": "setup.security.passwordless-login",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Set up passwordless login"
+            ],
+            "source_references": [
+                "setup.security.passwordless-login"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "terminal"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-setup-hostname"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C10",
+            "id": "setup.network.hostname",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Change computer name",
+                "hostname"
+            ],
+            "source_references": [
+                "setup.network.hostname"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "terminal"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-hibernation-encrypted"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C12",
+            "id": "hibernation.encrypted",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Check hibernation encryption"
+            ],
+            "source_references": [
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "terminal"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-region-set"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C15",
+            "id": "setup.region.edition.cn",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Switch to the China edition"
+            ],
+            "source_references": [
+                "setup.region.edition.cn",
+                "omarchy region set"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "terminal"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-region-set"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C15",
+            "id": "setup.region.edition.global",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Switch to the Global edition"
+            ],
+            "source_references": [
+                "setup.region.edition.global",
+                "omarchy region set"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "terminal"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-menu-region-formats"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C15",
+            "id": "setup.region.picker",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Preview regional formats"
+            ],
+            "source_references": [
+                "omarchy menu region"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "exec"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-device-keyboard-toprow"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C05",
+            "id": "setup.toprow.mediakeys",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Use media keys by default"
+            ],
+            "source_references": [
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "terminal"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-device-keyboard-toprow"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C05",
+            "id": "setup.toprow.fnkeys",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Use function keys by default"
+            ],
+            "source_references": [
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "terminal"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-default-dictation",
+                "omarchy-install-dictation-hex"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C06",
+            "id": "setup.default.dictation.hex",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Use Hex"
+            ],
+            "source_references": [
+                "setup.default.dictation.hex"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "exec"
+        },
+        {
+            "applicable_capability": [
+                "shell",
+                "omarchy-camera"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C08",
+            "id": "panel.camera",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-panel",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Open Camera panel",
+                "tuning"
+            ],
+            "source_references": [
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "panel"
+        },
+        {
+            "applicable_capability": [
+                "shell",
+                "omarchy-audio-mv7plus"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C08",
+            "id": "panel.mv7plus",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-panel",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Open Shure MV7+ panel",
+                "tuning"
+            ],
+            "source_references": [
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "panel"
+        },
+        {
+            "applicable_capability": [
+                "shell",
+                "dropbox"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C11",
+            "id": "panel.dropbox",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-panel",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Open Dropbox panel",
+                "sync progress"
+            ],
+            "source_references": [
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "panel"
+        },
+        {
+            "applicable_capability": [
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "native.models",
+            "implementation_status": "implemented",
+            "integration_mode": "native",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Local models and agent accounts",
+                "hardware fit",
+                "running models",
+                "paired model",
+                "threshold"
+            ],
+            "source_references": [
+                "omarchy models",
+                "omarchy agent account threshold",
+                "omarchy local ai"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "page"
+        },
+        {
+            "applicable_capability": [
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C22",
+            "id": "native.rollcall",
+            "implementation_status": "implemented",
+            "integration_mode": "native",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Run Rollcall checks",
+                "health check",
+                "diagnostics"
+            ],
+            "source_references": [
+                "omarchy rollcall"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "live report 2026-12-16 (Omarchy 4.6.1-1), 8 passed and 2 skipped",
+            "write_or_launch_method": "page"
+        },
+        {
+            "applicable_capability": [
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C08",
+            "id": "native.tuning",
+            "implementation_status": "implemented",
+            "integration_mode": "native",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Camera and Shure MV7+ controls",
+                "image",
+                "microphone",
+                "gain",
+                "tone",
+                "presets"
+            ],
+            "source_references": [
+                "omarchy camera",
+                "omarchy camera tuning",
+                "omarchy audio mv7plus"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "page"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-refresh-dock",
+                "omarchy-dock"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C02",
+            "id": "update.config.dock",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Reset dock to defaults"
+            ],
+            "source_references": [
+                "update.config.dock"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "terminal"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-restart-browser"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C22",
+            "id": "update.process.browser",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Restart the browser"
+            ],
+            "source_references": [
+                "update.process.browser",
+                "omarchy runs browser"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "exec"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-icons-update"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C01",
+            "id": "update.icons",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Update Omarchy icon sets"
+            ],
+            "source_references": [
+                "update.icons",
+                "omarchy icons extras"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "terminal"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-games-vibes-update"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "update.games",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Update Game Vibes games"
+            ],
+            "source_references": [
+                "update.games"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "terminal"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-games-vibes-launch"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "games.vibes.launch",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Open Game Vibes Studio",
+                "create games",
+                "copy game"
+            ],
+            "source_references": [
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "exec"
+        },
+        {
+            "applicable_capability": [
+                "fantasi"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "launch.fantasi",
+            "implementation_status": "implemented",
+            "integration_mode": "external-helper",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Open Fantasi",
+                "creation tools"
+            ],
+            "source_references": [
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "exec"
+        },
+        {
+            "applicable_capability": [
+                "flowtunes"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "launch.flowtunes",
+            "implementation_status": "implemented",
+            "integration_mode": "external-helper",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Open Flowtunes",
+                "creation tools"
+            ],
+            "source_references": [
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "exec"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-agent-instructions"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "agent.instructions",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Edit shared agent instructions"
+            ],
+            "source_references": [
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "terminal"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-agent-make"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "agent.make.app",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Create an app with an agent"
+            ],
+            "source_references": [
+                "omarchy agent make"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "exec"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-agent-make"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "agent.make.game",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Create a game with an agent"
+            ],
+            "source_references": [
+                "omarchy agent make"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "exec"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-agent-make"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "agent.make.theme",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Create a theme with an agent"
+            ],
+            "source_references": [
+                "omarchy agent make"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "exec"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-agent-make"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "agent.make.plugin",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Create a plugin with an agent"
+            ],
+            "source_references": [
+                "omarchy agent make"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "exec"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-agent-resume"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "agent.resume.status",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Check next-login agent session"
+            ],
+            "source_references": [
+                "omarchy agent resume"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "terminal"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-agent-resume"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "agent.resume.off",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Cancel agent resume"
+            ],
+            "source_references": [
+                "omarchy agent resume"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "terminal"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-agent-resume"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "agent.resume.continue",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Resume an agent at next login"
+            ],
+            "source_references": [
+                "omarchy agent resume"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "terminal"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-hyprland-workspace-layout-toggle"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C02",
+            "id": "desktop.layout.cycle",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Cycle workspace layout",
+                "super l",
+                "super alt l"
+            ],
+            "source_references": [
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "exec"
+        },
+        {
+            "applicable_capability": [
+                "shell",
+                "omarchy-menu"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C14",
+            "id": "setup.default.browser.full",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Open Omarchy’s browser setup"
+            ],
+            "source_references": [
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "exec"
+        },
+        {
+            "applicable_capability": [
+                "shell",
+                "omarchy-menu"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C14",
+            "id": "setup.default.editor.full",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Open Omarchy’s editor setup"
+            ],
+            "source_references": [
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "exec"
+        },
+        {
+            "applicable_capability": [
+                "gum",
+                "omarchy-games-vibes-copy"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C20",
+            "id": "games.vibes.copy",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Copy a Game Vibes game"
+            ],
+            "source_references": [
+                "omarchy games vibes copy"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "terminal"
+        },
+        {
+            "applicable_capability": [
+                "omarchy-icons-switcher",
+                "omarchy-icons-set"
+            ],
+            "apply_restart_semantics": "",
+            "domain": "C01",
+            "id": "appearance.icons.picker",
+            "implementation_status": "implemented",
+            "integration_mode": "omarchy-wizard",
+            "known_limitation": "",
+            "read_method": "none",
+            "recovery_class": "no-undo",
+            "searchable_labels": [
+                "Preview Omarchy icon sets"
+            ],
+            "source_references": [
+                "omarchy icons switcher"
+            ],
+            "supported_versions": "omarchy 4.6.0, 4.6.1",
+            "validation_evidence": "route-reviewed",
+            "write_or_launch_method": "shell"
         }
     ],
     "modes": {
         "advanced-config": 22,
-        "external-helper": 22,
-        "native": 118,
-        "omarchy-panel": 23,
-        "omarchy-wizard": 335
+        "external-helper": 24,
+        "native": 127,
+        "omarchy-panel": 26,
+        "omarchy-wizard": 437
     },
     "unclassifiedCommands": [
     ],

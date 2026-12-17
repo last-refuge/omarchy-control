@@ -41,6 +41,8 @@ HEADERS += \
     $$PWD/src/shortcutsprovider.h \
     $$PWD/src/pluginsprovider.h \
     $$PWD/src/pluginfiles.h \
+    $$PWD/src/featurecli.h \
+    $$PWD/src/featureprovider.h \
     $$PWD/src/systemprovider.h \
     $$PWD/src/windowrulesprovider.h \
     $$PWD/src/updater.h \
@@ -97,6 +99,8 @@ SOURCES += \
     $$PWD/src/shortcutsprovider.cpp \
     $$PWD/src/pluginsprovider.cpp \
     $$PWD/src/pluginfiles.cpp \
+    $$PWD/src/featurecli.cpp \
+    $$PWD/src/featureprovider.cpp \
     $$PWD/src/systemprovider.cpp \
     $$PWD/src/windowrulesprovider.cpp \
     $$PWD/src/updater.cpp \

@@ -30,6 +30,7 @@ main() {
       --version)
         [[ $# -ge 2 ]] || die "--version needs a version number, such as 0.2.0."
         version="${2#v}"
+        [[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || die "--version needs a version number, such as 0.2.0."
         shift
         ;;
       *) die "unknown option $1." ;;
@@ -79,6 +80,9 @@ main() {
 
   package="$(sed -nE 's/^[0-9a-fA-F]{64} [ *](omarchy-control-[0-9][0-9.]*-[0-9]+-x86_64\.pkg\.tar\.zst)$/\1/p' "$tmp/SHA256SUMS" | head -n 1)"
   [[ -n $package ]] || die "the release does not list a package for x86_64."
+  if [[ -n $version && $package != "omarchy-control-$version-"* ]]; then
+    die "the release package does not match the requested version $version."
+  fi
 
   say "Downloading $package..."
   curl -fsSL "${secure[@]}" --connect-timeout 15 --max-time 300 -o "$tmp/$package" "$url/$package" ||

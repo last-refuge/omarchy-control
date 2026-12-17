@@ -22,6 +22,9 @@ public:
     };
     using Callback = std::function<void(const Outcome &)>;
 
+    // Read both files again when the reset is requested. No helper runs
+    // while the user is reviewing the proposed replacement.
+    static QString dockResetPreview(const Env &env, QString *error);
     void launch(const CatalogEntry &entry, Callback callback);
 
     // The exact argv a launch resolves to. Pure, so tests can inspect every entry

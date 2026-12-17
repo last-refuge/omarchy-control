@@ -57,6 +57,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--control', type=Path, required=True)
     parser.add_argument('--omarchy-source', type=Path, required=True)
+    parser.add_argument('--omarchy-version', choices=['4.5.0', '4.6.0', '4.6.1'], default='4.5.0')
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--expected-version', help='require this application version in every API response')
     args = parser.parse_args()
@@ -65,7 +66,8 @@ def main():
     if not shutil.which('jq'):
         parser.error('jq is required by the real Omarchy bar helper')
     root = Path(__file__).resolve().parents[1]
-    pins = json.loads((root / 'src/data/compat.json').read_text())['commands']
+    pins = json.loads((root / 'src/data/compat.json').read_text())
+    modern = args.omarchy_version.startswith('4.6.')
     helpers = ['omarchy-theme-bg-intro', 'omarchy-bar', 'omarchy-shell',
                'omarchy-shell-config', 'omarchy-plugin-list', 'omarchy-crash-mute',
                'omarchy-toggle', 'omarchy-toggle-enabled']
@@ -73,7 +75,10 @@ def main():
     sources = {}
     for name in helpers:
         content = (args.omarchy_source / 'bin' / name).read_bytes()
-        assert hashlib.sha256(content).hexdigest() == pins[name], name
+        expected = [pins['commands'][name]]
+        if modern:
+            expected = pins['reviewed46'].get(name, expected)
+        assert hashlib.sha256(content).hexdigest() in expected, name
         sources[name] = content
 
     with tempfile.TemporaryDirectory(prefix='control-workflows-') as private:
@@ -82,7 +87,7 @@ def main():
         for path in [bins, stock / 'shell', stock / 'config/omarchy', runtime, h / '.config/omarchy']:
             path.mkdir(parents=True, mode=0o700, exist_ok=True)
         (stock / 'shell/shell.qml').write_text('// IPC fixture; never executed\n')
-        (stock / 'version').write_text('4.5.0\n')
+        (stock / 'version').write_text(args.omarchy_version + '\n')
         def command(name, content):
             path = bins / name
             path.write_bytes(content if isinstance(content, bytes) else content.encode())
@@ -91,7 +96,7 @@ def main():
         command('qs', IPC)
         command('omarchy', '''#!/bin/bash
 case "$*" in
-  'version') echo 4.5.0;;
+  'version') cat "$OMARCHY_PATH/version";;
   'theme bg intro '*) shift 3; exec omarchy-theme-bg-intro "$@";;
   'plugin list --json') shift 2; exec omarchy-plugin-list "$@";;
   'bar set '*) shift; exec omarchy-bar "$@";;
@@ -108,6 +113,10 @@ esac
         for key in ['DISPLAY', 'WAYLAND_DISPLAY', 'DBUS_SESSION_BUS_ADDRESS', 'HYPRLAND_INSTANCE_SIGNATURE',
                     'HYPRLAND_CMD', 'LD_PRELOAD', 'LD_LIBRARY_PATH']:
             env.pop(key, None)
+        if modern:
+            # 4.6 rejects IPC before consulting the mocked qs without a display name.
+            # There is no Wayland socket in this private runtime directory.
+            env['WAYLAND_DISPLAY'] = 'wayland-fixture'
         def api(*argv, code=0, versioned=True):
             options = ['--json', '--api-version', '1'] if versioned else ['--json']
             child = subprocess.run([str(args.control.resolve()), *argv, *options],
@@ -175,7 +184,12 @@ esac
                    for r in api('search', 'battery percentage')['data'])
         coverage = api('coverage', '--cli')['data']['entries']
         script_rows = [r for r in coverage if r.get('surface') == 'catalog' and r['classification'] == 'external-workflow']
-        assert len(script_rows) == 344 and all(r.get('handoffReason') for r in script_rows)
+        workflows = json.loads((root / 'src/data/workflows.json').read_text())
+        expected_ids = {w['id'] for w in workflows if w['launch']['kind'] in ('exec', 'shell', 'terminal')}
+        actual_ids = {r['id'] for r in script_rows}
+        assert actual_ids == expected_ids, sorted(actual_ids ^ expected_ids)
+        assert len(script_rows) == len(actual_ids), 'duplicate external workflow'
+        assert all(r.get('handoffReason') for r in script_rows), 'missing workflow handoff reason'
         assert next(r for r in script_rows if r['id'] == 'battery.percentage')['nativeOperations'] == ['widgets.option']
         assert api('describe', 'widgets.option')['data']['optionSchema']['type'] == 'boolean'
         before = config.read_bytes()
@@ -201,7 +215,8 @@ esac
         changed_helper = bins / 'omarchy-bar'
         changed_helper.write_bytes(changed_helper.read_bytes() + b'\n# unreviewed helper\n')
         assert api('widget', 'option', widget()['selector'], 'showPercentage', 'true', '--dry-run', code=1)['error']['code'] == 'compatibility_blocked'
-        report = dict(ok=True, checks=len(checked), calls=checked, helpers={name: pins[name] for name in helpers},
+        report = dict(ok=True, checks=len(checked), calls=checked, omarchyVersion=args.omarchy_version,
+                      helpers={name: hashlib.sha256(content).hexdigest() for name, content in sources.items()},
                       control=str(args.control.resolve()), controlSha256=hashlib.sha256(args.control.read_bytes()).hexdigest(),
                       expectedVersion=args.expected_version,
                       scope='Production CLI with pinned Omarchy helpers and simulated qs IPC; preference/configuration readback only. No rendering, playback or physical-session claim.')

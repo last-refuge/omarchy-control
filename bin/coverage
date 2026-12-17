@@ -1,11 +1,14 @@
 #!/bin/sh
-# Regenerates docs/coverage-ledger.json from the catalog, the discovery inventory,
-# and recorded live evidence. Fails if any discovered entry has no destination.
+# Check both releases before replacing the generated ledger.
 set -eu
 
 ROOT="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
-"$ROOT/build/omarchy-control" coverage --json \
-  --inventory "$ROOT/docs/inventory-2026-11-05.json" \
-  --evidence "$ROOT/docs/live-evidence.json" >"$ROOT/docs/coverage-ledger.json"
-"$ROOT/build/omarchy-control" coverage --inventory "$ROOT/docs/inventory-2026-11-05.json" >/dev/null
+control="$ROOT/build/omarchy-control"
+"$control" coverage --inventory "$ROOT/docs/inventory-2026-11-05.json" >/dev/null
+output="$(mktemp "$ROOT/docs/coverage-ledger.json.XXXXXX")"
+trap 'rm -f "$output"' EXIT
+"$control" coverage --json --inventory "$ROOT/docs/inventory-4.6.1.json" \
+  --evidence "$ROOT/docs/live-evidence.json" >"$output"
+chmod 644 "$output"
+mv "$output" "$ROOT/docs/coverage-ledger.json"
 echo "Wrote $ROOT/docs/coverage-ledger.json"

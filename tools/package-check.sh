@@ -14,7 +14,7 @@ fi
 
 ROOT="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
 WORK="$(mktemp -d)"
-UPGRADE="$ROOT/.package-check"
+UPGRADE="$(mktemp -d "$ROOT/.package-check.XXXXXXXX")"
 VERSION="$(sed -n 's/^pkgver=//p' "$ROOT/pkgbuild/PKGBUILD")"
 trap 'rm -rf "$WORK" "$UPGRADE"' EXIT
 
@@ -37,9 +37,8 @@ fail() { echo "FAIL: $*"; exit 1; }
 pass() { echo "PASS: $*"; }
 
 "$ROOT/bin/build" >/dev/null
-(cd "$ROOT/pkgbuild" && PKGDEST="$WORK/v1" BUILDDIR="$WORK/b1" makepkg -f --nodeps --noconfirm >/dev/null 2>&1) || true
-mkdir -p "$WORK/v1"
-(cd "$ROOT/pkgbuild" && PKGDEST="$WORK/v1" makepkg -f --nodeps --noconfirm >"$WORK/make1.log" 2>&1) || fail "package did not build"
+mkdir -p "$WORK/v1" "$WORK/b1"
+(cd "$ROOT/pkgbuild" && PKGDEST="$WORK/v1" BUILDDIR="$WORK/b1" makepkg -f --nodeps --noconfirm >"$WORK/make1.log" 2>&1) || fail "package did not build"
 cp "$ROOT/pkgbuild/omarchy-control.desktop" "$ROOT/pkgbuild/omarchy-control.svg" "$ROOT/pkgbuild/omarchy-control-symbolic.svg" "$UPGRADE/"
 sed 's/^pkgrel=.*/pkgrel=2/' "$ROOT/pkgbuild/PKGBUILD" >"$UPGRADE/PKGBUILD"
 mkdir -p "$WORK/v2"
@@ -47,14 +46,21 @@ mkdir -p "$WORK/v2"
 V1="$(ls "$WORK"/v1/omarchy-control-[0-9]*.pkg.tar.*)"
 V2="$(ls "$WORK"/v2/omarchy-control-[0-9]*.pkg.tar.*)"
 
-desktop-file-validate "$ROOT/pkgbuild/omarchy-control.desktop" && pass "desktop entry is valid"
-[ -z "$(bsdtar -tf "$V1" | grep -E '^\.INSTALL$' || true)" ] && pass "no install scriptlet; declared package hooks handle user activation"
-bsdtar -tf "$V1" | grep -vE '^\.|/$' | grep -qvE '^usr/' && fail "package ships files outside /usr" || pass "ships only under /usr"
+desktop-file-validate "$ROOT/pkgbuild/omarchy-control.desktop" || fail "invalid desktop entry"
+pass "desktop entry is valid"
+bsdtar -tf "$V1" >"$WORK/contents" || fail "cannot list package contents"
+if grep -qxF .INSTALL "$WORK/contents"; then fail "unexpected install scriptlet"; fi
+pass "no install scriptlet; declared package hooks handle user activation"
+if grep -vE '^(usr/|\.(PKGINFO|BUILDINFO|MTREE)$)' "$WORK/contents"; then
+  fail "package ships files outside /usr"
+fi
+pass "ships only under /usr"
 
 # A user's own state, which removal must leave alone.
 HOME_DIR="$WORK/root/home/someone/.config/omarchy-control"
 mkdir -p "$HOME_DIR"
 echo '{"pins":["appearance.theme"]}' >"$HOME_DIR/preferences.json"
+cp "$HOME_DIR/preferences.json" "$WORK/preferences.before"
 
 if [ -n "$BASELINE" ]; then
   OLD_VERSION="$(bsdtar -xOf "$BASELINE" .PKGINFO | sed -n 's/^pkgver = //p')"
@@ -75,22 +81,33 @@ done
 pass "default and graphical user targets activate the same reconciliation service"
 [ "$(bsdtar -xOf "$V1" .PKGINFO | sed -n 's/^depend = //p' | grep -cx python)" = 1 ] || fail "package does not declare the lifecycle interpreter"
 pass "package declares Python for user lifecycle services"
-"$WORK/root/usr/bin/omarchy-control" --version | grep -qF "$VERSION" && pass "installed binary runs"
+[ "$("$WORK/root/usr/bin/omarchy-control" --version)" = "omarchy-control $VERSION" ] || fail "wrong installed binary version"
+pass "installed binary runs"
 if [ -n "$BASELINE" ]; then
   fakeroot pacman --config "$WORK/pacman.conf" --root "$WORK/root" --dbpath "$WORK/root/var/lib/pacman" -Q omarchy-control | grep -qx "omarchy-control $VERSION-1" || fail "published baseline was not upgraded"
   [ "$(cat "$HOME_DIR/preferences.json")" = '{"pins":["appearance.theme"]}' ] || fail "published upgrade changed user preferences"
   pass "published $OLD_VERSION upgrades to $VERSION-1 and preserves user preferences (hooks disabled in this fixture root)"
 fi
-grep -q 'Exec=omarchy-control open' "$WORK/root/usr/share/applications/omarchy-control.desktop" && grep -q 'Keywords=Settings;Control Panel;Preferences' "$WORK/root/usr/share/applications/omarchy-control.desktop" && pass "launcher opens the window and finds Settings and Control Panel"
+desktop="$WORK/root/usr/share/applications/omarchy-control.desktop"
+grep -qxF 'Exec=omarchy-control open' "$desktop" || fail "launcher command changed"
+grep -qF 'Keywords=Settings;Control Panel;Preferences' "$desktop" || fail "missing launcher keywords"
+pass "launcher opens the window and finds Settings and Control Panel"
 need="$(readelf -d "$WORK/root/usr/bin/omarchy-control" | sed -n 's/.*NEEDED.*\[\(libQt6[A-Za-z]*\).*/\1/p' | sort -u | tr '\n' ' ')"
 echo "      links: $need"
 
 pac -U "$V2" >/dev/null 2>&1 || fail "upgrade failed"
 fakeroot pacman --config "$WORK/pacman.conf" --root "$WORK/root" --dbpath "$WORK/root/var/lib/pacman" -Q omarchy-control | grep -qF "$VERSION-2" || fail "upgrade did not take"
-[ -x "$WORK/root/usr/bin/omarchy-control" ] && pass "upgrade replaces $VERSION-1 with $VERSION-2"
-[ -f "$HOME_DIR/preferences.json" ] && pass "upgrade keeps user preferences"
+[ -x "$WORK/root/usr/bin/omarchy-control" ] || fail "upgrade lost the binary"
+pass "upgrade replaces $VERSION-1 with $VERSION-2"
+cmp "$WORK/preferences.before" "$HOME_DIR/preferences.json" || fail "upgrade changed user preferences"
+pass "upgrade keeps user preferences"
 
+bsdtar -tf "$V2" >"$WORK/installed" || fail "cannot list upgrade contents"
 pac -R omarchy-control >/dev/null 2>&1 || fail "removal failed"
-[ ! -e "$WORK/root/usr/bin/omarchy-control" ] && [ ! -e "$WORK/root/usr/share/applications/omarchy-control.desktop" ] && pass "removal takes every packaged file"
-[ -f "$HOME_DIR/preferences.json" ] && pass "removal keeps user preferences"
-rm -rf "$ROOT"/pkgbuild/pkg "$ROOT"/pkgbuild/src "$ROOT"/pkgbuild/*.pkg.tar.*
+while IFS= read -r path; do
+  [[ $path == usr/* && $path != */ ]] || continue
+  [[ ! -e $WORK/root/$path && ! -L $WORK/root/$path ]] || fail "removal left $path"
+done <"$WORK/installed"
+pass "removal takes every packaged file"
+cmp "$WORK/preferences.before" "$HOME_DIR/preferences.json" || fail "removal changed user preferences"
+pass "removal keeps user preferences"

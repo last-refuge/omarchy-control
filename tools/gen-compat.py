@@ -23,7 +23,7 @@ inventory = json.loads(Path(ROOT, "docs/inventory-2026-11-05.json").read_text(en
 routes = sorted(((c["route"], c["binary"]) for c in inventory["commands"]), key=lambda r: -len(r[0]))
 settings = json.loads(Path(ROOT, "src/data/settings.json").read_text(encoding="utf-8"))
 
-out = {"omarchy": "4.5.0-3", "hyprland": "0.56", "settings": {}, "commands": {}}
+out = {"omarchy": "4.5.0-3", "hyprland": "0.56", "reviewedHyprland": ["0.57.2"], "settings": {}, "commands": {}}
 for entry in settings:
     write = entry.get("write") or {}
     if write.get("kind") != "cmd":
@@ -68,10 +68,18 @@ for adapter, binaries in {"profile.themes": ["omarchy-theme-install"],
     for binary in binaries:
         out["commands"][binary] = digest("4.5.0", binary)
 
-# Explicit review set. Do not include default-browser (extension installation),
-# default-editor (MIME rewrites), or monitor-scaling (physical layout writes).
+# Browser/editor are pinned for readback only on 4.6. SettingsEngine performs
+# the narrow writes without invoking their installation or MIME setup paths.
+# Direct monitor-scaling stays blocked in favor of the physical preview.
+modern = {"appearance.omarchy_icons": "icons-set", "system.formats": "region-formats",
+          "power.charge_limit": "battery-limit"}
+for setting, name in modern.items():
+    out["settings"][setting] = "omarchy-" + name
+features = {"camera", "camera-tuning", "audio-mv7plus", "agent-account-threshold",
+            "agent-account-state", "default-agent", "agent-launcher",
+            "agent-account-dispatch", "agent-instructions", "refresh-dock"}
 reviewed = set("""
-audio-output-sink bar bluetooth-power brightness-display debug default-terminal
+audio-output-sink bar bluetooth-power brightness-display debug default-browser default-editor default-terminal
 display-text-size dns dock font-set hyprland-corners hyprland-window-transparency
 hyprland-workspace-layout-default language plugin-remove shell shell-config
 theme-bg-set theme-set theme-set-gnome toggle-animations toggle-nightlight
@@ -84,6 +92,13 @@ delegates = {
     "bar": ["shell-config"],
     "dock": ["shell-config"],
     "debug": ["battery-status"],
+    "default-browser": ["cmd-default-browser"],
+    "icons-set": ["theme-set-icons", "icons-list", "icons-current"],
+    "region-formats": ["locale-session"],
+    "camera": ["camera-tuning"],
+    "agent-account-threshold": ["agent-account-state"],
+    "default-agent": ["agent-launcher", "agent-account-dispatch", "agent-instructions"],
+    "refresh-dock": ["dock", "shell-config"],
     "language": ["locale-session", "font-set"],
     "theme-bg-set": ["theme-bg-boot-intro", "shell"],
     "theme-set": ["theme-set-icons", "theme-set-gnome", "shell"],
@@ -95,7 +110,7 @@ delegates = {
 out["delegates46"] = {"omarchy-" + key: ["omarchy-" + name for name in names]
                       for key, names in delegates.items()}
 out["reviewed46"] = {}
-for name in reviewed.union(*delegates.values()):
+for name in sorted(reviewed.union(features, modern.values(), *delegates.values())):
     binary = "omarchy-" + name
     out["reviewed46"][binary] = sorted({digest(v, binary) for v in ("4.6.0", "4.6.1")})
 

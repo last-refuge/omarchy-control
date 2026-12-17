@@ -43,10 +43,14 @@ void Capabilities::scanFiles() {
     // "No device detected", which the interface keeps distinct from unsupported.
     const QDir power(env.sys("/sys/class/power_supply"));
     bool battery = false;
-    for (const auto &name : power.entryList(QDir::Dirs | QDir::NoDotAndDotDot))
-        if (firstLine(power.filePath(name) + "/type") == QLatin1String("Battery"))
+    for (const auto &name : power.entryList(QDir::Dirs | QDir::NoDotAndDotDot)) {
+        const auto base = power.filePath(name);
+        if (firstLine(base + "/type") == QLatin1String("Battery") && firstLine(base + "/present") != "0"
+            && firstLine(base + "/scope") != "Device")
             battery = true;
+    }
     set("battery", battery);
+    set("x86", QSysInfo::currentCpuArchitecture() == "x86_64");
 
     bool wifi = false;
     const QDir net(env.sys("/sys/class/net"));
@@ -126,6 +130,7 @@ void Capabilities::scanFiles() {
     set("barclock", barClock);
     set("customdock", isDisabled("omarchy.dock"));
     set("custompower", isDisabled("omarchy.power"));
+    set("batteryservice", !isDisabled("omarchy.battery"));
 
     QByteArray hyprland;
     FileOps::readFile(env.configHome + "/hypr/hyprland.lua", &hyprland);
@@ -218,6 +223,13 @@ Capabilities::Availability Capabilities::availability(const CatalogEntry &entry)
             return {false, "version", tr("This destination requires Omarchy %1.").arg(entry.omarchySeries)};
         }
     }
+    if (Compat::isOmarchy46(m_versions.value("omarchy").toString()) && !entry.edition.isEmpty()
+        && m_runner->env().edition() != entry.edition)
+        return {false, "edition", tr("This action is unavailable in the current Omarchy edition.")};
+    if (entry.id == "system.firmware" && !QFileInfo(m_runner->env().sys("/sys/firmware/efi")).isDir())
+        return {false, "hardware", tr("Rebooting into firmware settings requires UEFI.")};
+    if (entry.id == "update.config.dock" && has("customdock"))
+        return {false, "service", tr("The built-in Omarchy dock is disabled. Configure your custom dock separately.")};
     // The 4.6 visibility modes cannot round-trip through the old Boolean. Keep
     // the original ID discoverable for saved searches, undo and profile plans.
     if (entry.id.startsWith(QLatin1String("desktop.dock."))) {

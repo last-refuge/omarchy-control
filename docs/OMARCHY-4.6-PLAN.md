@@ -4,21 +4,20 @@ December 13, 2026 · Baseline v0.7.0 · Target 4.6.1 and 4.6.0 while retaining 4
 
 ## v0.7.1 implementation status
 
-The development branch covers the following parts of phase 1. The tables below preserve the original scope and acceptance criteria.
+Updated December 16, 2026. [Live checks](LIVE-CHECKS.md) separate tested behavior from the release gates. The original comparison and acceptance criteria follow this table.
 
 | Area | Implemented | Still open |
 |---|---|---|
-| Compatibility | Retained 52 original hashes and reviewed alternatives for 25 changed helpers, including delegated scripts. Restricted diagnostic exports to local collection. | Review the side effects of default browser, default editor and direct scale changes before enabling those 4.6 hashes. |
-| Dock | Version-specific controls, profiles, bar edge checks, glassy background detection and app grid search. | Reset preview and live checks on tiled and floating workspaces. |
-| Displays | Guarded preview and Keep for unambiguous extended layouts using the stock physical monitor store. Existing Control rules block automatic conversion. | Guided migration, mirror and disabled outputs, VRR, brightness and physical device tests. |
-| Destinations | Checked retired or optional helpers, preserved old password actions, added a separate combined password workflow and Agents panel, corrected coding agent status and editor fallback. | Live menu inventory, account threshold editing and remaining additions below. |
+| Compatibility | Retained all 52 baseline hashes. Reviewed 27 of 28 changed commands and delegated helpers. Narrow browser and editor preferences avoid installer and file association setup. Added Hyprland 0.57.2 after isolated override testing. | Direct 4.6 scaling stays blocked. Use Arrangement. Check real upgrade and clean installs. |
+| Dock and displays | Dock visibility, backgrounds, reset preview, profiles, bar conflicts and app grid. [Layout migration](DISPLAY-PREVIEWS.md) with backup, watchdog and explicit Keep. Stock mirror/extend and laptop controls, brightness where available, VRR status. | Test physical changes across reload, logout, unplug, reconnect and mixed DPI. Check dock modes on real workspaces. |
+| [Everyday settings](EVERYDAY-46.md) | Omarchy artwork, launcher compatibility, formats, edition, regional defaults, gestures, top-row status and setup, charge limit, top-up and battery history. | Verify China edition, locale changes, themed artwork and physical keyboard, AC and resume behavior. |
+| [Agents, devices and diagnostics](FEATURES.md) | On-demand model and account controls, camera and MV7+ tuning and Rollcall. Stock workflows for pairing, downloads, installation, sharing and account management. | Test real peers, hardware disconnects, camera output and microphone effects. |
+| [Destinations](COVERAGE.md) | Both inventories reconcile. Added gated installation and removal, games, creation tools, hostname, security, boot, maintenance and regional workflows. Preserved retired IDs with availability guidance. | Verify actual cancellation and post-action state on disposable systems. Review translations. |
 | Skills | Exercised both stock linkers, Control installation, reconciliation and removal in a disposable Arch home across six harnesses and a Hermes profile. Custom skills survived. Removal restored original links and the next stock linker run moved them to the new tree. | Check package activation in a real signed-in session. |
-
-**Ship compatibility fixes before new panels.** A user upgrading today can encounter a missing dock command, obsolete setup routes or two competing ways to save a display layout. Release those fixes independently of the larger feature work.
 
 I compared the [official announcement](https://omarchy.org/news/2026/12/omarchy-4-6/), [4.6.1 fixes](https://github.com/omacom/omarchy/releases/tag/v4.6.1), [menu](https://github.com/omacom/omarchy/blob/v4.6.1/default/omarchy/omarchy-menu.jsonc) and [shell defaults](https://github.com/omacom/omarchy/blob/v4.6.1/config/omarchy/shell.json) with Control’s [settings](../src/data/settings.json), [workflows](../src/data/workflows.json), providers and CLI. The [itemized comparison](OMARCHY-4.6-AUDIT.md) records the source evidence. Live desktop and hardware verification remain open.
 
-## What changed
+## What changed relative to v0.7.0
 
 - **28 of 52 reviewed scripts** changed relative to [Control’s recorded hashes](../src/data/compat.json). They feed 27 distinct settings and 12 adapter keys. [Compat](../src/compat.cpp) can pause dependent writes. Missing binaries follow a separate availability path. A different hash alone does not prove a regression.
 - **44 command routes and 121 menu IDs** are unclassified in the static comparison. The menu gained 125 actionable IDs and lost 66. Another 15 retained IDs changed their actions. Some additions are moves, such as Git setup and timezone selection. Preserve their existing Control destinations.

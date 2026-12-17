@@ -435,7 +435,8 @@
    ],
    "automationStatus": "handoff",
    "handoffReason": "Opens an app, reference or session interface. The static launch is the supported action; it does not change or verify a persistent preference."
-  }
+  },
+  "edition": "global"
  },
  {
   "id": "appearance.branding.about.text",
@@ -769,7 +770,9 @@
   "integration": "omarchy-wizard",
   "description": "Start or stop screen recording",
   "keywords": [
-   "with no audio"
+   "with no audio",
+   "super shift ctrl alt c",
+   "alt print"
   ],
   "sources": [
    "trigger.capture.screenrecord.no-audio",
@@ -974,7 +977,8 @@
   "sources": [
    "trigger.hardware.hybrid-gpu-on",
    "omarchy toggle hybrid gpu",
-   "trigger.hardware.hybrid-gpu-off"
+   "trigger.hardware.hybrid-gpu-off",
+   "omarchy device gpu hybrid"
   ],
   "launch": {
    "kind": "terminal",
@@ -3072,7 +3076,8 @@
    "command": "omarchy-install-service-dropbox",
    "automationStatus": "handoff",
    "handoffReason": "Package, resource or application installation/removal is a guided lifecycle workflow. Some helpers accept noninteractive parameters; Control exposes this static destination without claiming a native package/resource plan, rollback or verified end-to-end completion."
-  }
+  },
+  "edition": "global"
  },
  {
   "id": "install.service.microsoft",
@@ -3095,7 +3100,8 @@
    "command": "omarchy-install-service-microsoft",
    "automationStatus": "handoff",
    "handoffReason": "Package, resource or application installation/removal is a guided lifecycle workflow. Some helpers accept noninteractive parameters; Control exposes this static destination without claiming a native package/resource plan, rollback or verified end-to-end completion."
-  }
+  },
+  "edition": "global"
  },
  {
   "id": "install.service.nordvpn",
@@ -3118,7 +3124,8 @@
    "command": "omarchy-install-service-nordvpn",
    "automationStatus": "handoff",
    "handoffReason": "Package, resource or application installation/removal is a guided lifecycle workflow. Some helpers accept noninteractive parameters; Control exposes this static destination without claiming a native package/resource plan, rollback or verified end-to-end completion."
-  }
+  },
+  "edition": "global"
  },
  {
   "id": "install.service.notion",
@@ -3192,7 +3199,8 @@
    "command": "omarchy-install-service-signal",
    "automationStatus": "handoff",
    "handoffReason": "Package, resource or application installation/removal is a guided lifecycle workflow. Some helpers accept noninteractive parameters; Control exposes this static destination without claiming a native package/resource plan, rollback or verified end-to-end completion."
-  }
+  },
+  "edition": "global"
  },
  {
   "id": "install.service.slack",
@@ -3220,7 +3228,8 @@
    ],
    "automationStatus": "handoff",
    "handoffReason": "Package, resource or application installation/removal is a guided lifecycle workflow. Some helpers accept noninteractive parameters; Control exposes this static destination without claiming a native package/resource plan, rollback or verified end-to-end completion."
-  }
+  },
+  "edition": "global"
  },
  {
   "id": "install.service.spotify",
@@ -3304,7 +3313,8 @@
   "integration": "omarchy-wizard",
   "description": "Install a packaged app and launch it once it finishes",
   "keywords": [
-   "cursor"
+   "cursor",
+   "Grok Build"
   ],
   "sources": [
    "install.editor.cursor",
@@ -3320,7 +3330,8 @@
    ],
    "automationStatus": "handoff",
    "handoffReason": "Package, resource or application installation/removal is a guided lifecycle workflow. Some helpers accept noninteractive parameters; Control exposes this static destination without claiming a native package/resource plan, rollback or verified end-to-end completion."
-  }
+  },
+  "edition": "global"
  },
  {
   "id": "install.editor.zed",
@@ -3552,7 +3563,8 @@
   ],
   "sources": [
    "install.ai.amp",
-   "omarchy install and launch"
+   "omarchy install and launch",
+   "install.ai.desktop.amp"
   ],
   "launch": {
    "kind": "exec",
@@ -3564,7 +3576,10 @@
    ],
    "automationStatus": "handoff",
    "handoffReason": "Package, resource or application installation/removal is a guided lifecycle workflow. Some helpers accept noninteractive parameters; Control exposes this static destination without claiming a native package/resource plan, rollback or verified end-to-end completion."
-  }
+  },
+  "confirm": "confirm",
+  "confirmText": "Install Amp Desktop?",
+  "edition": "global"
  },
  {
   "id": "install.ai.chatgpt",
@@ -3580,14 +3595,18 @@
   ],
   "sources": [
    "install.ai.chatgpt",
-   "omarchy install ai chatgpt"
+   "omarchy install ai chatgpt",
+   "install.ai.desktop.chatgpt"
   ],
   "launch": {
    "kind": "terminal",
    "command": "omarchy-install-ai-chatgpt",
    "automationStatus": "handoff",
    "handoffReason": "Package, resource or application installation/removal is a guided lifecycle workflow. Some helpers accept noninteractive parameters; Control exposes this static destination without claiming a native package/resource plan, rollback or verified end-to-end completion."
-  }
+  },
+  "confirm": "confirm",
+  "confirmText": "Install ChatGPT Desktop?",
+  "edition": "global"
  },
  {
   "id": "install.ai.claude",
@@ -3603,14 +3622,18 @@
   ],
   "sources": [
    "install.ai.claude",
-   "omarchy install ai claude"
+   "omarchy install ai claude",
+   "install.ai.desktop.claude"
   ],
   "launch": {
    "kind": "terminal",
    "command": "omarchy-install-ai-claude",
    "automationStatus": "handoff",
    "handoffReason": "Package, resource or application installation/removal is a guided lifecycle workflow. Some helpers accept noninteractive parameters; Control exposes this static destination without claiming a native package/resource plan, rollback or verified end-to-end completion."
-  }
+  },
+  "confirm": "confirm",
+  "confirmText": "Install Claude Desktop?",
+  "edition": "global"
  },
  {
   "id": "install.ai.grok-bot",
@@ -3626,7 +3649,8 @@
   ],
   "sources": [
    "install.ai.grok-bot",
-   "omarchy install and launch"
+   "omarchy install and launch",
+   "install.ai.desktop.grok-bot"
   ],
   "launch": {
    "kind": "exec",
@@ -3638,7 +3662,10 @@
    ],
    "automationStatus": "handoff",
    "handoffReason": "Package, resource or application installation/removal is a guided lifecycle workflow. Some helpers accept noninteractive parameters; Control exposes this static destination without claiming a native package/resource plan, rollback or verified end-to-end completion."
-  }
+  },
+  "confirm": "confirm",
+  "confirmText": "Install Grok Bot?",
+  "edition": "global"
  },
  {
   "id": "install.ai.hermes",
@@ -3654,14 +3681,17 @@
   ],
   "sources": [
    "install.ai.hermes",
-   "omarchy install ai hermes"
+   "omarchy install ai hermes",
+   "install.ai.desktop.hermes"
   ],
   "launch": {
    "kind": "terminal",
    "command": "omarchy-install-ai-hermes",
    "automationStatus": "handoff",
    "handoffReason": "Package, resource or application installation/removal is a guided lifecycle workflow. Some helpers accept noninteractive parameters; Control exposes this static destination without claiming a native package/resource plan, rollback or verified end-to-end completion."
-  }
+  },
+  "confirm": "confirm",
+  "confirmText": "Install Hermes Desktop?"
  },
  {
   "id": "install.ai.lm-studio",
@@ -3677,7 +3707,8 @@
   ],
   "sources": [
    "install.ai.lm-studio",
-   "omarchy install app"
+   "omarchy install app",
+   "install.ai.desktop.lm-studio"
   ],
   "launch": {
    "kind": "exec",
@@ -3688,7 +3719,9 @@
    ],
    "automationStatus": "handoff",
    "handoffReason": "Package, resource or application installation/removal is a guided lifecycle workflow. Some helpers accept noninteractive parameters; Control exposes this static destination without claiming a native package/resource plan, rollback or verified end-to-end completion."
-  }
+  },
+  "confirm": "confirm",
+  "confirmText": "Install LM Studio?"
  },
  {
   "id": "install.ai.openclaw",
@@ -3704,14 +3737,17 @@
   ],
   "sources": [
    "install.ai.openclaw",
-   "omarchy install ai openclaw"
+   "omarchy install ai openclaw",
+   "install.ai.desktop.openclaw"
   ],
   "launch": {
    "kind": "terminal",
    "command": "omarchy-install-ai-openclaw",
    "automationStatus": "handoff",
    "handoffReason": "Package, resource or application installation/removal is a guided lifecycle workflow. Some helpers accept noninteractive parameters; Control exposes this static destination without claiming a native package/resource plan, rollback or verified end-to-end completion."
-  }
+  },
+  "confirm": "confirm",
+  "confirmText": "Install OpenClaw?"
  },
  {
   "id": "install.ai.perplexity",
@@ -3727,7 +3763,8 @@
   ],
   "sources": [
    "install.ai.perplexity",
-   "omarchy install and launch"
+   "omarchy install and launch",
+   "install.ai.desktop.perplexity"
   ],
   "launch": {
    "kind": "exec",
@@ -3739,7 +3776,10 @@
    ],
    "automationStatus": "handoff",
    "handoffReason": "Package, resource or application installation/removal is a guided lifecycle workflow. Some helpers accept noninteractive parameters; Control exposes this static destination without claiming a native package/resource plan, rollback or verified end-to-end completion."
-  }
+  },
+  "confirm": "confirm",
+  "confirmText": "Install Perplexity?",
+  "edition": "global"
  },
  {
   "id": "install.ai.t3-code",
@@ -3755,14 +3795,17 @@
   ],
   "sources": [
    "install.ai.t3-code",
-   "omarchy install ai t3 code"
+   "omarchy install ai t3 code",
+   "install.ai.desktop.t3-code"
   ],
   "launch": {
    "kind": "terminal",
    "command": "omarchy-install-ai-t3-code",
    "automationStatus": "handoff",
    "handoffReason": "Package, resource or application installation/removal is a guided lifecycle workflow. Some helpers accept noninteractive parameters; Control exposes this static destination without claiming a native package/resource plan, rollback or verified end-to-end completion."
-  }
+  },
+  "confirm": "confirm",
+  "confirmText": "Install T3 Code?"
  },
  {
   "id": "install.gaming.steam",
@@ -3859,7 +3902,8 @@
    "command": "omarchy-install-gaming-geforce-now",
    "automationStatus": "handoff",
    "handoffReason": "Package, resource or application installation/removal is a guided lifecycle workflow. Some helpers accept noninteractive parameters; Control exposes this static destination without claiming a native package/resource plan, rollback or verified end-to-end completion."
-  }
+  },
+  "edition": "global"
  },
  {
   "id": "install.gaming.xbox-cloud",
@@ -3882,7 +3926,8 @@
    "command": "omarchy-install-gaming-xbox-cloud",
    "automationStatus": "handoff",
    "handoffReason": "Package, resource or application installation/removal is a guided lifecycle workflow. Some helpers accept noninteractive parameters; Control exposes this static destination without claiming a native package/resource plan, rollback or verified end-to-end completion."
-  }
+  },
+  "edition": "global"
  },
  {
   "id": "install.gaming.xbox-controllers",
@@ -4717,7 +4762,8 @@
   ],
   "sources": [
    "remove.ai.hermes",
-   "omarchy remove ai hermes"
+   "omarchy remove ai hermes",
+   "remove.ai.desktop.hermes"
   ],
   "launch": {
    "kind": "terminal",
@@ -5017,7 +5063,8 @@
   ],
   "sources": [
    "remove.ai.amp",
-   "omarchy remove ai amp"
+   "omarchy remove ai amp",
+   "remove.ai.desktop.amp"
   ],
   "launch": {
    "kind": "terminal",
@@ -5042,7 +5089,8 @@
   ],
   "sources": [
    "remove.ai.chatgpt",
-   "omarchy remove ai chatgpt"
+   "omarchy remove ai chatgpt",
+   "remove.ai.desktop.chatgpt"
   ],
   "launch": {
    "kind": "terminal",
@@ -5067,7 +5115,8 @@
   ],
   "sources": [
    "remove.ai.claude",
-   "omarchy remove ai claude"
+   "omarchy remove ai claude",
+   "remove.ai.desktop.claude"
   ],
   "launch": {
    "kind": "terminal",
@@ -5142,7 +5191,8 @@
   ],
   "sources": [
    "remove.ai.grok-bot",
-   "omarchy remove ai grok bot"
+   "omarchy remove ai grok bot",
+   "remove.ai.desktop.grok-bot"
   ],
   "launch": {
    "kind": "terminal",
@@ -5167,7 +5217,8 @@
   ],
   "sources": [
    "remove.ai.lm-studio",
-   "omarchy remove ai lm studio"
+   "omarchy remove ai lm studio",
+   "remove.ai.desktop.lm-studio"
   ],
   "launch": {
    "kind": "terminal",
@@ -5192,7 +5243,8 @@
   ],
   "sources": [
    "remove.ai.ollama",
-   "omarchy remove ai ollama"
+   "omarchy remove ai ollama",
+   "remove.ai.cli.ollama"
   ],
   "launch": {
    "kind": "terminal",
@@ -5217,7 +5269,8 @@
   ],
   "sources": [
    "remove.ai.openclaw",
-   "omarchy remove ai openclaw"
+   "omarchy remove ai openclaw",
+   "remove.ai.desktop.openclaw"
   ],
   "launch": {
    "kind": "terminal",
@@ -5242,7 +5295,8 @@
   ],
   "sources": [
    "remove.ai.perplexity",
-   "omarchy remove ai perplexity"
+   "omarchy remove ai perplexity",
+   "remove.ai.desktop.perplexity"
   ],
   "launch": {
    "kind": "terminal",
@@ -5267,7 +5321,8 @@
   ],
   "sources": [
    "remove.ai.t3-code",
-   "omarchy remove ai t3 code"
+   "omarchy remove ai t3 code",
+   "remove.ai.desktop.t3-code"
   ],
   "launch": {
    "kind": "terminal",
@@ -6747,14 +6802,21 @@
    "local models"
   ],
   "sources": [
-   "install.ai.ollama"
+   "install.ai.ollama",
+   "install.ai.cli.ollama"
   ],
   "launch": {
-   "kind": "terminal",
-   "command": "omarchy-install-and-launch Ollama ollama ollama",
+   "kind": "shell",
+   "command": "if omarchy-cmd-present nvidia-smi; then ollama_pkg=ollama-cuda; elif omarchy-cmd-present rocminfo; then ollama_pkg=ollama-rocm; else ollama_pkg=ollama; fi; omarchy-install-app Ollama \"$ollama_pkg\"",
    "automationStatus": "handoff",
    "handoffReason": "Package, resource or application installation/removal is a guided lifecycle workflow. Some helpers accept noninteractive parameters; Control exposes this static destination without claiming a native package/resource plan, rollback or verified end-to-end completion."
-  }
+  },
+  "requiresCommands": [
+   "omarchy-install-app",
+   "omarchy-cmd-present"
+  ],
+  "confirm": "confirm",
+  "confirmText": "Install Ollama?"
  },
  {
   "id": "setup.config.hyprsunset",
@@ -7004,10 +7066,16 @@
   "keywords": [
    "wifi",
    "join",
-   "password"
+   "password",
+   "ethernet",
+   "IPv4",
+   "DHCP",
+   "Wi-Fi band"
   ],
   "sources": [
-   "omarchy network status"
+   "omarchy network status",
+   "omarchy network wifi",
+   "omarchy network ethernet"
   ],
   "launch": {
    "kind": "panel",
@@ -7084,10 +7152,12 @@
   "type": "action",
   "domain": "C11",
   "integration": "omarchy-panel",
-  "description": "",
+  "description": "Manage devices and rename this computer on your tailnet.",
   "keywords": [
    "vpn",
-   "mesh"
+   "mesh",
+   "rename",
+   "hostname"
   ],
   "sources": [],
   "launch": {
@@ -7296,7 +7366,9 @@
    "pair",
    "headphones"
   ],
-  "sources": [],
+  "sources": [
+   "omarchy bluetooth"
+  ],
   "launch": {
    "kind": "panel",
    "target": "omarchy.bluetooth",
@@ -7401,7 +7473,9 @@
    "screen"
   ],
   "sources": [
-   "omarchy monitor state"
+   "omarchy monitor state",
+   "omarchy hyprland monitor resolution",
+   "omarchy hyprland monitor rotate"
   ],
   "launch": {
    "kind": "panel",
@@ -8085,7 +8159,8 @@
   "description": "",
   "keywords": [
    "claude",
-   "codex"
+   "codex",
+   "super shift ctrl a"
   ],
   "sources": [
    "omarchy agent",
@@ -8243,7 +8318,11 @@
   "keywords": [
    "account switching",
    "threshold",
-   "local models"
+   "local models",
+   "super ctrl x",
+   "pair models",
+   "model sharing",
+   "download models"
   ],
   "sources": [
    "omarchy.agents"
@@ -8878,7 +8957,9 @@
   "integration": "omarchy-wizard",
   "description": "",
   "keywords": [],
-  "sources": [],
+  "sources": [
+   "system.snapshots.restore"
+  ],
   "launch": {
    "kind": "terminal",
    "command": "omarchy-snapshot restore",
@@ -10671,5 +10752,3086 @@
    "focus": "block.installedApps"
   },
   "icon": "apps"
+ },
+ {
+  "id": "install.ai.cli.amp",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "Install AI apps",
+  "label": "Install Amp CLI",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-wizard",
+  "description": "",
+  "keywords": [
+   "Amp CLI"
+  ],
+  "sources": [
+   "install.ai.cli.amp"
+  ],
+  "launch": {
+   "kind": "terminal",
+   "command": "omarchy-install-ai-cli amp",
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "confirm",
+  "confirmText": "Install Amp CLI?",
+  "requiresCommands": [
+   "omarchy-install-ai-cli"
+  ]
+ },
+ {
+  "id": "install.ai.cli.antigravity",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "Install AI apps",
+  "label": "Install Antigravity CLI",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-wizard",
+  "description": "",
+  "keywords": [
+   "Antigravity CLI"
+  ],
+  "sources": [
+   "install.ai.cli.antigravity"
+  ],
+  "launch": {
+   "kind": "terminal",
+   "command": "omarchy-install-ai-cli agy",
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "confirm",
+  "confirmText": "Install Antigravity CLI?",
+  "requiresCommands": [
+   "omarchy-install-ai-cli"
+  ]
+ },
+ {
+  "id": "install.ai.cli.claude",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "Install AI apps",
+  "label": "Install Claude Code CLI",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-wizard",
+  "description": "",
+  "keywords": [
+   "Claude Code CLI"
+  ],
+  "sources": [
+   "install.ai.cli.claude"
+  ],
+  "launch": {
+   "kind": "terminal",
+   "command": "omarchy-install-ai-cli claude",
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "confirm",
+  "confirmText": "Install Claude Code CLI?",
+  "requiresCommands": [
+   "omarchy-install-ai-cli"
+  ]
+ },
+ {
+  "id": "install.ai.cli.codex",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "Install AI apps",
+  "label": "Install Codex CLI",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-wizard",
+  "description": "",
+  "keywords": [
+   "Codex CLI"
+  ],
+  "sources": [
+   "install.ai.cli.codex"
+  ],
+  "launch": {
+   "kind": "terminal",
+   "command": "omarchy-install-ai-cli codex",
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "confirm",
+  "confirmText": "Install Codex CLI?",
+  "requiresCommands": [
+   "omarchy-install-ai-cli"
+  ]
+ },
+ {
+  "id": "install.ai.cli.copilot",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "Install AI apps",
+  "label": "Install GitHub Copilot CLI",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-wizard",
+  "description": "",
+  "keywords": [
+   "GitHub Copilot CLI"
+  ],
+  "sources": [
+   "install.ai.cli.copilot"
+  ],
+  "launch": {
+   "kind": "terminal",
+   "command": "omarchy-install-ai-cli copilot",
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "confirm",
+  "confirmText": "Install GitHub Copilot CLI?",
+  "requiresCommands": [
+   "omarchy-install-ai-cli"
+  ]
+ },
+ {
+  "id": "install.ai.cli.crush",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "Install AI apps",
+  "label": "Install Crush CLI",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-wizard",
+  "description": "",
+  "keywords": [
+   "Crush CLI"
+  ],
+  "sources": [
+   "install.ai.cli.crush"
+  ],
+  "launch": {
+   "kind": "terminal",
+   "command": "omarchy-install-ai-cli crush",
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "confirm",
+  "confirmText": "Install Crush CLI?",
+  "requiresCommands": [
+   "omarchy-install-ai-cli"
+  ]
+ },
+ {
+  "id": "install.ai.cli.cursor",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "Install AI apps",
+  "label": "Install Cursor CLI",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-wizard",
+  "description": "",
+  "keywords": [
+   "Cursor CLI"
+  ],
+  "sources": [
+   "install.ai.cli.cursor"
+  ],
+  "launch": {
+   "kind": "terminal",
+   "command": "omarchy-install-ai-cli cursor-agent",
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "confirm",
+  "confirmText": "Install Cursor CLI?",
+  "requiresCommands": [
+   "omarchy-install-ai-cli"
+  ]
+ },
+ {
+  "id": "install.ai.cli.deepseek",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "Install AI apps",
+  "label": "Install DeepSeek Harness CLI",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-wizard",
+  "description": "",
+  "keywords": [
+   "DeepSeek Harness CLI"
+  ],
+  "sources": [
+   "install.ai.cli.deepseek"
+  ],
+  "launch": {
+   "kind": "terminal",
+   "command": "omarchy-install-ai-cli dsh",
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "confirm",
+  "confirmText": "Install DeepSeek Harness CLI?",
+  "requiresCommands": [
+   "omarchy-install-ai-cli"
+  ]
+ },
+ {
+  "id": "install.ai.cli.devin",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "Install AI apps",
+  "label": "Install Devin CLI",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-wizard",
+  "description": "",
+  "keywords": [
+   "Devin CLI"
+  ],
+  "sources": [
+   "install.ai.cli.devin"
+  ],
+  "launch": {
+   "kind": "terminal",
+   "command": "omarchy-install-ai-cli devin",
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "confirm",
+  "confirmText": "Install Devin CLI?",
+  "requiresCommands": [
+   "omarchy-install-ai-cli"
+  ]
+ },
+ {
+  "id": "install.ai.cli.freebuff",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "Install AI apps",
+  "label": "Install Freebuff CLI",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-wizard",
+  "description": "",
+  "keywords": [
+   "Freebuff CLI"
+  ],
+  "sources": [
+   "install.ai.cli.freebuff"
+  ],
+  "launch": {
+   "kind": "terminal",
+   "command": "omarchy-install-ai-cli freebuff",
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "confirm",
+  "confirmText": "Install Freebuff CLI?",
+  "requiresCommands": [
+   "omarchy-install-ai-cli"
+  ]
+ },
+ {
+  "id": "install.ai.cli.grok",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "Install AI apps",
+  "label": "Install Grok Build CLI",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-wizard",
+  "description": "",
+  "keywords": [
+   "Grok Build CLI"
+  ],
+  "sources": [
+   "install.ai.cli.grok"
+  ],
+  "launch": {
+   "kind": "terminal",
+   "command": "omarchy-install-ai-cli grok",
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "confirm",
+  "confirmText": "Install Grok Build CLI?",
+  "requiresCommands": [
+   "omarchy-install-ai-cli"
+  ]
+ },
+ {
+  "id": "install.ai.cli.kilo",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "Install AI apps",
+  "label": "Install Kilo CLI",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-wizard",
+  "description": "",
+  "keywords": [
+   "Kilo CLI"
+  ],
+  "sources": [
+   "install.ai.cli.kilo"
+  ],
+  "launch": {
+   "kind": "terminal",
+   "command": "omarchy-install-ai-cli kilo",
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "confirm",
+  "confirmText": "Install Kilo CLI?",
+  "requiresCommands": [
+   "omarchy-install-ai-cli"
+  ]
+ },
+ {
+  "id": "install.ai.cli.kimi",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "Install AI apps",
+  "label": "Install Kimi Code CLI",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-wizard",
+  "description": "",
+  "keywords": [
+   "Kimi Code CLI"
+  ],
+  "sources": [
+   "install.ai.cli.kimi"
+  ],
+  "launch": {
+   "kind": "terminal",
+   "command": "omarchy-install-ai-cli kimi",
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "confirm",
+  "confirmText": "Install Kimi Code CLI?",
+  "requiresCommands": [
+   "omarchy-install-ai-cli"
+  ]
+ },
+ {
+  "id": "install.ai.cli.minimax",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "Install AI apps",
+  "label": "Install MiniMax Code CLI",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-wizard",
+  "description": "",
+  "keywords": [
+   "MiniMax Code CLI"
+  ],
+  "sources": [
+   "install.ai.cli.minimax"
+  ],
+  "launch": {
+   "kind": "terminal",
+   "command": "omarchy-install-ai-cli mcode",
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "confirm",
+  "confirmText": "Install MiniMax Code CLI?",
+  "requiresCommands": [
+   "omarchy-install-ai-cli"
+  ]
+ },
+ {
+  "id": "install.ai.cli.muse",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "Install AI apps",
+  "label": "Install Muse Code CLI",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-wizard",
+  "description": "",
+  "keywords": [
+   "Muse Code CLI"
+  ],
+  "sources": [
+   "install.ai.cli.muse"
+  ],
+  "launch": {
+   "kind": "terminal",
+   "command": "omarchy-install-ai-cli muse",
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "confirm",
+  "confirmText": "Install Muse Code CLI?",
+  "requiresCommands": [
+   "omarchy-install-ai-cli"
+  ]
+ },
+ {
+  "id": "install.ai.cli.oh-my-pi",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "Install AI apps",
+  "label": "Install Oh My Pi CLI",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-wizard",
+  "description": "",
+  "keywords": [
+   "Oh My Pi CLI"
+  ],
+  "sources": [
+   "install.ai.cli.oh-my-pi"
+  ],
+  "launch": {
+   "kind": "terminal",
+   "command": "omarchy-install-ai-cli omp",
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "confirm",
+  "confirmText": "Install Oh My Pi CLI?",
+  "requiresCommands": [
+   "omarchy-install-ai-cli"
+  ]
+ },
+ {
+  "id": "install.ai.cli.opencode",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "Install AI apps",
+  "label": "Install OpenCode CLI",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-wizard",
+  "description": "",
+  "keywords": [
+   "OpenCode CLI"
+  ],
+  "sources": [
+   "install.ai.cli.opencode"
+  ],
+  "launch": {
+   "kind": "terminal",
+   "command": "omarchy-install-ai-cli opencode",
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "confirm",
+  "confirmText": "Install OpenCode CLI?",
+  "requiresCommands": [
+   "omarchy-install-ai-cli"
+  ]
+ },
+ {
+  "id": "install.ai.cli.ori",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "Install AI apps",
+  "label": "Install Ori CLI",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-wizard",
+  "description": "",
+  "keywords": [
+   "Ori CLI"
+  ],
+  "sources": [
+   "install.ai.cli.ori"
+  ],
+  "launch": {
+   "kind": "terminal",
+   "command": "omarchy-install-ai-cli ori",
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "confirm",
+  "confirmText": "Install Ori CLI?",
+  "requiresCommands": [
+   "omarchy-install-ai-cli"
+  ]
+ },
+ {
+  "id": "install.ai.cli.qwen",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "Install AI apps",
+  "label": "Install Qwen Code CLI",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-wizard",
+  "description": "",
+  "keywords": [
+   "Qwen Code CLI"
+  ],
+  "sources": [
+   "install.ai.cli.qwen"
+  ],
+  "launch": {
+   "kind": "terminal",
+   "command": "omarchy-install-ai-cli qwen",
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "confirm",
+  "confirmText": "Install Qwen Code CLI?",
+  "requiresCommands": [
+   "omarchy-install-ai-cli"
+  ]
+ },
+ {
+  "id": "install.ai.desktop.antigravity",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "Install AI apps",
+  "label": "Install Antigravity Desktop",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-wizard",
+  "description": "",
+  "keywords": [
+   "Antigravity Desktop"
+  ],
+  "sources": [
+   "install.ai.desktop.antigravity"
+  ],
+  "launch": {
+   "kind": "exec",
+   "argv": [
+    "omarchy-install-and-launch",
+    "Antigravity Desktop",
+    "antigravity",
+    "antigravity"
+   ],
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "confirm",
+  "confirmText": "Install and open Antigravity Desktop?",
+  "requiresCommands": [
+   "omarchy-install-and-launch"
+  ],
+  "edition": "global"
+ },
+ {
+  "id": "install.ai.desktop.herdr",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "Install AI apps",
+  "label": "Install Herdr Desktop",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-wizard",
+  "description": "",
+  "keywords": [
+   "Herdr Desktop"
+  ],
+  "sources": [
+   "install.ai.desktop.herdr"
+  ],
+  "launch": {
+   "kind": "terminal",
+   "command": "omarchy-install-ai-herdr",
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "confirm",
+  "confirmText": "Install Herdr Desktop?",
+  "requiresCommands": [
+   "omarchy-install-ai-herdr"
+  ]
+ },
+ {
+  "id": "install.ai.desktop.opencode",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "Install AI apps",
+  "label": "Install OpenCode Desktop",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-wizard",
+  "description": "",
+  "keywords": [
+   "OpenCode Desktop"
+  ],
+  "sources": [
+   "install.ai.desktop.opencode"
+  ],
+  "launch": {
+   "kind": "exec",
+   "argv": [
+    "omarchy-install-and-launch",
+    "OpenCode Desktop",
+    "opencode-desktop",
+    "ai.opencode.desktop"
+   ],
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "confirm",
+  "confirmText": "Install and open OpenCode Desktop?",
+  "requiresCommands": [
+   "omarchy-install-and-launch"
+  ]
+ },
+ {
+  "id": "install.browser.chromium",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "Install browsers",
+  "label": "Install Chromium",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-wizard",
+  "description": "",
+  "keywords": [
+   "Chromium"
+  ],
+  "sources": [
+   "install.browser.chromium"
+  ],
+  "launch": {
+   "kind": "terminal",
+   "command": "omarchy-install-browser chromium",
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "confirm",
+  "confirmText": "Install Chromium?",
+  "requiresCommands": [
+   "omarchy-install-browser"
+  ]
+ },
+ {
+  "id": "install.browser.ladybird",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "Install browsers",
+  "label": "Install Ladybird",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-wizard",
+  "description": "",
+  "keywords": [
+   "Ladybird"
+  ],
+  "sources": [
+   "install.browser.ladybird"
+  ],
+  "launch": {
+   "kind": "terminal",
+   "command": "omarchy-install-browser ladybird",
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "confirm",
+  "confirmText": "Install Ladybird?",
+  "requiresCommands": [
+   "omarchy-install-browser"
+  ]
+ },
+ {
+  "id": "install.cli.basecamp",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "Install development tools",
+  "label": "Install Basecamp CLI",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-wizard",
+  "description": "",
+  "keywords": [
+   "Basecamp"
+  ],
+  "sources": [
+   "install.cli.basecamp"
+  ],
+  "launch": {
+   "kind": "terminal",
+   "command": "omarchy-install-cli-basecamp",
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "confirm",
+  "confirmText": "Install Basecamp CLI?",
+  "requiresCommands": [
+   "omarchy-install-cli-basecamp"
+  ]
+ },
+ {
+  "id": "install.cli.cloudflare",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "Install development tools",
+  "label": "Install Cloudflare CLI",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-wizard",
+  "description": "",
+  "keywords": [
+   "Cloudflare"
+  ],
+  "sources": [
+   "install.cli.cloudflare"
+  ],
+  "launch": {
+   "kind": "terminal",
+   "command": "omarchy-pkg-add-curated cloudflare-cli",
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "confirm",
+  "confirmText": "Install Cloudflare CLI?",
+  "requiresCommands": [
+   "omarchy-pkg-add-curated"
+  ]
+ },
+ {
+  "id": "install.cli.github",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "Install development tools",
+  "label": "Install GitHub CLI",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-wizard",
+  "description": "",
+  "keywords": [
+   "GitHub"
+  ],
+  "sources": [
+   "install.cli.github"
+  ],
+  "launch": {
+   "kind": "terminal",
+   "command": "omarchy-pkg-add-curated github-cli",
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "confirm",
+  "confirmText": "Install GitHub CLI?",
+  "requiresCommands": [
+   "omarchy-pkg-add-curated"
+  ]
+ },
+ {
+  "id": "install.cli.hey",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "Install development tools",
+  "label": "Install HEY CLI",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-wizard",
+  "description": "",
+  "keywords": [
+   "HEY"
+  ],
+  "sources": [
+   "install.cli.hey"
+  ],
+  "launch": {
+   "kind": "terminal",
+   "command": "omarchy-install-cli-hey",
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "confirm",
+  "confirmText": "Install HEY CLI?",
+  "requiresCommands": [
+   "omarchy-install-cli-hey"
+  ]
+ },
+ {
+  "id": "install.cli.hunk",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "Install development tools",
+  "label": "Install Hunk CLI",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-wizard",
+  "description": "",
+  "keywords": [
+   "Hunk"
+  ],
+  "sources": [
+   "install.cli.hunk"
+  ],
+  "launch": {
+   "kind": "terminal",
+   "command": "omarchy-pkg-add-curated hunk",
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "confirm",
+  "confirmText": "Install Hunk CLI?",
+  "requiresCommands": [
+   "omarchy-pkg-add-curated"
+  ]
+ },
+ {
+  "id": "install.gaming.epic",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "Install games",
+  "label": "Install Epic Games",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-wizard",
+  "description": "",
+  "keywords": [
+   "Epic Games"
+  ],
+  "sources": [
+   "install.gaming.epic"
+  ],
+  "launch": {
+   "kind": "terminal",
+   "command": "omarchy-install-gaming-epic",
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "confirm",
+  "confirmText": "Install Epic Games?",
+  "requiresCommands": [
+   "omarchy-install-gaming-epic"
+  ],
+  "requiresHardware": [
+   "x86"
+  ]
+ },
+ {
+  "id": "install.gaming.moonlight",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "Install games",
+  "label": "Install Moonlight",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-wizard",
+  "description": "",
+  "keywords": [
+   "Moonlight"
+  ],
+  "sources": [
+   "install.gaming.moonlight"
+  ],
+  "launch": {
+   "kind": "exec",
+   "argv": [
+    "omarchy-install-and-launch",
+    "Moonlight",
+    "moonlight-qt",
+    "com.moonlight_stream.Moonlight"
+   ],
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "confirm",
+  "confirmText": "Install and open Moonlight?",
+  "requiresCommands": [
+   "omarchy-install-and-launch"
+  ]
+ },
+ {
+  "id": "install.gaming.tools",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "Install games",
+  "label": "Install Gaming Tools",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-wizard",
+  "description": "",
+  "keywords": [
+   "Gaming Tools"
+  ],
+  "sources": [
+   "install.gaming.tools"
+  ],
+  "launch": {
+   "kind": "terminal",
+   "command": "omarchy-install-gaming-tools",
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "confirm",
+  "confirmText": "Install Gaming Tools?",
+  "requiresCommands": [
+   "omarchy-install-gaming-tools"
+  ]
+ },
+ {
+  "id": "install.gaming.vibes",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "Install games",
+  "label": "Install a Game Vibes game from Git",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-wizard",
+  "description": "",
+  "keywords": [
+   "a Game Vibes game from Git"
+  ],
+  "sources": [
+   "install.gaming.vibes"
+  ],
+  "launch": {
+   "kind": "terminal",
+   "command": "omarchy-games-vibes-install",
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "confirm",
+  "confirmText": "Install a Game Vibes game from Git?",
+  "requiresCommands": [
+   "omarchy-games-vibes-install"
+  ]
+ },
+ {
+  "id": "install.service.dingtalk",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "Install services",
+  "label": "Install DingTalk",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-wizard",
+  "description": "",
+  "keywords": [
+   "DingTalk"
+  ],
+  "sources": [
+   "install.service.dingtalk"
+  ],
+  "launch": {
+   "kind": "exec",
+   "argv": [
+    "omarchy-install-and-launch",
+    "DingTalk",
+    "dingtalk-bin",
+    "dingtalk"
+   ],
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "confirm",
+  "confirmText": "Install and open DingTalk?",
+  "requiresCommands": [
+   "omarchy-install-and-launch"
+  ],
+  "edition": "cn",
+  "requiresHardware": [
+   "x86"
+  ]
+ },
+ {
+  "id": "install.service.wechat",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "Install services",
+  "label": "Install WeChat",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-wizard",
+  "description": "",
+  "keywords": [
+   "WeChat"
+  ],
+  "sources": [
+   "install.service.wechat"
+  ],
+  "launch": {
+   "kind": "exec",
+   "argv": [
+    "omarchy-install-and-launch",
+    "WeChat",
+    "wechat-bin",
+    "wechat"
+   ],
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "confirm",
+  "confirmText": "Install and open WeChat?",
+  "requiresCommands": [
+   "omarchy-install-and-launch"
+  ],
+  "requiresHardware": [
+   "x86"
+  ]
+ },
+ {
+  "id": "install.style.font.maple",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "Install fonts and themes",
+  "label": "Install Maple Mono CN",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-wizard",
+  "description": "",
+  "keywords": [
+   "Maple Mono CN"
+  ],
+  "sources": [
+   "install.style.font.maple"
+  ],
+  "launch": {
+   "kind": "exec",
+   "argv": [
+    "omarchy-install-font",
+    "Maple Mono CN",
+    "maplemono-nf-cn-basic",
+    "Maple Mono NF CN"
+   ],
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "confirm",
+  "confirmText": "Install Maple Mono CN?",
+  "requiresCommands": [
+   "omarchy-install-font"
+  ]
+ },
+ {
+  "id": "install.style.icons",
+  "omarchySeries": "4.6",
+  "page": "appearance",
+  "section": "Icons",
+  "label": "Install an Omarchy icon set",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-wizard",
+  "description": "",
+  "keywords": [
+   "an Omarchy icon set"
+  ],
+  "sources": [
+   "install.style.icons"
+  ],
+  "launch": {
+   "kind": "terminal",
+   "command": "omarchy-icons-install",
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "confirm",
+  "confirmText": "Install an Omarchy icon set?",
+  "requiresCommands": [
+   "omarchy-icons-install"
+  ]
+ },
+ {
+  "id": "remove.ai.cli.amp",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "Remove AI apps",
+  "label": "Remove Amp CLI",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-wizard",
+  "description": "",
+  "keywords": [
+   "Amp CLI"
+  ],
+  "sources": [
+   "remove.ai.cli.amp"
+  ],
+  "launch": {
+   "kind": "terminal",
+   "command": "omarchy-remove-ai-cli amp",
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "destructive",
+  "confirmText": "Remove Amp CLI?",
+  "requiresCommands": [
+   "omarchy-remove-ai-cli"
+  ]
+ },
+ {
+  "id": "remove.ai.cli.antigravity",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "Remove AI apps",
+  "label": "Remove Antigravity CLI",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-wizard",
+  "description": "",
+  "keywords": [
+   "Antigravity CLI"
+  ],
+  "sources": [
+   "remove.ai.cli.antigravity"
+  ],
+  "launch": {
+   "kind": "terminal",
+   "command": "omarchy-remove-ai-cli agy",
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "destructive",
+  "confirmText": "Remove Antigravity CLI?",
+  "requiresCommands": [
+   "omarchy-remove-ai-cli"
+  ]
+ },
+ {
+  "id": "remove.ai.cli.claude",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "Remove AI apps",
+  "label": "Remove Claude Code CLI",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-wizard",
+  "description": "",
+  "keywords": [
+   "Claude Code CLI"
+  ],
+  "sources": [
+   "remove.ai.cli.claude"
+  ],
+  "launch": {
+   "kind": "terminal",
+   "command": "omarchy-remove-ai-cli claude",
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "destructive",
+  "confirmText": "Remove Claude Code CLI?",
+  "requiresCommands": [
+   "omarchy-remove-ai-cli"
+  ]
+ },
+ {
+  "id": "remove.ai.cli.codex",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "Remove AI apps",
+  "label": "Remove Codex CLI",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-wizard",
+  "description": "",
+  "keywords": [
+   "Codex CLI"
+  ],
+  "sources": [
+   "remove.ai.cli.codex"
+  ],
+  "launch": {
+   "kind": "terminal",
+   "command": "omarchy-remove-ai-cli codex",
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "destructive",
+  "confirmText": "Remove Codex CLI?",
+  "requiresCommands": [
+   "omarchy-remove-ai-cli"
+  ]
+ },
+ {
+  "id": "remove.ai.cli.copilot",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "Remove AI apps",
+  "label": "Remove GitHub Copilot CLI",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-wizard",
+  "description": "",
+  "keywords": [
+   "GitHub Copilot CLI"
+  ],
+  "sources": [
+   "remove.ai.cli.copilot"
+  ],
+  "launch": {
+   "kind": "terminal",
+   "command": "omarchy-remove-ai-cli copilot",
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "destructive",
+  "confirmText": "Remove GitHub Copilot CLI?",
+  "requiresCommands": [
+   "omarchy-remove-ai-cli"
+  ]
+ },
+ {
+  "id": "remove.ai.cli.crush",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "Remove AI apps",
+  "label": "Remove Crush CLI",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-wizard",
+  "description": "",
+  "keywords": [
+   "Crush CLI"
+  ],
+  "sources": [
+   "remove.ai.cli.crush"
+  ],
+  "launch": {
+   "kind": "terminal",
+   "command": "omarchy-remove-ai-cli crush",
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "destructive",
+  "confirmText": "Remove Crush CLI?",
+  "requiresCommands": [
+   "omarchy-remove-ai-cli"
+  ]
+ },
+ {
+  "id": "remove.ai.cli.cursor",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "Remove AI apps",
+  "label": "Remove Cursor CLI",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-wizard",
+  "description": "",
+  "keywords": [
+   "Cursor CLI"
+  ],
+  "sources": [
+   "remove.ai.cli.cursor"
+  ],
+  "launch": {
+   "kind": "terminal",
+   "command": "omarchy-remove-ai-cli cursor-agent",
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "destructive",
+  "confirmText": "Remove Cursor CLI?",
+  "requiresCommands": [
+   "omarchy-remove-ai-cli"
+  ]
+ },
+ {
+  "id": "remove.ai.cli.deepseek",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "Remove AI apps",
+  "label": "Remove DeepSeek Harness CLI",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-wizard",
+  "description": "",
+  "keywords": [
+   "DeepSeek Harness CLI"
+  ],
+  "sources": [
+   "remove.ai.cli.deepseek"
+  ],
+  "launch": {
+   "kind": "terminal",
+   "command": "omarchy-remove-ai-cli dsh",
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "destructive",
+  "confirmText": "Remove DeepSeek Harness CLI?",
+  "requiresCommands": [
+   "omarchy-remove-ai-cli"
+  ]
+ },
+ {
+  "id": "remove.ai.cli.devin",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "Remove AI apps",
+  "label": "Remove Devin CLI",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-wizard",
+  "description": "",
+  "keywords": [
+   "Devin CLI"
+  ],
+  "sources": [
+   "remove.ai.cli.devin"
+  ],
+  "launch": {
+   "kind": "terminal",
+   "command": "omarchy-remove-ai-cli devin",
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "destructive",
+  "confirmText": "Remove Devin CLI?",
+  "requiresCommands": [
+   "omarchy-remove-ai-cli"
+  ]
+ },
+ {
+  "id": "remove.ai.cli.freebuff",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "Remove AI apps",
+  "label": "Remove Freebuff CLI",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-wizard",
+  "description": "",
+  "keywords": [
+   "Freebuff CLI"
+  ],
+  "sources": [
+   "remove.ai.cli.freebuff"
+  ],
+  "launch": {
+   "kind": "terminal",
+   "command": "omarchy-remove-ai-cli freebuff",
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "destructive",
+  "confirmText": "Remove Freebuff CLI?",
+  "requiresCommands": [
+   "omarchy-remove-ai-cli"
+  ]
+ },
+ {
+  "id": "remove.ai.cli.grok",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "Remove AI apps",
+  "label": "Remove Grok Build CLI",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-wizard",
+  "description": "",
+  "keywords": [
+   "Grok Build CLI"
+  ],
+  "sources": [
+   "remove.ai.cli.grok"
+  ],
+  "launch": {
+   "kind": "terminal",
+   "command": "omarchy-remove-ai-cli grok",
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "destructive",
+  "confirmText": "Remove Grok Build CLI?",
+  "requiresCommands": [
+   "omarchy-remove-ai-cli"
+  ]
+ },
+ {
+  "id": "remove.ai.cli.kilo",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "Remove AI apps",
+  "label": "Remove Kilo CLI",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-wizard",
+  "description": "",
+  "keywords": [
+   "Kilo CLI"
+  ],
+  "sources": [
+   "remove.ai.cli.kilo"
+  ],
+  "launch": {
+   "kind": "terminal",
+   "command": "omarchy-remove-ai-cli kilo",
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "destructive",
+  "confirmText": "Remove Kilo CLI?",
+  "requiresCommands": [
+   "omarchy-remove-ai-cli"
+  ]
+ },
+ {
+  "id": "remove.ai.cli.kimi",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "Remove AI apps",
+  "label": "Remove Kimi Code CLI",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-wizard",
+  "description": "",
+  "keywords": [
+   "Kimi Code CLI"
+  ],
+  "sources": [
+   "remove.ai.cli.kimi"
+  ],
+  "launch": {
+   "kind": "terminal",
+   "command": "omarchy-remove-ai-cli kimi",
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "destructive",
+  "confirmText": "Remove Kimi Code CLI?",
+  "requiresCommands": [
+   "omarchy-remove-ai-cli"
+  ]
+ },
+ {
+  "id": "remove.ai.cli.minimax",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "Remove AI apps",
+  "label": "Remove MiniMax Code CLI",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-wizard",
+  "description": "",
+  "keywords": [
+   "MiniMax Code CLI"
+  ],
+  "sources": [
+   "remove.ai.cli.minimax"
+  ],
+  "launch": {
+   "kind": "terminal",
+   "command": "omarchy-remove-ai-cli mcode",
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "destructive",
+  "confirmText": "Remove MiniMax Code CLI?",
+  "requiresCommands": [
+   "omarchy-remove-ai-cli"
+  ]
+ },
+ {
+  "id": "remove.ai.cli.muse",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "Remove AI apps",
+  "label": "Remove Muse Code CLI",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-wizard",
+  "description": "",
+  "keywords": [
+   "Muse Code CLI"
+  ],
+  "sources": [
+   "remove.ai.cli.muse"
+  ],
+  "launch": {
+   "kind": "terminal",
+   "command": "omarchy-remove-ai-cli muse",
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "destructive",
+  "confirmText": "Remove Muse Code CLI?",
+  "requiresCommands": [
+   "omarchy-remove-ai-cli"
+  ]
+ },
+ {
+  "id": "remove.ai.cli.oh-my-pi",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "Remove AI apps",
+  "label": "Remove Oh My Pi CLI",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-wizard",
+  "description": "",
+  "keywords": [
+   "Oh My Pi CLI"
+  ],
+  "sources": [
+   "remove.ai.cli.oh-my-pi"
+  ],
+  "launch": {
+   "kind": "terminal",
+   "command": "omarchy-remove-ai-cli omp",
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "destructive",
+  "confirmText": "Remove Oh My Pi CLI?",
+  "requiresCommands": [
+   "omarchy-remove-ai-cli"
+  ]
+ },
+ {
+  "id": "remove.ai.cli.opencode",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "Remove AI apps",
+  "label": "Remove OpenCode CLI",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-wizard",
+  "description": "",
+  "keywords": [
+   "OpenCode CLI"
+  ],
+  "sources": [
+   "remove.ai.cli.opencode"
+  ],
+  "launch": {
+   "kind": "terminal",
+   "command": "omarchy-remove-ai-cli opencode",
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "destructive",
+  "confirmText": "Remove OpenCode CLI?",
+  "requiresCommands": [
+   "omarchy-remove-ai-cli"
+  ]
+ },
+ {
+  "id": "remove.ai.cli.ori",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "Remove AI apps",
+  "label": "Remove Ori CLI",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-wizard",
+  "description": "",
+  "keywords": [
+   "Ori CLI"
+  ],
+  "sources": [
+   "remove.ai.cli.ori"
+  ],
+  "launch": {
+   "kind": "terminal",
+   "command": "omarchy-remove-ai-cli ori",
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "destructive",
+  "confirmText": "Remove Ori CLI?",
+  "requiresCommands": [
+   "omarchy-remove-ai-cli"
+  ]
+ },
+ {
+  "id": "remove.ai.cli.qwen",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "Remove AI apps",
+  "label": "Remove Qwen Code CLI",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-wizard",
+  "description": "",
+  "keywords": [
+   "Qwen Code CLI"
+  ],
+  "sources": [
+   "remove.ai.cli.qwen"
+  ],
+  "launch": {
+   "kind": "terminal",
+   "command": "omarchy-remove-ai-cli qwen",
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "destructive",
+  "confirmText": "Remove Qwen Code CLI?",
+  "requiresCommands": [
+   "omarchy-remove-ai-cli"
+  ]
+ },
+ {
+  "id": "remove.ai.desktop.antigravity",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "Remove AI apps",
+  "label": "Remove Antigravity Desktop",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-wizard",
+  "description": "",
+  "keywords": [
+   "Antigravity Desktop"
+  ],
+  "sources": [
+   "remove.ai.desktop.antigravity"
+  ],
+  "launch": {
+   "kind": "terminal",
+   "command": "omarchy-remove-ai-antigravity",
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "destructive",
+  "confirmText": "Remove Antigravity Desktop?",
+  "requiresCommands": [
+   "omarchy-remove-ai-antigravity"
+  ]
+ },
+ {
+  "id": "remove.ai.desktop.opencode",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "Remove AI apps",
+  "label": "Remove OpenCode Desktop",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-wizard",
+  "description": "",
+  "keywords": [
+   "OpenCode Desktop"
+  ],
+  "sources": [
+   "remove.ai.desktop.opencode"
+  ],
+  "launch": {
+   "kind": "terminal",
+   "command": "omarchy-pkg-drop opencode-desktop",
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "destructive",
+  "confirmText": "Remove OpenCode Desktop?",
+  "requiresCommands": [
+   "omarchy-pkg-drop"
+  ]
+ },
+ {
+  "id": "remove.browser.chromium",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "Remove browsers",
+  "label": "Remove Chromium",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-wizard",
+  "description": "",
+  "keywords": [
+   "Chromium"
+  ],
+  "sources": [
+   "remove.browser.chromium"
+  ],
+  "launch": {
+   "kind": "terminal",
+   "command": "omarchy-remove-browser chromium",
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "destructive",
+  "confirmText": "Remove Chromium?",
+  "requiresCommands": [
+   "omarchy-remove-browser"
+  ]
+ },
+ {
+  "id": "remove.browser.ladybird",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "Remove browsers",
+  "label": "Remove Ladybird",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-wizard",
+  "description": "",
+  "keywords": [
+   "Ladybird"
+  ],
+  "sources": [
+   "remove.browser.ladybird"
+  ],
+  "launch": {
+   "kind": "terminal",
+   "command": "omarchy-remove-browser ladybird",
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "destructive",
+  "confirmText": "Remove Ladybird?",
+  "requiresCommands": [
+   "omarchy-remove-browser"
+  ]
+ },
+ {
+  "id": "remove.cli.basecamp",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "Remove development tools",
+  "label": "Remove Basecamp CLI",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-wizard",
+  "description": "",
+  "keywords": [
+   "Basecamp"
+  ],
+  "sources": [
+   "remove.cli.basecamp"
+  ],
+  "launch": {
+   "kind": "terminal",
+   "command": "omarchy-pkg-drop basecamp-cli",
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "destructive",
+  "confirmText": "Remove Basecamp CLI?",
+  "requiresCommands": [
+   "omarchy-pkg-drop"
+  ]
+ },
+ {
+  "id": "remove.cli.cloudflare",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "Remove development tools",
+  "label": "Remove Cloudflare CLI",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-wizard",
+  "description": "",
+  "keywords": [
+   "Cloudflare"
+  ],
+  "sources": [
+   "remove.cli.cloudflare"
+  ],
+  "launch": {
+   "kind": "terminal",
+   "command": "omarchy-pkg-drop cloudflare-cli",
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "destructive",
+  "confirmText": "Remove Cloudflare CLI?",
+  "requiresCommands": [
+   "omarchy-pkg-drop"
+  ]
+ },
+ {
+  "id": "remove.cli.github",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "Remove development tools",
+  "label": "Remove GitHub CLI",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-wizard",
+  "description": "",
+  "keywords": [
+   "GitHub"
+  ],
+  "sources": [
+   "remove.cli.github"
+  ],
+  "launch": {
+   "kind": "terminal",
+   "command": "omarchy-pkg-drop github-cli",
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "destructive",
+  "confirmText": "Remove GitHub CLI?",
+  "requiresCommands": [
+   "omarchy-pkg-drop"
+  ]
+ },
+ {
+  "id": "remove.cli.hey",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "Remove development tools",
+  "label": "Remove HEY CLI",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-wizard",
+  "description": "",
+  "keywords": [
+   "HEY"
+  ],
+  "sources": [
+   "remove.cli.hey"
+  ],
+  "launch": {
+   "kind": "terminal",
+   "command": "omarchy-pkg-drop hey-cli",
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "destructive",
+  "confirmText": "Remove HEY CLI?",
+  "requiresCommands": [
+   "omarchy-pkg-drop"
+  ]
+ },
+ {
+  "id": "remove.cli.hunk",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "Remove development tools",
+  "label": "Remove Hunk CLI",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-wizard",
+  "description": "",
+  "keywords": [
+   "Hunk"
+  ],
+  "sources": [
+   "remove.cli.hunk"
+  ],
+  "launch": {
+   "kind": "terminal",
+   "command": "omarchy-pkg-drop hunk",
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "destructive",
+  "confirmText": "Remove Hunk CLI?",
+  "requiresCommands": [
+   "omarchy-pkg-drop"
+  ]
+ },
+ {
+  "id": "remove.dictation.hex",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "Remove dictation",
+  "label": "Remove Hex",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-wizard",
+  "description": "",
+  "keywords": [
+   "Hex"
+  ],
+  "sources": [
+   "remove.dictation.hex"
+  ],
+  "launch": {
+   "kind": "terminal",
+   "command": "omarchy-remove-dictation-hex",
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "destructive",
+  "confirmText": "Remove Hex?",
+  "requiresCommands": [
+   "omarchy-remove-dictation-hex"
+  ]
+ },
+ {
+  "id": "remove.gaming.epic",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "Remove games",
+  "label": "Remove Epic Games",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-wizard",
+  "description": "",
+  "keywords": [
+   "Epic Games"
+  ],
+  "sources": [
+   "remove.gaming.epic"
+  ],
+  "launch": {
+   "kind": "terminal",
+   "command": "omarchy-remove-gaming-epic",
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "destructive",
+  "confirmText": "Remove Epic Games?",
+  "requiresCommands": [
+   "omarchy-remove-gaming-epic"
+  ]
+ },
+ {
+  "id": "remove.gaming.moonlight",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "Remove games",
+  "label": "Remove Moonlight",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-wizard",
+  "description": "",
+  "keywords": [
+   "Moonlight"
+  ],
+  "sources": [
+   "remove.gaming.moonlight"
+  ],
+  "launch": {
+   "kind": "terminal",
+   "command": "omarchy-remove-gaming-moonlight",
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "destructive",
+  "confirmText": "Remove Moonlight?",
+  "requiresCommands": [
+   "omarchy-remove-gaming-moonlight"
+  ]
+ },
+ {
+  "id": "remove.gaming.tools",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "Remove games",
+  "label": "Remove Gaming Tools",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-wizard",
+  "description": "",
+  "keywords": [
+   "Gaming Tools"
+  ],
+  "sources": [
+   "remove.gaming.tools"
+  ],
+  "launch": {
+   "kind": "terminal",
+   "command": "omarchy-remove-gaming-tools",
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "destructive",
+  "confirmText": "Remove Gaming Tools?",
+  "requiresCommands": [
+   "omarchy-remove-gaming-tools"
+  ]
+ },
+ {
+  "id": "remove.gaming.vibes",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "Remove games",
+  "label": "Remove a Game Vibes game",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-wizard",
+  "description": "",
+  "keywords": [
+   "a Game Vibes game"
+  ],
+  "sources": [
+   "remove.gaming.vibes"
+  ],
+  "launch": {
+   "kind": "exec",
+   "argv": [
+    "omarchy-games-vibes-remove"
+   ],
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "destructive",
+  "confirmText": "Choose a game to delete, including any local edits to its files?",
+  "requiresCommands": [
+   "omarchy-games-vibes-remove"
+  ]
+ },
+ {
+  "id": "remove.icons",
+  "omarchySeries": "4.6",
+  "page": "appearance",
+  "section": "Icons",
+  "label": "Remove an Omarchy icon set",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-wizard",
+  "description": "",
+  "keywords": [
+   "an Omarchy icon set"
+  ],
+  "sources": [
+   "remove.icons"
+  ],
+  "launch": {
+   "kind": "exec",
+   "argv": [
+    "omarchy-icons-remove"
+   ],
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "destructive",
+  "confirmText": "Remove an Omarchy icon set?",
+  "requiresCommands": [
+   "omarchy-icons-remove"
+  ]
+ },
+ {
+  "id": "system.snapshots",
+  "omarchySeries": "4.6",
+  "page": "system",
+  "section": "Snapshots and recovery",
+  "label": "Browse boot snapshots",
+  "type": "action",
+  "domain": "C22",
+  "integration": "omarchy-wizard",
+  "description": "Choose a snapshot in Omarchy’s boot menu.",
+  "keywords": [],
+  "sources": [
+   "system.snapshots"
+  ],
+  "launch": {
+   "kind": "exec",
+   "argv": [
+    "omarchy-menu",
+    "summon",
+    "system.snapshots"
+   ],
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "requiresCaps": [
+   "shell"
+  ],
+  "requiresCommands": [
+   "omarchy-menu"
+  ]
+ },
+ {
+  "id": "system.firmware",
+  "omarchySeries": "4.6",
+  "page": "system",
+  "section": "Boot and firmware",
+  "label": "Restart into firmware settings",
+  "type": "action",
+  "domain": "C22",
+  "integration": "omarchy-wizard",
+  "description": "Open the UEFI settings on the next boot.",
+  "keywords": [
+   "BIOS",
+   "EFI"
+  ],
+  "sources": [
+   "system.firmware"
+  ],
+  "launch": {
+   "kind": "exec",
+   "argv": [
+    "omarchy-system",
+    "firmware"
+   ],
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "confirm",
+  "confirmText": "Close all apps and restart this computer now?",
+  "requiresCommands": [
+   "omarchy-system"
+  ]
+ },
+ {
+  "id": "setup.boot.switch",
+  "omarchySeries": "4.6",
+  "page": "system",
+  "section": "Boot and firmware",
+  "label": "Migrate to systemd-boot",
+  "type": "action",
+  "domain": "C22",
+  "integration": "omarchy-wizard",
+  "description": "Review the switch from Limine to systemd-boot.",
+  "keywords": [],
+  "sources": [],
+  "launch": {
+   "kind": "terminal",
+   "command": "omarchy-boot-switch",
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "confirm",
+  "confirmText": "This changes the boot loader. Finishing the migration deletes incompatible snapshots. Open the migration tool?",
+  "requiresCommands": [
+   "omarchy-boot-switch"
+  ]
+ },
+ {
+  "id": "setup.security.secure-boot",
+  "omarchySeries": "4.6",
+  "page": "accounts",
+  "section": "Password and sign-in",
+  "label": "Set up Secure Boot",
+  "type": "action",
+  "domain": "C17",
+  "integration": "omarchy-wizard",
+  "description": "Check the boot loader and manage Secure Boot.",
+  "keywords": [],
+  "sources": [
+   "setup.security.secure-boot",
+   "omarchy boot secure"
+  ],
+  "launch": {
+   "kind": "terminal",
+   "command": "omarchy-setup-security-secure-boot",
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "confirm",
+  "confirmText": "Open the administrator workflow for UEFI Secure Boot?",
+  "requiresCommands": [
+   "omarchy-setup-security-secure-boot",
+   "omarchy-boot-secure"
+  ]
+ },
+ {
+  "id": "setup.security.passwordless-login",
+  "omarchySeries": "4.6",
+  "page": "accounts",
+  "section": "Password and sign-in",
+  "label": "Set up passwordless login",
+  "type": "action",
+  "domain": "C17",
+  "integration": "omarchy-wizard",
+  "description": "Manage login separately from administrator authentication.",
+  "keywords": [],
+  "sources": [
+   "setup.security.passwordless-login"
+  ],
+  "launch": {
+   "kind": "terminal",
+   "command": "omarchy-setup-security-passwordless-login",
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "confirm",
+  "confirmText": "Review passwordless login for this computer? This changes how you sign in.",
+  "requiresCommands": [
+   "omarchy-setup-security-passwordless-login"
+  ]
+ },
+ {
+  "id": "setup.network.hostname",
+  "omarchySeries": "4.6",
+  "page": "network",
+  "section": "Connection tools",
+  "label": "Change computer name",
+  "type": "action",
+  "domain": "C10",
+  "integration": "omarchy-wizard",
+  "description": "Set the system hostname.",
+  "keywords": [
+   "hostname"
+  ],
+  "sources": [
+   "setup.network.hostname"
+  ],
+  "launch": {
+   "kind": "terminal",
+   "command": "omarchy-setup-hostname",
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "requiresCommands": [
+   "omarchy-setup-hostname"
+  ]
+ },
+ {
+  "id": "hibernation.encrypted",
+  "omarchySeries": "4.6",
+  "page": "power",
+  "section": "Session",
+  "label": "Check hibernation encryption",
+  "type": "action",
+  "domain": "C12",
+  "integration": "omarchy-wizard",
+  "description": "Check encryption on all active disk swap devices.",
+  "keywords": [],
+  "sources": [],
+  "launch": {
+   "kind": "terminal",
+   "command": "if omarchy-hibernation-encrypted; then echo \"All disk swap is encrypted.\"; else echo \"Could not confirm encrypted disk swap.\"; fi",
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "group": "Hibernation",
+  "requiresCommands": [
+   "omarchy-hibernation-encrypted"
+  ]
+ },
+ {
+  "id": "setup.region.edition.cn",
+  "omarchySeries": "4.6",
+  "page": "system",
+  "section": "Language and time",
+  "label": "Switch to the China edition",
+  "type": "action",
+  "domain": "C15",
+  "integration": "omarchy-wizard",
+  "description": "Change mirrors, regional apps and developer registries.",
+  "keywords": [],
+  "sources": [
+   "setup.region.edition.cn",
+   "omarchy region set"
+  ],
+  "launch": {
+   "kind": "terminal",
+   "command": "omarchy-region-set cn",
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "confirm",
+  "confirmText": "Switch edition, refresh launchers and shortcuts, and start a system update? This requires administrator access.",
+  "requiresCommands": [
+   "omarchy-region-set"
+  ]
+ },
+ {
+  "id": "setup.region.edition.global",
+  "omarchySeries": "4.6",
+  "page": "system",
+  "section": "Language and time",
+  "label": "Switch to the Global edition",
+  "type": "action",
+  "domain": "C15",
+  "integration": "omarchy-wizard",
+  "description": "Change mirrors, regional apps and developer registries.",
+  "keywords": [],
+  "sources": [
+   "setup.region.edition.global",
+   "omarchy region set"
+  ],
+  "launch": {
+   "kind": "terminal",
+   "command": "omarchy-region-set global",
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "confirm",
+  "confirmText": "Switch edition, refresh launchers and shortcuts, and start a system update? This requires administrator access.",
+  "requiresCommands": [
+   "omarchy-region-set"
+  ]
+ },
+ {
+  "id": "setup.region.picker",
+  "omarchySeries": "4.6",
+  "page": "system",
+  "section": "Language and time",
+  "label": "Preview regional formats",
+  "type": "action",
+  "domain": "C15",
+  "integration": "omarchy-wizard",
+  "description": "Choose regional formats from examples in Omarchy.",
+  "keywords": [],
+  "sources": [
+   "omarchy menu region"
+  ],
+  "launch": {
+   "kind": "exec",
+   "argv": [
+    "omarchy-menu-region-formats"
+   ],
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "requiresCommands": [
+   "omarchy-menu-region-formats"
+  ]
+ },
+ {
+  "id": "setup.toprow.mediakeys",
+  "omarchySeries": "4.6",
+  "page": "input",
+  "section": "Keyboard",
+  "label": "Use media keys by default",
+  "type": "action",
+  "domain": "C05",
+  "integration": "omarchy-wizard",
+  "description": "Set how the top row behaves on compatible keyboards.",
+  "keywords": [],
+  "sources": [],
+  "launch": {
+   "kind": "terminal",
+   "command": "omarchy-device-keyboard-toprow mediakeys",
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "confirm",
+  "confirmText": "Change the keyboard mode for this computer? Omarchy may rebuild the boot image. Some keyboards need a restart.",
+  "requiresCommands": [
+   "omarchy-device-keyboard-toprow"
+  ]
+ },
+ {
+  "id": "setup.toprow.fnkeys",
+  "omarchySeries": "4.6",
+  "page": "input",
+  "section": "Keyboard",
+  "label": "Use function keys by default",
+  "type": "action",
+  "domain": "C05",
+  "integration": "omarchy-wizard",
+  "description": "Set how the top row behaves on compatible keyboards.",
+  "keywords": [],
+  "sources": [],
+  "launch": {
+   "kind": "terminal",
+   "command": "omarchy-device-keyboard-toprow fnkeys",
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "confirm",
+  "confirmText": "Change the keyboard mode for this computer? Omarchy may rebuild the boot image. Some keyboards need a restart.",
+  "requiresCommands": [
+   "omarchy-device-keyboard-toprow"
+  ]
+ },
+ {
+  "id": "setup.default.dictation.hex",
+  "omarchySeries": "4.6",
+  "page": "input",
+  "section": "Dictation",
+  "label": "Use Hex",
+  "type": "action",
+  "domain": "C06",
+  "integration": "omarchy-wizard",
+  "description": "Open the Hex installer and choose it for dictation.",
+  "keywords": [],
+  "sources": [
+   "setup.default.dictation.hex"
+  ],
+  "launch": {
+   "kind": "exec",
+   "argv": [
+    "omarchy-default-dictation",
+    "hex"
+   ],
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "confirm",
+  "confirmText": "Install or configure Hex for dictation?",
+  "group": "Hex",
+  "requiresCommands": [
+   "omarchy-default-dictation",
+   "omarchy-install-dictation-hex"
+  ]
+ },
+ {
+  "id": "panel.camera",
+  "omarchySeries": "4.6",
+  "page": "sound",
+  "section": "Printers and cameras",
+  "label": "Open Camera panel",
+  "type": "action",
+  "domain": "C08",
+  "integration": "omarchy-panel",
+  "description": "",
+  "keywords": [
+   "tuning"
+  ],
+  "sources": [],
+  "launch": {
+   "kind": "panel",
+   "target": "omarchy.camera",
+   "verb": "summon"
+  },
+  "requiresCaps": [
+   "shell"
+  ],
+  "requiresCommands": [
+   "omarchy-camera"
+  ]
+ },
+ {
+  "id": "panel.mv7plus",
+  "omarchySeries": "4.6",
+  "page": "sound",
+  "section": "Sound tools",
+  "label": "Open Shure MV7+ panel",
+  "type": "action",
+  "domain": "C08",
+  "integration": "omarchy-panel",
+  "description": "",
+  "keywords": [
+   "tuning"
+  ],
+  "sources": [],
+  "launch": {
+   "kind": "panel",
+   "target": "omarchy.mv7plus",
+   "verb": "summon"
+  },
+  "requiresCaps": [
+   "shell"
+  ],
+  "requiresCommands": [
+   "omarchy-audio-mv7plus"
+  ]
+ },
+ {
+  "id": "panel.dropbox",
+  "omarchySeries": "4.6",
+  "page": "network",
+  "section": "Sharing",
+  "label": "Open Dropbox panel",
+  "type": "action",
+  "domain": "C11",
+  "integration": "omarchy-panel",
+  "description": "",
+  "keywords": [
+   "sync progress"
+  ],
+  "sources": [],
+  "launch": {
+   "kind": "panel",
+   "target": "omarchy.dropbox",
+   "verb": "summon"
+  },
+  "requiresCaps": [
+   "shell"
+  ],
+  "requiresCommands": [
+   "dropbox"
+  ]
+ },
+ {
+  "id": "native.models",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "Accounts for AI tools",
+  "label": "Local models and agent accounts",
+  "type": "action",
+  "domain": "C20",
+  "integration": "native",
+  "description": "",
+  "keywords": [
+   "hardware fit",
+   "running models",
+   "paired model",
+   "threshold"
+  ],
+  "sources": [
+   "omarchy models",
+   "omarchy agent account threshold",
+   "omarchy local ai"
+  ],
+  "launch": {
+   "kind": "page",
+   "page": "apps",
+   "focus": "block.models"
+  }
+ },
+ {
+  "id": "native.rollcall",
+  "omarchySeries": "4.6",
+  "page": "advanced",
+  "section": "Developer environment",
+  "label": "Run Rollcall checks",
+  "type": "action",
+  "domain": "C22",
+  "integration": "native",
+  "description": "",
+  "keywords": [
+   "health check",
+   "diagnostics"
+  ],
+  "sources": [
+   "omarchy rollcall"
+  ],
+  "launch": {
+   "kind": "page",
+   "page": "advanced",
+   "focus": "block.rollcall"
+  }
+ },
+ {
+  "id": "native.tuning",
+  "omarchySeries": "4.6",
+  "page": "sound",
+  "section": "Sound tools",
+  "label": "Camera and Shure MV7+ controls",
+  "type": "action",
+  "domain": "C08",
+  "integration": "native",
+  "description": "",
+  "keywords": [
+   "image",
+   "microphone",
+   "gain",
+   "tone",
+   "presets"
+  ],
+  "sources": [
+   "omarchy camera",
+   "omarchy camera tuning",
+   "omarchy audio mv7plus"
+  ],
+  "launch": {
+   "kind": "page",
+   "page": "sound",
+   "focus": "block.tuning"
+  }
+ },
+ {
+  "id": "update.config.dock",
+  "omarchySeries": "4.6",
+  "page": "desktop",
+  "section": "Dock",
+  "label": "Reset dock to defaults",
+  "type": "action",
+  "domain": "C02",
+  "integration": "omarchy-wizard",
+  "description": "Preview the default layout and pins before resetting.",
+  "keywords": [],
+  "sources": [
+   "update.config.dock"
+  ],
+  "launch": {
+   "kind": "terminal",
+   "command": "omarchy-refresh-dock",
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "confirm",
+  "confirmText": "Replace the dock settings and all pinned apps with Omarchy defaults? Omarchy backs up shell.json before changing it.",
+  "requiresCommands": [
+   "omarchy-refresh-dock",
+   "omarchy-dock"
+  ]
+ },
+ {
+  "id": "update.process.browser",
+  "omarchySeries": "4.6",
+  "page": "system",
+  "section": "Restart components",
+  "label": "Restart the browser",
+  "type": "action",
+  "domain": "C22",
+  "integration": "omarchy-wizard",
+  "description": "",
+  "keywords": [],
+  "sources": [
+   "update.process.browser",
+   "omarchy runs browser"
+  ],
+  "launch": {
+   "kind": "exec",
+   "argv": [
+    "omarchy-restart-browser"
+   ],
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "confirm",
+  "confirmText": "Restart the background browser? Omarchy waits for you to close any open browser windows and web apps.",
+  "requiresCommands": [
+   "omarchy-restart-browser"
+  ]
+ },
+ {
+  "id": "update.icons",
+  "omarchySeries": "4.6",
+  "page": "appearance",
+  "section": "Icons",
+  "label": "Update Omarchy icon sets",
+  "type": "action",
+  "domain": "C01",
+  "integration": "omarchy-wizard",
+  "description": "Pull updates from the original Git repositories.",
+  "keywords": [],
+  "sources": [
+   "update.icons",
+   "omarchy icons extras"
+  ],
+  "launch": {
+   "kind": "terminal",
+   "command": "omarchy-icons-update",
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "confirm",
+  "confirmText": "Update installed icon sets from Git?",
+  "requiresCommands": [
+   "omarchy-icons-update"
+  ]
+ },
+ {
+  "id": "update.games",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "Install games",
+  "label": "Update Game Vibes games",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-wizard",
+  "description": "Update games installed from Git.",
+  "keywords": [],
+  "sources": [
+   "update.games"
+  ],
+  "launch": {
+   "kind": "terminal",
+   "command": "omarchy-games-vibes-update",
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "confirm",
+  "confirmText": "Pull game updates from their Git repositories?",
+  "requiresCommands": [
+   "omarchy-games-vibes-update"
+  ]
+ },
+ {
+  "id": "games.vibes.launch",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "Install games",
+  "label": "Open Game Vibes Studio",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-wizard",
+  "description": "",
+  "keywords": [
+   "create games",
+   "copy game"
+  ],
+  "sources": [],
+  "launch": {
+   "kind": "exec",
+   "argv": [
+    "omarchy-games-vibes-launch"
+   ],
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "requiresCommands": [
+   "omarchy-games-vibes-launch"
+  ]
+ },
+ {
+  "id": "launch.fantasi",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "Web apps and TUIs",
+  "label": "Open Fantasi",
+  "type": "action",
+  "domain": "C20",
+  "integration": "external-helper",
+  "description": "",
+  "keywords": [
+   "creation tools"
+  ],
+  "sources": [],
+  "launch": {
+   "kind": "exec",
+   "argv": [
+    "fantasi"
+   ],
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "requiresCommands": [
+   "fantasi"
+  ]
+ },
+ {
+  "id": "launch.flowtunes",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "Web apps and TUIs",
+  "label": "Open Flowtunes",
+  "type": "action",
+  "domain": "C20",
+  "integration": "external-helper",
+  "description": "",
+  "keywords": [
+   "creation tools"
+  ],
+  "sources": [],
+  "launch": {
+   "kind": "exec",
+   "argv": [
+    "flowtunes"
+   ],
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "requiresCommands": [
+   "flowtunes"
+  ]
+ },
+ {
+  "id": "agent.instructions",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "AI agents",
+  "label": "Edit shared agent instructions",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-wizard",
+  "description": "Manage shared AGENTS.md instructions for installed tools.",
+  "keywords": [],
+  "sources": [],
+  "launch": {
+   "kind": "terminal",
+   "command": "omarchy-agent-instructions --edit",
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "confirm",
+  "confirmText": "Link installed agent instructions to ~/.agents/AGENTS.md and open the editor?",
+  "requiresCommands": [
+   "omarchy-agent-instructions"
+  ]
+ },
+ {
+  "id": "agent.make.app",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "AI agents",
+  "label": "Create an app with an agent",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-wizard",
+  "description": "",
+  "keywords": [],
+  "sources": [
+   "omarchy agent make"
+  ],
+  "launch": {
+   "kind": "exec",
+   "argv": [
+    "omarchy-agent-make",
+    "app"
+   ],
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "confirm",
+  "confirmText": "Open an agent to build and set up this app?",
+  "requiresCommands": [
+   "omarchy-agent-make"
+  ]
+ },
+ {
+  "id": "agent.make.game",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "AI agents",
+  "label": "Create a game with an agent",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-wizard",
+  "description": "",
+  "keywords": [],
+  "sources": [
+   "omarchy agent make"
+  ],
+  "launch": {
+   "kind": "exec",
+   "argv": [
+    "omarchy-agent-make",
+    "game"
+   ],
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "confirm",
+  "confirmText": "Open an agent to build and set up this game?",
+  "requiresCommands": [
+   "omarchy-agent-make"
+  ]
+ },
+ {
+  "id": "agent.make.theme",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "AI agents",
+  "label": "Create a theme with an agent",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-wizard",
+  "description": "",
+  "keywords": [],
+  "sources": [
+   "omarchy agent make"
+  ],
+  "launch": {
+   "kind": "exec",
+   "argv": [
+    "omarchy-agent-make",
+    "theme"
+   ],
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "confirm",
+  "confirmText": "Open an agent to build and set up this theme?",
+  "requiresCommands": [
+   "omarchy-agent-make"
+  ]
+ },
+ {
+  "id": "agent.make.plugin",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "AI agents",
+  "label": "Create a plugin with an agent",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-wizard",
+  "description": "",
+  "keywords": [],
+  "sources": [
+   "omarchy agent make"
+  ],
+  "launch": {
+   "kind": "exec",
+   "argv": [
+    "omarchy-agent-make",
+    "plugin"
+   ],
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "confirm",
+  "confirmText": "Open an agent to build and set up this plugin?",
+  "requiresCommands": [
+   "omarchy-agent-make"
+  ]
+ },
+ {
+  "id": "agent.resume.status",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "AI agents",
+  "label": "Check next-login agent session",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-wizard",
+  "description": "",
+  "keywords": [],
+  "sources": [
+   "omarchy agent resume"
+  ],
+  "launch": {
+   "kind": "terminal",
+   "command": "omarchy-agent-resume status",
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "requiresCommands": [
+   "omarchy-agent-resume"
+  ]
+ },
+ {
+  "id": "agent.resume.off",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "AI agents",
+  "label": "Cancel agent resume",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-wizard",
+  "description": "",
+  "keywords": [],
+  "sources": [
+   "omarchy agent resume"
+  ],
+  "launch": {
+   "kind": "terminal",
+   "command": "omarchy-agent-resume off",
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "confirm",
+  "confirmText": "Remove the pending session and its login service?",
+  "requiresCommands": [
+   "omarchy-agent-resume"
+  ]
+ },
+ {
+  "id": "agent.resume.continue",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "AI agents",
+  "label": "Resume an agent at next login",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-wizard",
+  "description": "",
+  "keywords": [],
+  "sources": [
+   "omarchy agent resume"
+  ],
+  "launch": {
+   "kind": "terminal",
+   "command": "omarchy-agent-resume set --continue --dir \"$HOME\"",
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "confirm",
+  "confirmText": "Ask the default agent to continue the latest session in your home directory once on next login?",
+  "requiresCommands": [
+   "omarchy-agent-resume"
+  ]
+ },
+ {
+  "id": "desktop.layout.cycle",
+  "omarchySeries": "4.6",
+  "page": "desktop",
+  "section": "Workspaces",
+  "label": "Cycle workspace layout",
+  "type": "action",
+  "domain": "C02",
+  "integration": "omarchy-wizard",
+  "description": "Switch to the next layout on this workspace.",
+  "keywords": [
+   "super l",
+   "super alt l"
+  ],
+  "sources": [],
+  "launch": {
+   "kind": "exec",
+   "argv": [
+    "omarchy-hyprland-workspace-layout-toggle"
+   ],
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "requiresCommands": [
+   "omarchy-hyprland-workspace-layout-toggle"
+  ]
+ },
+ {
+  "id": "setup.default.browser.full",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "Default apps",
+  "label": "Open Omarchy’s browser setup",
+  "type": "action",
+  "domain": "C14",
+  "integration": "omarchy-wizard",
+  "description": "Use Omarchy to choose a browser and repair bundled extensions.",
+  "keywords": [],
+  "sources": [],
+  "launch": {
+   "kind": "exec",
+   "argv": [
+    "omarchy-menu",
+    "summon",
+    "setup.default.browser"
+   ],
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "confirm",
+  "confirmText": "Omarchy may install software or change associations. Open setup?",
+  "requiresCaps": [
+   "shell"
+  ],
+  "requiresCommands": [
+   "omarchy-menu"
+  ]
+ },
+ {
+  "id": "setup.default.editor.full",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "Default apps",
+  "label": "Open Omarchy’s editor setup",
+  "type": "action",
+  "domain": "C14",
+  "integration": "omarchy-wizard",
+  "description": "Use Omarchy to choose an editor and replace text file associations.",
+  "keywords": [],
+  "sources": [],
+  "launch": {
+   "kind": "exec",
+   "argv": [
+    "omarchy-menu",
+    "summon",
+    "setup.default.editor"
+   ],
+   "automationStatus": "handoff",
+   "handoffReason": "Opens the Omarchy workflow. The helper owns prompts and completion. Control only confirms dispatch."
+  },
+  "confirm": "confirm",
+  "confirmText": "Omarchy may install software or change associations. Open setup?",
+  "requiresCaps": [
+   "shell"
+  ],
+  "requiresCommands": [
+   "omarchy-menu"
+  ]
+ },
+ {
+  "id": "games.vibes.copy",
+  "omarchySeries": "4.6",
+  "page": "apps",
+  "section": "Install games",
+  "label": "Copy a Game Vibes game",
+  "type": "action",
+  "domain": "C20",
+  "integration": "omarchy-wizard",
+  "description": "Make an editable copy under ~/Games/vibes with a new name.",
+  "keywords": [],
+  "sources": [
+   "omarchy games vibes copy"
+  ],
+  "launch": {
+   "kind": "terminal",
+   "command": "game=$(gum input --placeholder \"Existing game ID\") && name=$(gum input --placeholder \"New game ID\") && [[ -n \"$game\" && -n \"$name\" ]] && omarchy-games-vibes-copy \"$game\" \"$name\"",
+   "automationStatus": "handoff",
+   "handoffReason": "Interactive picker or terminal prompts. The helper owns the change and has no Control undo."
+  },
+  "requiresCommands": [
+   "gum",
+   "omarchy-games-vibes-copy"
+  ]
+ },
+ {
+  "id": "appearance.icons.picker",
+  "omarchySeries": "4.6",
+  "page": "appearance",
+  "section": "Icons",
+  "label": "Preview Omarchy icon sets",
+  "type": "action",
+  "domain": "C01",
+  "integration": "omarchy-wizard",
+  "description": "Select a preview in Omarchy to apply it. Use the icon set setting for Control history and undo.",
+  "keywords": [],
+  "sources": [
+   "omarchy icons switcher"
+  ],
+  "launch": {
+   "kind": "shell",
+   "command": "icons=$(omarchy-icons-switcher); [[ -n $icons ]] && omarchy-icons-set \"$icons\"",
+   "automationStatus": "handoff",
+   "handoffReason": "Interactive picker or terminal prompts. The helper owns the change and has no Control undo."
+  },
+  "requiresCommands": [
+   "omarchy-icons-switcher",
+   "omarchy-icons-set"
+  ]
  }
 ]

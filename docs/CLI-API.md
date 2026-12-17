@@ -911,12 +911,21 @@ Runtime capabilities and device-specific behavior require separate tests.
 ### Display layouts, search pins and restore cancellation
 
 `display status`, `display layout <json-file> [--dry-run] [--yes]`, `display check
-[--dry-run] [--yes]`, and `display preview status|keep|revert` use API v1. Full-layout
+[--dry-run] [--yes]`, `display migrate [--dry-run] [--yes]` and
+`display preview status|keep|revert` use API v1. Full-layout
 input, session-bound tokens, the user-confirmed Keep boundary and interrupted-file
 recovery are documented in [Display previews](DISPLAY-PREVIEWS.md). A preview is a
 runtime change under a timer; `kept` records persistence. Physical usability is
 never inferred from compositor geometry. The old single-output preview stays
 unversioned.
+
+On 4.6, `display status` reports `migrationAvailable` when the active layout
+matches Control's legacy monitor rules and can be transferred to Omarchy's
+physical monitor store. Review `display migrate --dry-run` for `filesOnKeep`,
+`migrationReady` and the effects. Migration takes no layout file. A separate
+`display preview keep <token> --yes` requires confirmation that the user can
+see the layout and agrees to replace the old monitor rules. Ordinary
+`display layout` never clears those rules.
 
 `preferences pins` returns ordered Control search-pin IDs, including stale IDs
 marked unknown. `preferences pin|unpin <catalog-id> [--dry-run]` uses a shared,

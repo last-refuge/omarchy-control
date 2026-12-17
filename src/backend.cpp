@@ -23,6 +23,7 @@ Backend::Backend(const Env &env, QObject *parent)
       m_services(&m_core->runner, &m_core->coordinator),
       m_shortcuts(&m_core->runner, &m_core->coordinator),
       m_plugins(&m_core->runner, &m_core->coordinator),
+      m_features(&m_core->runner, &m_core->coordinator, &m_core->compat),
       m_system(&m_core->catalog, &m_core->runner, &m_core->capabilities, &m_core->coordinator),
       m_windowRules(&m_core->runner, &m_core->coordinator),
       m_updates(&m_core->runner),
@@ -141,7 +142,13 @@ QVariantList Backend::pages() const {
 
 QVariantMap Backend::entry(const QString &id) const {
     const CatalogEntry *e = m_core->catalog.find(id);
-    return e ? e->toVariant() : QVariantMap{};
+    auto result = e ? e->toVariant() : QVariantMap{};
+    if (e && id == "update.config.dock") {
+        QString error;
+        result["confirmText"] = HelperLauncher::dockResetPreview(m_core->env, &error);
+        result["previewError"] = error;
+    }
+    return result;
 }
 
 QVariantList Backend::sections(const QString &page) const {

@@ -195,7 +195,7 @@ bool ProfilePlanner::unchangedSincePlan(const CatalogEntry &entry, const Profile
 // "default" when this computer still has what a fresh installation has, "local" when it
 // has something else, and "unknown" when nothing can tell.
 QString ProfilePlanner::provenance(const CatalogEntry &entry, const ReadResult &read) const {
-    const ProfileTraits traits = ProfileTraits::of(entry);
+    const ProfileTraits traits = ProfileTraits::of(entry, m_capabilities->versions().value("omarchy").toString());
     if (traits.hasStock)
         return SettingsEngine::valuesMatch(entry, read.value, traits.stock) ? QStringLiteral("default") : QStringLiteral("local");
     const QString kind = entry.read.value("kind").toString();

@@ -326,6 +326,17 @@ QString incompatibility(const Env &env) {
     const qsizetype themed = function < 0 ? -1 : text.indexOf("Quickshell.iconPath(value, true)", function);
     if (homeFirst && appsOnly && svgFirst && index > function && themed > index)
         return {};
+    // In 4.6 the index deduplicates names in awk. A later SVG can
+    // replace a PNG, but never an SVG from an earlier directory. The
+    // layer always emits SVGs, including for embedded raster images.
+    const qsizetype byName = text.indexOf("root.iconIndex[name]", function);
+    const qsizetype lookup = text.indexOf("var found = indexedUrl(value)", function);
+    if (function >= 0 && byName > function && lookup > byName && themed > lookup
+        && appsOnly && text.contains(R"(dirs=("$HOME/.icons" "${XDG_DATA_HOME:-$HOME/.local/share}/icons"))")
+        && text.contains("!length { dir++; next }")
+        && text.contains("else if (!is_png)")
+        && text.contains("best_png[name] || (dir == best_dir[name] && tier < best_tier[name])"))
+        return {};
     return tr("Omarchy changed how its launcher finds icons, so this is paused until Omarchy Control is updated for it.");
 }
 

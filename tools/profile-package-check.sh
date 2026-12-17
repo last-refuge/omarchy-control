@@ -13,6 +13,7 @@ BIN="$ROOT/build/omarchy-control"
 
 fail() { echo "FAIL: $*"; exit 1; }
 pass() { echo "PASS: $*"; }
+check() { [ "$1" = "$2" ] || fail "$3 (expected $2, got $1)"; }
 
 "$ROOT/bin/build" >/dev/null
 
@@ -63,7 +64,12 @@ exec "$@"
 W
 chmod +x "$WORK/bin/pacman" "$WORK/bin/sudo"
 export PATH="$WORK/bin:$PATH"
-export XDG_STATE_HOME="$WORK/state"
+mkdir -p "$WORK/home" "$WORK/runtime"
+chmod 700 "$WORK/runtime"
+export HOME="$WORK/home" XDG_STATE_HOME="$WORK/state" XDG_RUNTIME_DIR="$WORK/runtime"
+export XDG_CONFIG_HOME="$HOME/.config" XDG_CACHE_HOME="$HOME/.cache" XDG_DATA_HOME="$HOME/.local/share"
+export DBUS_SESSION_BUS_ADDRESS="unix:path=$WORK/no-bus" DBUS_SYSTEM_BUS_ADDRESS="unix:path=$WORK/no-bus"
+unset DISPLAY WAYLAND_DISPLAY HYPRLAND_INSTANCE_SIGNATURE
 pacman -Sy >/dev/null 2>&1 || fail "the check repository did not sync"
 pacman -S --noconfirm pkg-extra pkg-holder >/dev/null 2>&1 || fail "the starting packages did not install"
 
@@ -92,11 +98,18 @@ plan() {
 status() { jq -r --arg t "$1" '.items[] | select(.target == $t) | .status' "$WORK/plan.json"; }
 
 PLAN=$(plan)
-[ "$(status pkg-app)" = ready ] && [ "$(status pkg-tool)" = ready ] && pass "real pacman's dry run plans both installs"
-jq -e '.items[] | select(.target == "pkg-app") | .transaction | length == 2' "$WORK/plan.json" >/dev/null && pass "the plan lists the dependency pkg-app brings"
-[ "$(status pkg-extra)" = conflict ] && pass "an unwanted app that is not one of Omarchy's is a decision, resolved here with --use-saved"
-[ "$(status pkg-needed)" = blocked ] && jq -r '.items[] | select(.target == "pkg-needed") | .reason' "$WORK/plan.json" | grep -q pkg-holder && pass "a removal pkg-holder depends on is refused, naming it"
-[ "$(status pkg-missing)" = blocked ] && pass "a package no repository offers is blocked"
+check "$(status pkg-app)" ready "pkg-app install plan"
+check "$(status pkg-tool)" ready "pkg-tool install plan"
+pass "real pacman's dry run plans both installs"
+jq -e '.items[] | select(.target == "pkg-app") | .transaction | length == 2' "$WORK/plan.json" >/dev/null || fail "pkg-app dependency missing from the plan"
+pass "the plan lists the dependency pkg-app brings"
+check "$(status pkg-extra)" conflict "pkg-extra conflict"
+pass "an unwanted app that is not one of Omarchy's is a decision, resolved here with --use-saved"
+check "$(status pkg-needed)" blocked "pkg-needed removal"
+jq -re '.items[] | select(.target == "pkg-needed") | .reason | contains("pkg-holder")' "$WORK/plan.json" >/dev/null || fail "missing dependency explanation"
+pass "a removal pkg-holder depends on is refused, naming it"
+check "$(status pkg-missing)" blocked "missing package"
+pass "a package no repository offers is blocked"
 installed pkg-app && fail "planning installed something"
 
 # Someone answers no at pacman's question: nothing changes, and nothing claims otherwise.
@@ -109,16 +122,25 @@ pass "declining at pacman's question leaves everything, and the run says the app
 # Someone answers yes.
 PLAN=$(plan)
 yes | "$BIN" profile apply "$PLAN" --yes --partial --json >"$WORK/run.json" || fail "the restore failed: $(jq -r .message "$WORK/run.json")"
-installed pkg-app && installed pkg-tool && pass "both apps installed"
-[ "$(reason pkg-app)" = "Explicitly installed" ] && [ "$(reason pkg-lib)" = "Installed as a dependency for another package" ] && pass "install reasons are right"
+installed pkg-app && installed pkg-tool || fail "one or both apps missing after restore"
+pass "both apps installed"
+check "$(reason pkg-app)" "Explicitly installed" "pkg-app install reason"
+check "$(reason pkg-lib)" "Installed as a dependency for another package" "pkg-lib install reason"
+pass "install reasons are right"
 installed pkg-extra && fail "pkg-extra is still installed"
 pass "the unwanted app was removed"
-installed pkg-needed && installed pkg-holder && pass "what was refused, and what needs it, are untouched"
-[ "$(jq -r .state "$WORK/run.json")" = partial ] && pass "a restore that left items out says partial, not complete"
-grep -c "\[ALPM\] transaction started" "$WORK/pacman.log" | grep -qx 3 && pass "one pacman transaction to install, one to remove, after the setup's own"
+installed pkg-needed && installed pkg-holder || fail "restore removed a protected dependency"
+pass "what was refused, and what needs it, are untouched"
+check "$(jq -r .state "$WORK/run.json")" partial "restore outcome"
+pass "a restore that left items out says partial"
+check "$(grep -c '\[ALPM\] transaction started' "$WORK/pacman.log")" 3 "restore transactions"
+pass "one pacman transaction to install, one to remove, after the setup's own"
 
 # Again: nothing to do, and pacman is not asked.
 PLAN=$(plan)
-[ "$(status pkg-app)" = unchanged ] && [ "$(status pkg-extra)" = unchanged ] && pass "planning again finds nothing to do"
+check "$(status pkg-app)" unchanged "installed app after restore"
+check "$(status pkg-extra)" unchanged "removed app after restore"
+pass "planning again finds nothing to do"
 "$BIN" profile apply "$PLAN" --yes --partial --json >"$WORK/again.json" </dev/null || fail "the second restore failed"
-grep -c "\[ALPM\] transaction started" "$WORK/pacman.log" | grep -qx 3 && pass "a second restore runs no transaction"
+check "$(grep -c '\[ALPM\] transaction started' "$WORK/pacman.log")" 3 "repeat restore transactions"
+pass "a second restore runs no transaction"

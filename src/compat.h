@@ -43,5 +43,6 @@ private:
     QHash<QString, QStringList> m_delegates46;
     QHash<QString, QString> m_accepted;
     QString m_baselineHyprland;
+    QStringList m_reviewedHyprland;
     mutable QHash<QString, QString> m_hashes;
 };

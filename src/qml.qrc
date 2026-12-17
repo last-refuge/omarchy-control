@@ -34,6 +34,10 @@
         <file alias="BlockBar.qml">BlockBar.qml</file>
         <file alias="BlockBattery.qml">BlockBattery.qml</file>
         <file alias="BlockBluetooth.qml">BlockBluetooth.qml</file>
+        <file alias="FeatureControls.qml">FeatureControls.qml</file>
+        <file alias="BlockModels.qml">BlockModels.qml</file>
+        <file alias="BlockTuning.qml">BlockTuning.qml</file>
+        <file alias="BlockRollcall.qml">BlockRollcall.qml</file>
         <file alias="BlockDiagnostics.qml">BlockDiagnostics.qml</file>
         <file alias="BlockDisplays.qml">BlockDisplays.qml</file>
         <file alias="BlockHeading.qml">BlockHeading.qml</file>

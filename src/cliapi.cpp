@@ -56,7 +56,7 @@ const QList<Command> &commands() {
         {"network", "network <status|general|devices|saved|wifi> | rescan [interface] | radio <true|false> | activate <uuid> <interface> | disconnect <interface> | preview status [token] | preview keep|revert <token>; inspect describe for options", 1, 3, true},
         {"preferences", "preferences pins | pin|unpin <catalog-id> | crash-mutes | crash-mute <program> [true|false] [--dry-run]", 1, 3, true},
         {"profile", "profile cancel <run-id> [--dry-run] (other profile commands retain their legacy interface)", 2, 2, true},
-        {"display", "display status | layout <json-file> | check | preview status [token] | preview keep|revert <token> [--dry-run] [--yes]", 1, 3, true},
+        {"display", "display status | layout <json-file> | migrate | check | preview status [token] | preview keep|revert <token> [--dry-run] [--yes]", 1, 3, true},
         {"services", "services <user|system> status | <start|stop|restart|enable|disable> <unit> [--dry-run] [--yes]", 2, 3, true},
         {"startup", "startup list | <enable|disable> <desktop-id> [--dry-run]", 1, 2, true},
         {"apps", "apps list | launch <desktop-id> [--dry-run] (apps launcher retains its legacy API)", 1, 2, true},
@@ -242,11 +242,13 @@ QJsonArray invocations(const CatalogEntry &entry) {
 
 QJsonArray pageOperations(const CatalogEntry &entry) {
     const QHash<QString, QStringList> mapping{
+        {"block.models", {"features.inspect", "features.change"}}, {"block.tuning", {"features.inspect", "features.change"}},
+        {"block.rollcall", {"features.inspect"}},
         {"block.output", {"audio.inspect", "audio.setDefaultOutput", "audio.setVolume", "audio.setMute"}},
         {"block.microphone", {"audio.inspect", "audio.setDefaultInput", "audio.setInputVolume", "audio.setInputMute"}},
         {"block.appAudio", {"audio.inspect", "audio.moveStream"}}, {"block.bluetooth", {"bluetooth.inspect", "bluetooth.connectDevice", "bluetooth.disconnectDevice", "bluetooth.setPowered"}},
         {"block.wifi", {"network.refresh", "network.activate", "network.deactivate", "network.rescan", "network.setWifiEnabled"}},
-        {"block.displays", {"display.inspect", "display.layout", "display.recovery-check"}},
+        {"block.displays", {"display.inspect", "display.layout", "display.migrate", "display.recovery-check"}},
         {"block.battery", {"system.inspect", "widgets.option"}}, {"block.bar", {"plugins.inspect", "widgets.move", "widgets.option", "dock.pin"}},
         {"block.plugins", {"plugins.inspect", "plugins.enabled", "plugins.clone", "plugins.remove", "plugins.recover"}},
         {"block.shortcuts", {"shortcuts.inspect", "shortcuts.add", "shortcuts.remove"}},
@@ -785,15 +787,20 @@ CliApi::Response displayCommand(const Env &env, const Arguments &args) {
         if (phase == (verb == "keep" ? "kept" : "reverted")) return result("display.preview." + verb, data, phase, {}, {}, true);
         return result("display.preview." + verb, data, ended ? phase : "unknown", "result_unconfirmed", problem.isEmpty() ? "Inspect the receipt, current outputs and any retained plan before retrying." : problem);
     }
-    if (!QStringList{"status", "layout", "check"}.contains(action) || a.size() != (action == "layout" ? 3 : 2) || (action == "status" && (args.dryRun || args.yes))) return failure("display", "invalid_arguments", "Use display status, layout <json-file> [--dry-run] [--yes], check [--dry-run] [--yes], or preview status|keep|revert.");
+    if (!QStringList{"status", "layout", "check", "migrate"}.contains(action) || a.size() != (action == "layout" ? 3 : 2) || (action == "status" && (args.dryRun || args.yes))) return failure("display", "invalid_arguments", "Use display status, layout <json-file>, migrate, check, or preview status|keep|revert.");
     AppCore core(env); DisplayProvider provider(&core.runner, &core.coordinator, nullptr, false);
     if (!refreshProvider(provider, [&] { provider.refresh(); })) return failure("display.inspect", "read_timeout", "Display discovery did not finish.");
     auto snapshot = QJsonObject::fromVariantMap(provider.snapshot());
     if (!snapshot.value("complete").toBool()) return failure("display.inspect", "read_unavailable", "Inspect the display source states and available data.", snapshot);
     if (action == "status") return result("display.inspect", snapshot, "read", {}, {}, true);
+    const bool migrate = action == "migrate";
+    const QString operation = migrate ? "display.migrate" : action == "check" ? "display.recovery-check" : "display.layout";
     const QString pending = DisplayPreview::pendingReason(env);
-    if (!pending.isEmpty() || provider.busy()) return failure("display.layout", "preview_pending", pending.isEmpty() ? "A display operation is running." : pending, snapshot);
-    if (!provider.layoutConflict().isEmpty()) return failure("display.layout", "configuration_conflict", provider.layoutConflict(), snapshot);
+    if (!pending.isEmpty() || provider.busy()) return failure(operation, "preview_pending", pending.isEmpty() ? "A display operation is running." : pending, snapshot);
+    if (!provider.layoutConflict().isEmpty() && !(provider.migrationAvailable() && (migrate || action == "check")))
+        return failure(operation, "configuration_conflict", provider.layoutConflict(), snapshot);
+    if (migrate && !provider.migrationAvailable())
+        return failure(operation, "migration_unavailable", "No eligible Control display layout is available for migration.", snapshot);
     if (action == "check") {
         if (args.dryRun) return result("display.recovery-check", QJsonObject{{"seconds", 3}, {"nudgePixels", 8}, {"effect", "Briefly move one enabled output, let the independent watchdog restore it, then record reported recovery for this Hyprland version."}}, "planned");
         if (!args.yes) return failure("display.recovery-check", "confirmation_required", "The recovery check briefly moves a display. Use --yes after explaining this to the person.");
@@ -802,48 +809,62 @@ CliApi::Response displayCommand(const Env &env, const Arguments &args) {
         QTimer::singleShot(30000, &loop, &QEventLoop::quit); provider.runRecoveryCheck(); if (!finished) loop.exec();
         return result("display.recovery-check", QJsonObject::fromVariantMap(provider.lastCheck()), passed ? "passed" : "failed", passed ? QString() : "recovery_unconfirmed", detail, passed);
     }
-    QFile file(a[2]);
-    if (!file.open(QIODevice::ReadOnly)) return failure("display.layout", "input_unavailable", "The layout JSON file could not be read.");
-    const auto bytes = file.read(1024 * 1024 + 1); QJsonParseError parsed; const auto doc = QJsonDocument::fromJson(bytes, &parsed);
-    if (file.error() != QFileDevice::NoError || bytes.size() > 1024 * 1024 || QString::fromUtf8(bytes).toUtf8() != bytes || parsed.error != QJsonParseError::NoError || !doc.isArray() || doc.array().size() > 64) return failure("display.layout", "invalid_value", "Supply a bounded UTF-8 JSON array with one row for every output.");
     QVariantList layout;
-    const QStringList writable{"output", "mode", "x", "y", "scale", "transform", "enabled", "mirrorOf", "vrr"};
-    const QStringList reported{"description", "make", "model", "serial", "id", "width", "height", "refresh", "focused", "internal", "modes"};
-    for (const auto &value : doc.array()) {
-        if (!value.isObject()) return failure("display.layout", "invalid_value", "Every layout row must be an object.");
-        const auto row = value.toObject(); QVariantMap merged;
-        for (const auto &v : provider.monitors()) if (v.toMap().value("output").toString() == row.value("output").toString()) merged = v.toMap();
-        for (auto it = row.begin(); it != row.end(); ++it) {
-            if (!writable.contains(it.key()) && !reported.contains(it.key())) return failure("display.layout", "invalid_value", "Unknown layout field: " + it.key());
-            if (QStringList{"id", "make", "model", "serial", "description"}.contains(it.key()) && QJsonValue::fromVariant(merged.value(it.key())) != it.value()) return failure("display.layout", "stale_output", "An output's reported identity changed since this layout was read.");
-            if (writable.contains(it.key())) merged[it.key()] = it.value().toVariant();
+    if (migrate) {
+        // Migration only transfers the running layout. A caller cannot provide
+        // replacement geometry or implicitly migrate via the usual layout path.
+        layout = provider.monitors();
+    } else {
+        QFile file(a[2]);
+        if (!file.open(QIODevice::ReadOnly)) return failure("display.layout", "input_unavailable", "The layout JSON file could not be read.");
+        const auto bytes = file.read(1024 * 1024 + 1); QJsonParseError parsed; const auto doc = QJsonDocument::fromJson(bytes, &parsed);
+        if (file.error() != QFileDevice::NoError || bytes.size() > 1024 * 1024 || QString::fromUtf8(bytes).toUtf8() != bytes || parsed.error != QJsonParseError::NoError || !doc.isArray() || doc.array().size() > 64) return failure("display.layout", "invalid_value", "Supply a bounded UTF-8 JSON array with one row for every output.");
+        const QStringList writable{"output", "mode", "x", "y", "scale", "transform", "enabled", "mirrorOf", "vrr"};
+        const QStringList reported{"description", "make", "model", "serial", "id", "width", "height", "refresh", "focused", "internal", "modes"};
+        for (const auto &value : doc.array()) {
+            if (!value.isObject()) return failure("display.layout", "invalid_value", "Every layout row must be an object.");
+            const auto row = value.toObject(); QVariantMap merged;
+            for (const auto &v : provider.monitors()) if (v.toMap().value("output").toString() == row.value("output").toString()) merged = v.toMap();
+            for (auto it = row.begin(); it != row.end(); ++it) {
+                if (!writable.contains(it.key()) && !reported.contains(it.key())) return failure("display.layout", "invalid_value", "Unknown layout field: " + it.key());
+                if (QStringList{"id", "make", "model", "serial", "description"}.contains(it.key()) && QJsonValue::fromVariant(merged.value(it.key())) != it.value()) return failure("display.layout", "stale_output", "An output's reported identity changed since this layout was read.");
+                if (writable.contains(it.key())) merged[it.key()] = it.value().toVariant();
+            }
+            layout << merged;
         }
-        layout << merged;
-    }
-    QString problem = provider.validateLayout(layout);
-    if (!problem.isEmpty()) return failure("display.layout", "invalid_value", problem);
-    for (auto &v : layout) {
-        auto row = v.toMap(); if (!row.value("enabled").toBool()) continue;
-        const QStringList size = row.value("mode").toString().section('@', 0, 0).split('x');
-        row["scale"] = DisplayProvider::cleanScale(row.value("scale").toDouble(), size.value(0).toInt(), size.value(1).toInt());
-        row["width"] = size.value(0).toInt(); row["height"] = size.value(1).toInt(); v = row;
+        QString problem = provider.validateLayout(layout);
+        if (!problem.isEmpty()) return failure("display.layout", "invalid_value", problem);
+        for (auto &v : layout) {
+            auto row = v.toMap(); if (!row.value("enabled").toBool()) continue;
+            const QStringList size = row.value("mode").toString().section('@', 0, 0).split('x');
+            row["scale"] = DisplayProvider::cleanScale(row.value("scale").toDouble(), size.value(0).toInt(), size.value(1).toInt());
+            row["width"] = size.value(0).toInt(); row["height"] = size.value(1).toInt(); v = row;
+        }
     }
     HyprModule module(env); QString moduleError;
     if (!provider.physicalLayout() && (!module.load(&moduleError) || (!module.importInstalled() && !module.canInstallImport()))) return failure("display.layout", "ownership_conflict", moduleError.isEmpty() ? "The owned module import cannot be safely installed." : moduleError);
-    const auto files = provider.physicalLayout() ? QJsonArray{DisplayPreview::settingsPath(env)} : QJsonArray{module.path(), module.hyprlandPath()};
-    const auto persistence = provider.physicalLayout() ? "Keep saves Omarchy settings for the connected physical monitors." : "Keep persists the owned layout and may add its marked import.";
+    auto files = provider.physicalLayout() ? QJsonArray{DisplayPreview::settingsPath(env)} : QJsonArray{module.path(), module.hyprlandPath()};
+    if (migrate) files.append(module.path());
+    const auto persistence = migrate
+        ? "Keep backs up both files, saves the current physical display settings and removes the old Control monitor rules. Other module settings and imports remain unchanged."
+        : provider.physicalLayout() ? "Keep saves Omarchy settings for the connected physical monitors." : "Keep persists the owned layout and may add its marked import.";
+    const bool ready = migrate ? provider.recoveryPassed() : provider.editingUnlocked();
     QJsonObject data{{"layout", QJsonArray::fromVariantList(layout)}, {"seconds", 15}, {"editingUnlocked", provider.editingUnlocked()}, {"filesOnKeep", files},
         {"effects", QJsonArray{"Apply the full output arrangement under an independent timer. Timeout restores reported original outputs that remain present.", persistence, "--yes on Keep acknowledges the person's confirmation of usability."}}, {"physicalAppearanceVerified", false}};
-    if (args.dryRun) return result("display.layout", data, "planned");
-    if (!provider.editingUnlocked()) return failure("display.layout", "recovery_check_required", "Run display check --yes for this Hyprland version before previewing.", data);
-    if (!args.yes) return failure("display.layout", "confirmation_required", "The preview changes output modes, scale and positions. Use --yes after explaining the timed preview and user-confirmed Keep.", data);
+    if (migrate) data["migrationReady"] = ready;
+    if (args.dryRun) return result(operation, data, "planned");
+    if (!ready) return failure(operation, "recovery_check_required", "Run display check --yes for this Hyprland version before previewing.", data);
+    if (!args.yes) return failure(operation, "confirmation_required", "The preview changes output modes, scale and positions. Use --yes after explaining the timed preview and user-confirmed Keep.", data);
     QEventLoop loop; QString error;
     QObject::connect(&provider, &DisplayProvider::message, &loop, [&](const QString &text, bool failed) { if (failed) { error = text; loop.quit(); } });
     QObject::connect(&provider, &DisplayProvider::previewChanged, &loop, [&] { if (provider.previewing()) loop.quit(); });
-    QTimer::singleShot(30000, &loop, &QEventLoop::quit); provider.preview(layout); if (!provider.previewing() && error.isEmpty()) loop.exec();
+    QTimer::singleShot(30000, &loop, &QEventLoop::quit);
+    if (migrate) provider.previewMigration();
+    else provider.preview(layout);
+    if (!provider.previewing() && error.isEmpty()) loop.exec();
     data["receipt"] = provider.previewReceipt();
-    if (!error.isEmpty() || !provider.previewing()) return result("display.layout", data, "unknown", "preview_unconfirmed", error.isEmpty() ? "Inspect the returned token; the start result is unknown." : error);
-    return result("display.layout", data, "preview", {}, {}, true);
+    if (!error.isEmpty() || !provider.previewing()) return result(operation, data, "unknown", "preview_unconfirmed", error.isEmpty() ? "Inspect the returned token; the start result is unknown." : error);
+    return result(operation, data, "preview", {}, {}, true);
 }
 
 }  // namespace
@@ -871,7 +892,7 @@ bool requested(const QStringList &arguments) {
     }
     if (first == "profile" && second == "cancel") return true;
     if (first == "display") {
-        if (QStringList{"status", "layout", "check"}.contains(second)) return true;
+        if (QStringList{"status", "layout", "check", "migrate"}.contains(second)) return true;
         const auto parsed = parse(arguments);
         if (second == "preview" && QStringList{"status", "keep", "revert"}.contains(parsed.positional.value(2))) return true;
     }
@@ -942,7 +963,7 @@ QJsonObject describe(const CatalogEntry &entry, const Env &env) {
             {"confirmation", QJsonObject{{"always", entry.confirmAlways}, {"when", entry.confirmWhen},
                                            {"message", entry.confirmText}, {"kind", entry.confirm}}},
             {"requirements", QJsonObject{{"commands", strings(entry.requiresCommands)}, {"services", strings(entry.requiresCaps)},
-                                           {"hardware", strings(entry.requiresHardware)}, {"omarchySeries", entry.omarchySeries}}},
+                                           {"hardware", strings(entry.requiresHardware)}, {"omarchySeries", entry.omarchySeries}, {"edition", entry.edition}}},
             {"availability", QJsonObject{{"status", "not_checked"}}},
             {"target", QJsonObject{{"supported", !entry.target.isEmpty()}, {"id", Catalog::targetOf(entry.id)},
                                     {"syntax", entry.target.isEmpty() ? entry.id : entry.id.section('@', 0, 0) + "@<device>"},

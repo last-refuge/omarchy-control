@@ -60,6 +60,9 @@ public:
     void read(const QString &id, ReadCallback callback);
     void readChoices(const QString &id, ChoicesCallback callback);
 
+    // A stock picker can call the same writer as a typed setting.
+    static QString ownedPreferenceError(const Env &env, const QString &id);
+
     // Pure check of a proposed value against the entry's type and limits. Choices
     // from a live list are checked against `knownChoices`.
     ChangePlan plan(const QString &id, const QString &value, const QVariantList &knownChoices = {}) const;
@@ -105,6 +108,8 @@ private:
                     const QString &kind, ApplyCallback callback, const QString &runId = QString());
     void reloadHyprland(ChangeCoordinator::Done done, const QStringList &baseline, bool checkErrors);
     void confirmRead(const QString &id, std::shared_ptr<QString> settled, ChangeCoordinator::Done done);
+    void submitGestures(const CatalogEntry &entry, const ReadResult &before, const QString &value,
+                        const QString &kind, ApplyCallback callback, const QString &runId);
 
     const Catalog *m_catalog;
     CommandRunner *m_runner;

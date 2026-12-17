@@ -42,6 +42,8 @@ class DisplayProvider : public QObject {
     Q_PROPERTY(QString focusedOutput READ focusedOutput NOTIFY changed)
     Q_PROPERTY(bool savedLayout READ savedLayout NOTIFY changed)
     Q_PROPERTY(bool physicalLayout READ physicalLayout NOTIFY changed)
+    Q_PROPERTY(bool migrationAvailable READ migrationAvailable NOTIFY changed)
+    Q_PROPERTY(bool migrationPreview READ migrationPreview NOTIFY previewChanged)
     Q_PROPERTY(QString layoutConflict READ layoutConflict NOTIFY changed)
     Q_PROPERTY(QVariantList staged READ staged NOTIFY changed)
     Q_PROPERTY(bool dirty READ dirty NOTIFY changed)
@@ -55,6 +57,7 @@ public:
     QVariantList monitors() const { return m_monitors; }
     QString status() const { return m_status; }
     bool editingUnlocked() const;
+    bool recoveryPassed() const;
     bool previewing() const { return m_previewing; }
     int previewSeconds() const { return m_previewSeconds; }
     int previewTotal() const { return m_previewTotal; }
@@ -65,6 +68,8 @@ public:
     QString focusedOutput() const { return m_focused; }
     bool savedLayout() const { return m_savedLayout; }
     bool physicalLayout() const { return m_physicalLayout; }
+    bool migrationAvailable() const { return m_migrationAvailable; }
+    bool migrationPreview() const { return m_previewing && m_receipt.value("migrateLayout").toBool(); }
     QString layoutConflict() const { return m_layoutConflict; }
     QVariantList staged() const { return m_staged; }
     bool dirty() const { return m_dirty; }
@@ -94,6 +99,7 @@ public:
     Q_INVOKABLE void stagePosition(const QString &output, int x, int y);
     Q_INVOKABLE void discardStaged();
     Q_INVOKABLE void previewStaged();
+    Q_INVOKABLE void previewMigration();
     Q_INVOKABLE void dismissOutcome();
     // Scales Hyprland can show exactly for a mode, as {value, label}, with `current` kept.
     static QVariantList scaleChoices(int width, int height, double current, double lowest = 0.5, double highest = 4);
@@ -124,7 +130,7 @@ signals:
     void operationFinished(const Transaction &transaction);
 
 private:
-    void startPreview(const QVariantList &layout, int seconds, bool isCheck);
+    void startPreview(const QVariantList &layout, int seconds, bool isCheck, bool migrate = false);
     void applyLayout(const QVariantList &layout, int index, std::function<void(bool, const QString &)> done);
     void waitForWatchdog(const QString &file, const QString &expected, int attempts, std::function<void(bool)> done);
     void finishCheck();
@@ -161,6 +167,7 @@ private:
     bool m_dirty = false;
     bool m_savedLayout = false;
     bool m_physicalLayout = false;
+    bool m_migrationAvailable = false;
     QString m_layoutConflict;
     QVariantMap m_outcome;
     QString m_status = "loading";

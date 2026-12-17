@@ -120,6 +120,13 @@ ApplicationWindow {
         confirm.open_(qsTr("Save to your Hyprland config"), qsTr("To save this, Omarchy Control adds one marked line to hyprland.lua and keeps your choices in omarchy-control.lua. It loads after your own files and before Omarchy's toggles. Nothing else in your config changes."), [], qsTr("Continue"), false, proceed)
     }
     function activate(entry) {
+        if (entry.id === "update.config.dock") {
+            entry = backend.entry(entry.id)
+            if (entry.previewError) {
+                toast.show(entry.previewError, "error")
+                return
+            }
+        }
         if (entry.confirm === "confirm" || entry.confirm === "destructive") {
             confirm.open_(qsTranslate("catalog", entry.label), qsTranslate("catalog", entry.confirmText || ""), [], qsTranslate("HelperLabels", entry.verb || "Open"), entry.confirm === "destructive", function () {
                 backend.launch(entry.id)

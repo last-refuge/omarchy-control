@@ -81,7 +81,7 @@ QString ProfileCapture::capturedValue(const CatalogEntry &entry, const ReadResul
 }
 
 bool ProfileCapture::differsFromStock(const CatalogEntry &entry, const ReadResult &read) const {
-    const ProfileTraits traits = ProfileTraits::of(entry);
+    const ProfileTraits traits = ProfileTraits::of(entry, m_capabilities->versions().value("omarchy").toString());
     if (traits.hasStock)
         return !SettingsEngine::valuesMatch(entry, read.value, traits.stock);
     const QString kind = entry.read.value("kind").toString();

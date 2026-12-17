@@ -1,6 +1,6 @@
 # Omarchy Control — coverage map
 
-The v0.7.1 catalog below includes version-specific destinations. The command and menu inventory remains the November 5, 2026 Omarchy 4.5 snapshot. See the [4.6 audit](OMARCHY-4.6-AUDIT.md) for gaps outside that inventory.
+The development catalog includes version-specific destinations. `bin/coverage` checks both inventories and generates the ledger using [Omarchy 4.6.1](inventory-4.6.1.json). The [4.5 inventory](inventory-2026-11-05.json) remains a regression check.
 
 ## Current coverage
 
@@ -8,17 +8,19 @@ Generated from the catalog by `bin/coverage` into the [ledger](coverage-ledger.j
 
 | Route | Count |
 | --- | --- |
-| Native typed settings and pages | 118 |
-| Omarchy panels | 23 |
-| Guided setup routes | 335 |
-| Specialist apps and links | 22 |
+| Native typed settings and pages | 127 |
+| Omarchy panels | 26 |
+| Guided setup routes | 437 |
+| Specialist apps and links | 24 |
 | Advanced config files | 22 |
-| **Total destinations** | **520** |
+| **Total destinations** | **636** |
 
 | Inventory | Routed | Excluded with a reason | Unclassified |
 | --- | --- | --- | --- |
-| 433 public commands | 302 | 131 | 0 |
-| 356 actionable menu rows | 356 | 0 | 0 |
+| 4.6.1 · 483 installed commands | 345 | 138 | 0 |
+| 4.6.1 · 415 actionable menu rows | 415 | 0 | 0 |
+| 4.5 · 433 installed commands | 305 | 128 | 0 |
+| 4.5 · 356 actionable menu rows | 356 | 0 | 0 |
 
 | Historical validation on the original 4.5 baseline | Count |
 | --- | --- |
@@ -27,7 +29,7 @@ Generated from the catalog by `bin/coverage` into the [ledger](coverage-ledger.j
 | Routes resolved to an installed executable, none launched | 391 of 392 |
 | Writes performed on the real desktop session by automated checks | 1 by accident, restored; see [live checks](LIVE-CHECKS.md) |
 
-The ledger only says `verified` for a recorded live write. Exclusions and their reasons are in `src/data/coverage-exclusions.json`. `omarchy-control coverage --live` re-reads Omarchy's commands, and a test fails on any new one with no destination.
+The ledger only says `verified` for a recorded live write. Exclusions and their reasons are in `src/data/coverage-exclusions.json`. `omarchy-control coverage --live` checks installed commands and the packaged stock menu when present. Unclassified items make the command fail. Local menu extensions are outside this inventory.
 
 The domain table below is the original plan, and each route it names now exists in the catalog. Firewall is status plus guided routes rather than a native editor, because reading UFW rules needs root and the GUI stays unprivileged.
 
@@ -124,7 +126,9 @@ The release definition is zero unclassified in-scope workflows for the tested Om
 
 ## Reproducing the audit
 
-The inventory was captured using read-only command metadata, selected package queries, helper-path detection, packaged menu/config/plugin files, and counts of user plugin manifests. The relevant discovery commands are:
+The December 16, 2026 [4.6.1 snapshot](inventory-4.6.1.json) stores the installed package version, the binary and route of each public command, and the ID and action/provider flags of each actionable stock menu row. To verify the selection against the installed system, run `build/omarchy-control coverage --live`. It parses the JSONC under `$OMARCHY_PATH/default/omarchy/omarchy-menu.jsonc` without evaluating any menu code.
+
+The November 5 [4.5 inventory](inventory-2026-11-05.json) was captured using read-only command metadata, selected package queries, helper-path detection, packaged menu/config/plugin files, and counts of user plugin manifests. The relevant discovery commands are:
 
 ```bash
 omarchy version
@@ -137,7 +141,7 @@ rg --files /usr/share/omarchy/config /usr/share/omarchy/shell/plugins
 
 `command -v <helper>` establishes executable availability. Parse stock menu nodes as data and include dynamic provider references; do not run their actions or conditions. Include both `manifest.json` and `*.manifest.json` when counting plugins/widgets.
 
-The JSON snapshot includes SHA-256 fingerprints of the important packaged sources, no private configuration contents or device/account/network identifiers, and the capture time. Re-running discovery may produce different counts after updates. No settings-change command or helper launch was part of this audit.
+The 4.5 snapshot includes SHA-256 fingerprints of the important packaged sources, no private configuration contents or device/account/network identifiers, and the capture time. Re-running discovery may produce different counts after updates. No settings-change command or helper launch was part of this audit.
 
 ## Initial command-group routing
 

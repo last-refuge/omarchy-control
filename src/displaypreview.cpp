@@ -156,14 +156,19 @@ static bool readPanelFile(const QString &path, QByteArray *bytes, bool optional 
         && !bytes->contains('\0') && !bytes->contains('\r') && QString::fromUtf8(*bytes).toUtf8() == *bytes;
 }
 
-QString DisplayPreview::planSettings(const Env &env, const QVariantList &original, const QVariantList &layout, QByteArray *planned) {
+QString DisplayPreview::planSettings(const Env &env, const QVariantList &original, const QVariantList &layout,
+                                     QByteArray *planned, QByteArray *migratedModule) {
     // Omarchy 4.6 maps connectors to physical names in monitor-workspaces.lua.
     // These names can have a numbered suffix for identical panels. Never guess
     // from the port, write connector rules over them, or run a user's Lua here.
     const auto conflict = QCoreApplication::translate("DisplayProvider",
         "Control cannot confirm which physical displays own these settings. Use the Omarchy display panel.");
     HyprModule module(env);
-    if (!module.load() || !module.monitors().isEmpty())
+    QByteArray legacy;
+    if (!safeDirectory(QFileInfo(module.path()).absolutePath(), false, nullptr)
+        || !readPanelFile(module.path(), &legacy, true) || !module.load()
+        || (QFileInfo::exists(module.path()) && module.render() != legacy)
+        || (migratedModule ? module.monitors().isEmpty() : !module.monitors().isEmpty()))
         return QCoreApplication::translate("DisplayProvider", "Review the existing Control display rules before switching to Omarchy’s per-monitor settings.");
     QByteArray settings, workspaces, config, hyprland;
     if (!QFileInfo(env.omarchyPath + "/default/hypr/monitor-settings.lua").isFile()
@@ -176,12 +181,16 @@ QString DisplayPreview::planSettings(const Env &env, const QVariantList &origina
         const auto comment = line.indexOf("--");
         return (comment < 0 ? line : line.left(comment)).trimmed();
     };
-    bool loadsToggles = false;
+    bool loadsToggles = false, loadsControl = false;
     for (const auto &line : hyprland.split('\n')) {
         const auto code = uncommented(line);
+        if (migratedModule && code == "require(\"hypr.omarchy-control\")") {
+            if (loadsToggles || loadsControl) return conflict;
+            loadsControl = true;
+        }
         if (code == "require(\"default.hypr.toggles\")" || code == "require('default.hypr.toggles')") loadsToggles = true;
     }
-    if (!loadsToggles) return conflict;
+    if (!loadsToggles || (migratedModule && !loadsControl)) return conflict;
     for (const auto &line : (config + '\n' + hyprland).split('\n')) {
         if (uncommented(line).contains("omarchy_monitor_panel_settings"))
             return QCoreApplication::translate("DisplayProvider", "Your Hyprland config customizes panel persistence. Review it before saving a layout here.");
@@ -209,24 +218,59 @@ QString DisplayPreview::planSettings(const Env &env, const QVariantList &origina
         const auto description = row.value("description").toString();
         const auto identity = QString::fromUtf8(names.value(output));
         static const QRegularExpression suffix("\\A #(?:[2-9]|[1-9][0-9]+)\\z");
+        // Omarchy assigns workspace identities to active outputs only. An
+        // inactive connector must never overwrite a disconnected panel's row.
+        if (!row.value("enabled").toBool() && !migratedModule) {
+            connected.insert(output, row);
+            continue;
+        }
         if (description.trimmed().isEmpty() || description == output ||
             (identity != description && (!identity.startsWith(description) || !suffix.match(identity.mid(description.size())).hasMatch())))
             return conflict;
         connected.insert(output, row);
+    }
+    if (migratedModule) {
+        // Old rules are keyed only by port. Never guess which panel owned a
+        // disconnected rule, silently drop unsupported options, or replace
+        // different geometry that was saved but is not active.
+        if (layout != original || module.monitors().size() != connected.size()) return conflict;
+        QSet<QString> seen;
+        for (const auto &entry : module.monitors()) {
+            const auto rule = entry.toObject();
+            const auto output = rule.value("output").toString();
+            const auto row = connected.value(output);
+            if (seen.contains(output) || !row.value("enabled").toBool() || rule.size() != 5
+                || rule.value("mode") != row.value("mode").toString()
+                || rule.value("position") != QString("%1x%2").arg(row.value("x").toInt()).arg(row.value("y").toInt())
+                || std::abs(rule.value("scale").toDouble(-1) - row.value("scale").toDouble()) > 0.0005
+                || rule.value("transform").toInt(-1) != row.value("transform").toInt())
+                return QCoreApplication::translate("DisplayProvider", "The saved display rules do not match the connected displays. Review the rules before migrating.");
+            seen.insert(output);
+        }
+        module.setMonitors({});
     }
     QByteArray updates;
     QSet<QByteArray> replaced;
     for (const auto &item : layout) {
         const auto row = item.toMap();
         const auto output = row.value("output").toString();
+        if (!connected.contains(output)) return conflict;
         const auto before = connected.take(output);
         const auto mirrored = [](const QVariantMap &r) {
             const auto mirror = r.value("mirrorOf").toString();
             return !mirror.isEmpty() && mirror != "none";
         };
+        if (!before.value("enabled").toBool() && !row.value("enabled").toBool() && !mirrored(before) && !mirrored(row)
+            && before.value("vrr").toBool() == row.value("vrr").toBool()) {
+            for (const auto &field : {"mode", "x", "y", "scale", "transform"}) {
+                if (before.value(field) != row.value(field))
+                    return QCoreApplication::translate("DisplayProvider", "Turn the display on before changing its settings.");
+            }
+            continue;
+        }
         if (!before.value("enabled").toBool() || !row.value("enabled").toBool() || mirrored(before) || mirrored(row)
             || before.value("vrr").toBool() != row.value("vrr").toBool())
-            return QCoreApplication::translate("DisplayProvider", "Use the Omarchy display panel for mirrored or disabled outputs and variable refresh changes.");
+            return QCoreApplication::translate("DisplayProvider", "Use the Omarchy display panel for mirroring or the laptop display tools for power. Omarchy’s monitor file cannot save variable refresh changes.");
         const auto identity = names.value(output);
         replaced.insert(identity);
         updates += row.value("mode").toByteArray() + '\t' + QByteArray::number(row.value("x").toInt()) + 'x'
@@ -249,6 +293,7 @@ QString DisplayPreview::planSettings(const Env &env, const QVariantList &origina
     }
     if (next.size() + updates.size() > 256 * 1024) return conflict;
     if (planned) *planned = next + updates;
+    if (migratedModule) *migratedModule = module.render();
     return {};
 }
 
@@ -288,17 +333,33 @@ bool DisplayPreview::capturePersistence(const Env &env, QJsonObject *r, const QB
 }
 
 bool DisplayPreview::saveSettings(const Env &env, QJsonObject *r, QString *error) {
-    QByteArray next;
-    const QString problem = planSettings(env, r->value("original").toArray().toVariantList(), r->value("layout").toArray().toVariantList(), &next);
+    QByteArray next, module;
+    const bool migrate = r->value("migrateLayout").toBool();
+    const QString problem = planSettings(env, r->value("original").toArray().toVariantList(), r->value("layout").toArray().toVariantList(),
+                                         &next, migrate ? &module : nullptr);
     if (!problem.isEmpty()) return fail(error, problem);
-    if (!captureFiles(env, r, {{"settings", next}}, error)) return false;
+    QMap<QString, QByteArray> files{{"settings", next}};
+    if (migrate) files.insert("module", module);
+    if (!captureFiles(env, r, files, error)) return false;
     const auto hashes = r->value("fingerprints").toObject();
     const auto path = settingsPath(env);
     if (!safeDirectory(monitorDirectory(env), false, error) || QFileInfo(path).isSymLink()) return fail(error, "The monitor settings path changed.");
     for (auto it = hashes.constBegin(); it != hashes.constEnd(); ++it)
         if (it.value() != FileOps::fingerprint(it.key()))
             return fail(error, "The display panel, configuration or workspace identities changed before saving.");
-    return FileOps::atomicWrite(path, next, error, 0600);
+    if (!FileOps::atomicWrite(path, next, error, 0600)) return false;
+    if (!migrate) return true;
+    // Install physical settings first. Reloading after the old rules are
+    // retired must see the corresponding replacement, never an empty layout.
+    const auto target = HyprModule(env).path();
+    QByteArray current;
+    if (!safeDirectory(QFileInfo(target).absolutePath(), false, error) || !readPanelFile(target, &current))
+        return fail(error, "The legacy display module became unavailable.");
+    for (auto it = hashes.constBegin(); it != hashes.constEnd(); ++it) {
+        const auto expected = it.key() == path ? FileOps::fingerprintBytes(next) : it.value().toString();
+        if (expected != FileOps::fingerprint(it.key())) return fail(error, "The display configuration changed during migration.");
+    }
+    return FileOps::atomicWrite(target, module, error);
 }
 
 bool DisplayPreview::restorePersistence(const Env &env, const QJsonObject &r, QString *error) {
@@ -306,6 +367,7 @@ bool DisplayPreview::restorePersistence(const Env &env, const QJsonObject &r, QS
     if (!validToken(r.value("token").toString()) || !r.value("persistence").isObject()) return fail(error, "The persistence recovery record is malformed.");
     const auto files = r.value("persistence").toObject();
     if (!(files.size() == 1 && files.contains("settings")) &&
+        !(r.value("migrateLayout").toBool() && files.size() == 2 && files.contains("settings") && files.contains("module")) &&
         !(files.size() == 2 && files.contains("module") && files.contains("import"))) return fail(error, "The persistence recovery record is incomplete.");
     QHash<QString, QByteArray> originals;
     // Validate all destinations and every needed backup before the first write.

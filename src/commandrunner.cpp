@@ -77,7 +77,10 @@ void CommandRunner::startNext() {
         if (!active->pending.options.mutation)
             ++reads;
     while (reads < MaxReads && !m_queue.isEmpty()) {
-        start(m_queue.takeFirst());
+        Pending pending = m_queue.takeFirst();
+        if (pending.hasContext && !pending.context)
+            continue;
+        start(std::move(pending));
         ++reads;
     }
 }
@@ -87,7 +90,6 @@ void CommandRunner::start(Pending pending) {
     active->pending = std::move(pending);
     m_active.append(active);
 
-    QPointer<QObject> context(active->pending.context);
     const QStringList &argv = active->pending.argv;
     const QString executable = argv.isEmpty() ? QString() : m_env.findExecutable(argv.first());
     if (executable.isEmpty()) {
@@ -175,9 +177,11 @@ void CommandRunner::finish(Active *active) {
     delete active;
 
     // A page closed while its read was running has no use for the answer.
+    QPointer<CommandRunner> runner(this);
     if (callback && (!hasContext || context))
         callback(result);
-    startNext();
+    if (runner)
+        runner->startNext();
 }
 
 void CommandRunner::cancelReads() {

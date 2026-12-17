@@ -92,7 +92,15 @@ QVariantList DisplayProvider::scaleChoices(int width, int height, double current
 
 QVariantList DisplayProvider::parseMonitors(const QByteArray &json) {
     QVariantList rows;
-    for (const auto &value : QJsonDocument::fromJson(json).array()) {
+    const auto monitors = QJsonDocument::fromJson(json).array();
+    // Like omarchy-monitor-state, normalize Hyprland's numeric mirror IDs to
+    // connector names before the watchdog or GUI can interpret the layout.
+    QHash<QString, QString> outputs;
+    for (const auto &value : monitors) {
+        const auto m = value.toObject();
+        if (m.value("id").isDouble()) outputs.insert(m.value("id").toVariant().toString(), m.value("name").toString());
+    }
+    for (const auto &value : monitors) {
         const auto m = value.toObject();
         QVariantMap row;
         row["output"] = m.value("name").toString();
@@ -111,7 +119,8 @@ QVariantList DisplayProvider::parseMonitors(const QByteArray &json) {
         row["focused"] = m.value("focused").toBool();
         row["enabled"] = !m.value("disabled").toBool();
         row["vrr"] = m.value("vrr").toBool();
-        row["mirrorOf"] = m.value("mirrorOf").toString();
+        const auto mirror = m.value("mirrorOf").toVariant().toString();
+        row["mirrorOf"] = outputs.value(mirror, mirror);
         row["internal"] = m.value("name").toString().contains(QRegularExpression("^(eDP|LVDS|DSI)-"));
         QStringList modes;
         for (const auto &mode : m.value("availableModes").toArray())
@@ -149,7 +158,13 @@ bool DisplayProvider::decodeMonitors(const QByteArray &bytes, QVariantList *rows
                 if (!mode.isString() || mode.toString().size() > 64 || !QRegularExpression("^[0-9]+x[0-9]+@[0-9]+(?:\\.[0-9]+)?(?:Hz)?$").match(mode.toString()).hasMatch()) return fail("Hyprland returned an invalid mode.");
         }
     }
-    *rows = parseMonitors(bytes); return true;
+    *rows = parseMonitors(bytes);
+    for (const auto &row : std::as_const(*rows)) {
+        const auto mirror = row.toMap().value("mirrorOf").toString();
+        if (!mirror.isEmpty() && mirror != "none" && (!names.contains(mirror) || mirror == row.toMap().value("output")))
+            return fail("Hyprland returned an unresolved mirror target.");
+    }
+    return true;
 }
 
 QVariantMap DisplayProvider::snapshot() const {
@@ -157,7 +172,7 @@ QVariantMap DisplayProvider::snapshot() const {
         {"versionStatus", m_versionStatus}, {"versionError", m_versionError}, {"monitors", m_status == "ok" ? QVariant(m_monitors) : QVariant()},
         {"hyprlandVersion", m_versionStatus == "ok" ? QVariant(m_hyprlandVersion) : QVariant()}, {"recoveryCheck", lastCheck()},
         {"editingUnlocked", editingUnlocked()}, {"savedLayout", m_savedLayout}, {"generation", m_refreshGeneration},
-        {"physicalLayout", m_physicalLayout}, {"layoutConflict", m_layoutConflict},
+        {"physicalLayout", m_physicalLayout}, {"layoutConflict", m_layoutConflict}, {"migrationAvailable", m_migrationAvailable},
         {"verificationScope", "Hyprland-reported-output-state"}, {"physicalAppearanceVerified", false}};
 }
 
@@ -324,6 +339,8 @@ void DisplayProvider::setMonitors(const QVariantList &monitors) {
     const Env &env = m_runner->env();
     m_physicalLayout = DisplayPreview::physicalStore(env);
     m_layoutConflict = m_physicalLayout && !monitors.isEmpty() ? DisplayPreview::planSettings(env, monitors, monitors) : QString();
+    QByteArray migrated;
+    m_migrationAvailable = !m_layoutConflict.isEmpty() && DisplayPreview::planSettings(env, monitors, monitors, nullptr, &migrated).isEmpty();
     QStringList present;
     QString focused, firstEnabled;
     for (const auto &monitor : monitors) {
@@ -449,6 +466,15 @@ void DisplayProvider::previewStaged() {
     preview(m_staged);
 }
 
+void DisplayProvider::previewMigration() {
+    if (busy() || !m_migrationAvailable || !recoveryPassed()) {
+        emit message(tr("Refresh displays and pass the recovery check before migrating this layout."), true);
+        return;
+    }
+    // Never combine removing old connector rules with unrelated layout edits.
+    startPreview(m_monitors, PreviewSeconds, false, true);
+}
+
 QString DisplayProvider::stageProblem() const {
     return m_dirty ? validateLayout(m_staged) : QString();
 }
@@ -533,7 +559,11 @@ QString DisplayProvider::recoveryCheckPath() const {
 }
 
 bool DisplayProvider::editingUnlocked() const {
-    if (m_status != QLatin1String("ok") || m_versionStatus != QLatin1String("ok") || !m_layoutConflict.isEmpty()) return false;
+    return m_layoutConflict.isEmpty() && recoveryPassed();
+}
+
+bool DisplayProvider::recoveryPassed() const {
+    if (m_status != QLatin1String("ok") || m_versionStatus != QLatin1String("ok")) return false;
     QByteArray contents;
     if (!FileOps::readFile(recoveryCheckPath(), &contents))
         return false;
@@ -680,6 +710,9 @@ void DisplayProvider::waitForWatchdog(const QString &file, const QString &expect
 }
 
 void DisplayProvider::applyLayout(const QVariantList &layout, int index, std::function<void(bool, const QString &)> done) {
+    // A disabled laptop panel may have no workspace identity and is owned by
+    // Omarchy's separate laptop toggle. Leave it alone throughout the preview.
+    while (m_physicalLayout && index < layout.size() && !layout[index].toMap().value("enabled").toBool()) ++index;
     if (index >= layout.size()) {
         if (m_isCheck || m_previewToken.isEmpty()) { done(true, {}); return; }
         const auto expected = signatureOf(layout);
@@ -701,7 +734,7 @@ void DisplayProvider::applyLayout(const QVariantList &layout, int index, std::fu
     });
 }
 
-void DisplayProvider::startPreview(const QVariantList &layout, int seconds, bool isCheck) {
+void DisplayProvider::startPreview(const QVariantList &layout, int seconds, bool isCheck, bool migrate) {
     if (m_previewing || m_starting) {
         emit message(tr("A display preview is already running."), true);
         return;
@@ -740,6 +773,7 @@ void DisplayProvider::startPreview(const QVariantList &layout, int seconds, bool
     }
     QJsonObject plan;
     plan["previous"] = previous;
+    if (isCheck && m_physicalLayout) plan["physicalLayout"] = true;
     plan["seconds"] = seconds;
     plan["keepFile"] = m_keepFile;
     plan["revertFile"] = m_revertFile;
@@ -753,7 +787,8 @@ void DisplayProvider::startPreview(const QVariantList &layout, int seconds, bool
             return;
         }
         if (m_physicalLayout) {
-            const QString conflict = DisplayPreview::planSettings(env, m_monitors, layout);
+            QByteArray migrated;
+            const QString conflict = DisplayPreview::planSettings(env, m_monitors, layout, nullptr, migrate ? &migrated : nullptr);
             if (!conflict.isEmpty()) { failStart(conflict, false); return; }
             for (const auto &path : {DisplayPreview::settingsPath(env), DisplayPreview::workspacePath(env), env.configHome + "/hypr/monitors.lua"})
                 m_startFingerprints.insert(path, FileOps::fingerprint(path));
@@ -766,6 +801,10 @@ void DisplayProvider::startPreview(const QVariantList &layout, int seconds, bool
             {"verificationScope", "reported-output-geometry-and-owned-configuration"}, {"physicalAppearanceVerified", false}};
         if (m_physicalLayout) {
             m_receipt["physicalLayout"] = true;
+            if (migrate) {
+                m_receipt["migrateLayout"] = true;
+                m_receipt["filesOnKeep"] = QJsonArray{DisplayPreview::settingsPath(env), beforeModule.path()};
+            }
             m_receipt["verificationScope"] = "reported-output-geometry-and-physical-monitor-settings";
         }
         plan["token"] = token;
@@ -894,7 +933,9 @@ QStringList DisplayProvider::signatureOf(const QVariantList &monitors) {
     for (const auto &monitor : monitors) {
         const auto m = monitor.toMap();
         if (!m.value("enabled").toBool()) { signature << m.value("output").toString() + " off"; continue; }
-        signature << QString("%1 %2 %3x%4 %5 %6 %7").arg(m.value("output").toString(), m.value("mode").toString()).arg(m.value("x").toInt()).arg(m.value("y").toInt()).arg(m.value("scale").toDouble()).arg(m.value("transform").toInt()).arg(m.value("enabled").toBool() ? "on" : "off");
+        auto mirror = m.value("mirrorOf").toString();
+        if (mirror.isEmpty()) mirror = "none";
+        signature << QString("%1 %2 %3x%4 %5 %6 on %7 %8").arg(m.value("output").toString(), m.value("mode").toString()).arg(m.value("x").toInt()).arg(m.value("y").toInt()).arg(m.value("scale").toDouble()).arg(m.value("transform").toInt()).arg(mirror).arg(m.value("vrr").toBool());
     }
     signature.sort();
     return signature;
@@ -1031,7 +1072,7 @@ void DisplayProvider::revert() {
 }
 
 void DisplayProvider::runRecoveryCheck() {
-    if (!m_layoutConflict.isEmpty()) { emit checkFinished(false, m_layoutConflict); return; }
+    if (!m_layoutConflict.isEmpty() && !m_migrationAvailable) { emit checkFinished(false, m_layoutConflict); return; }
     if (m_status != QLatin1String("ok") || m_monitors.isEmpty()) {
         emit checkFinished(false, tr("No display information is available."));
         return;
@@ -1110,7 +1151,8 @@ void DisplayProvider::reportCheck(bool ok, const QVariantList &monitors, bool re
         setOutcome("error", tr("The recovery check failed"), reason + " " + verified, "check");
     emit changed();
     emit previewChanged();
-    emit checkFinished(passed, passed ? tr("The safety timer restored the layout correctly. Display editing is unlocked.")
+    emit checkFinished(passed, passed ? (m_migrationAvailable ? tr("The safety timer restored the layout. You can preview migration now.")
+                                                            : tr("The safety timer restored the layout correctly. Display editing is unlocked."))
                                       : tr("The recovery check failed, so display editing stays locked. %1").arg(reason));
 }
 
@@ -1183,6 +1225,7 @@ int DisplayProvider::runWatchdog(const Env &env, const QString &planPath) {
         QVariantList rows; QByteArray version;
         const auto original = receipt.value("original").toArray().toVariantList(), layout = receipt.value("layout").toArray().toVariantList();
         const bool physical = receipt.value("physicalLayout").toBool();
+        const bool migrate = physical && receipt.value("migrateLayout").toBool();
         const auto settings = DisplayPreview::settingsPath(env), workspaces = DisplayPreview::workspacePath(env);
         kept = receipt.value("phase") == "preview" && receipt.value("deadline").toDouble() > QDateTime::currentMSecsSinceEpoch()
             && physical == DisplayPreview::physicalStore(env)
@@ -1196,6 +1239,10 @@ int DisplayProvider::runWatchdog(const Env &env, const QString &planPath) {
             ChangeCoordinator::Request request; HyprModule module(env);
             request.settingId = "displays.layout"; request.label = tr("Display layout"); request.after = "custom";
             request.files = physical ? QStringList{settings} : QStringList{module.path(), module.hyprlandPath()};
+            if (migrate) {
+                request.label = tr("Migrate display layout");
+                request.files << module.path();
+            }
             request.extra = {{"displayToken", token}};
             const auto fingerprints = receipt.value("fingerprints").toObject();
             if (fingerprints.size() != (physical ? 5 : 2) || !fingerprints.contains(module.path()) || !fingerprints.contains(module.hyprlandPath())
@@ -1205,7 +1252,8 @@ int DisplayProvider::runWatchdog(const Env &env, const QString &planPath) {
             request.preflight = [&, original, layout](ChangeCoordinator::Done done) {
                 QVariantList fresh;
                 if (physical) {
-                    const QString problem = DisplayPreview::planSettings(env, original, layout);
+                    QByteArray migrated;
+                    const QString problem = DisplayPreview::planSettings(env, original, layout, nullptr, migrate ? &migrated : nullptr);
                     if (!problem.isEmpty()) { done(false, problem); return; }
                 }
                 done(!QFile::exists(revertFile) && readMonitors(&fresh) && sameHardware(original, fresh) && signatureOf(fresh) == signatureOf(layout), "Outputs changed before Keep could save the layout.");
@@ -1235,6 +1283,9 @@ int DisplayProvider::runWatchdog(const Env &env, const QString &planPath) {
                 HyprModule target(env); const auto files = receipt.value("persistence").toObject(); QVariantList fresh;
                 const bool persisted = physical
                     ? FileOps::fingerprint(settings) == files.value("settings").toObject().value("after").toString()
+                        && FileOps::fingerprint(target.path()) == (migrate ? files.value("module").toObject().value("after").toString() : fingerprints.value(target.path()).toString())
+                        && FileOps::fingerprint(target.hyprlandPath()) == fingerprints.value(target.hyprlandPath()).toString()
+                        && FileOps::fingerprint(env.configHome + "/hypr/monitors.lua") == fingerprints.value(env.configHome + "/hypr/monitors.lua").toString()
                         && FileOps::fingerprint(workspaces) == fingerprints.value(workspaces).toString()
                     : FileOps::fingerprint(target.path()) == files.value("module").toObject().value("after").toString()
                         && FileOps::fingerprint(target.hyprlandPath()) == files.value("import").toObject().value("after").toString();
@@ -1274,8 +1325,10 @@ int DisplayProvider::runWatchdog(const Env &env, const QString &planPath) {
         bool anyRestoredOn = false, allOk = known;
         const auto original = receipt.value("original").toArray().toVariantList();
         const auto previous = plan.value("previous").toArray();
+        const bool physical = (durable ? receipt : plan).value("physicalLayout").toBool();
         for (int pass = 0; pass < 2; ++pass) for (const auto &v : previous) {
             const auto rule = v.toObject(); const bool disabled = rule.value("disabled").toBool();
+            if (physical && disabled) continue; // The preview never touched powered-off panels.
             if (disabled != (pass == 1)) continue;
             const QString output = rule.value("output").toString();
             if (!known || !isSafeOutputName(output) || !present.contains(output)) continue;

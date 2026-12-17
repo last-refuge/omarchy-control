@@ -19,6 +19,7 @@
 #include "servicesprovider.h"
 #include "shortcutsprovider.h"
 #include "systemprovider.h"
+#include "featureprovider.h"
 #include "updater.h"
 #include "windowrulesprovider.h"
 
@@ -50,6 +51,7 @@ class Backend : public QObject {
     Q_PROPERTY(ServicesProvider *services READ services CONSTANT)
     Q_PROPERTY(ShortcutsProvider *shortcuts READ shortcuts CONSTANT)
     Q_PROPERTY(PluginsProvider *plugins READ plugins CONSTANT)
+    Q_PROPERTY(FeatureProvider *features READ features CONSTANT)
     Q_PROPERTY(SystemProvider *system READ system CONSTANT)
     Q_PROPERTY(WindowRulesProvider *windowRules READ windowRules CONSTANT)
     Q_PROPERTY(UpdateProvider *updates READ updates CONSTANT)
@@ -79,6 +81,7 @@ public:
     ServicesProvider *services() { return &m_services; }
     ShortcutsProvider *shortcuts() { return &m_shortcuts; }
     PluginsProvider *plugins() { return &m_plugins; }
+    FeatureProvider *features() { return &m_features; }
     SystemProvider *system() { return &m_system; }
     WindowRulesProvider *windowRules() { return &m_windowRules; }
     UpdateProvider *updates() { return &m_updates; }
@@ -152,6 +155,7 @@ private:
     ServicesProvider m_services;
     ShortcutsProvider m_shortcuts;
     PluginsProvider m_plugins;
+    FeatureProvider m_features;
     SystemProvider m_system;
     WindowRulesProvider m_windowRules;
     UpdateProvider m_updates;

@@ -321,7 +321,8 @@ The tests use fake commands, including a stateful fake pacman, and `tools/profil
 ## 14. Known limits so far
 
 - There is no window yet (P5). The window's own controls already respect a restore running elsewhere, because every change goes through the coordinator.
-- Font, default apps, and language have no evidenced stock value, so without a baseline they need `--use-saved` on a fresh installation.
+- The default editor follows the target computer’s Omarchy version. A fresh 4.5 system uses Neovim and 4.6 uses Plain. Selecting Neovim on 4.6 counts as a local choice. Without a recognized version or a saved baseline, review the conflict before replacing an editor preference.
+- Choices without a known stock value or saved baseline need explicit review on a fresh installation.
 - Hyprland provenance recognizes numeric and true/false assignments in the user's own Lua. A string value there, such as an acceleration profile, reads as Omarchy's default.
 - Font and text size edit the terminal files a profile can also carry. They are ordered after the files, so the setting lands on top; a profile whose file and font disagree ends with the font.
 - After the first write, a failure to update the run record does not stop the run. The coordinator's journal still records every change with its run id.

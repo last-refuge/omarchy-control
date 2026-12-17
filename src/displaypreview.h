@@ -16,9 +16,10 @@ QString pendingReason(const Env &env, const QString &exceptToken = {});
 bool physicalStore(const Env &env);
 QString settingsPath(const Env &env);
 QString workspacePath(const Env &env);
-// Resolve the actual workspace identities and prepare a single atomic replacement.
-// No directories or state are created by planning or previewing.
-QString planSettings(const Env &env, const QVariantList &original, const QVariantList &layout, QByteArray *planned = nullptr);
+// A non-null migratedModule explicitly requests a plan for moving the current
+// layout out of Control's legacy connector rules. Planning never changes files.
+QString planSettings(const Env &env, const QVariantList &original, const QVariantList &layout,
+                     QByteArray *planned = nullptr, QByteArray *migratedModule = nullptr);
 bool saveSettings(const Env &env, QJsonObject *receipt, QString *error);
 bool capturePersistence(const Env &env, QJsonObject *receipt, const QByteArray &module, const QByteArray &import, QString *error);
 bool restorePersistence(const Env &env, const QJsonObject &receipt, QString *error);

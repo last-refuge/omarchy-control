@@ -26,6 +26,9 @@ QString fingerprintBytes(const QByteArray &contents);
 // directories in this home, with no links or custom leaf content.
 QString emptyMarkerError(const QString &home, const QString &path);
 
+// The 4.6 set picker and native setting both call the same icon renderer.
+QString omarchyIconSetError(const QString &home);
+
 // JSON with // and /* */ comments and trailing commas, as Omarchy's menu
 // extensions allow. These return false and set `error` rather than guess.
 QByteArray stripJsonComments(const QByteArray &source);

@@ -29,6 +29,8 @@ Compat::Compat(const Env &env, const QString &directory) : m_env(env) {
     if (file.open(QIODevice::ReadOnly)) {
         const auto root = QJsonDocument::fromJson(file.readAll()).object();
         m_baselineHyprland = root.value("hyprland").toString();
+        for (const auto &version : root.value("reviewedHyprland").toArray())
+            m_reviewedHyprland.append(version.toString());
         // Usually one command; a setting that relies on how several behave together lists
         // them. Profile adapters that are not settings are pinned the same way.
         QJsonObject settings = root.value("settings").toObject();
@@ -121,13 +123,13 @@ QStringList Compat::changedDependencies(const QString &binary) const {
 
 bool Compat::hyprlandDiffers(const QString &version) const {
     return !version.isEmpty() && version != m_baselineHyprland && !version.startsWith(m_baselineHyprland + ".")
-        && !isAccepted("hyprland", version);
+        && !m_reviewedHyprland.contains(version) && !isAccepted("hyprland", version);
 }
 
 QString Compat::changedFor(const CatalogEntry &entry, const QString &hyprlandVersion) const {
     if (!m_env.enforceCompat || !entry.isEditable())
         return {};
-    if (entry.write.value("kind").toString() == QLatin1String("hypr"))
+    if (entry.write.value("kind").toString() == QLatin1String("hypr") || entry.write.value("kind").toString() == QLatin1String("gestures"))
         return hyprlandDiffers(hyprlandVersion) ? QStringLiteral("Hyprland %1").arg(hyprlandVersion) : QString();
     return changedForKey(entry.id);
 }
@@ -151,6 +153,12 @@ QStringList Compat::changedCommands(const QString &hyprlandVersion) const {
         changed << QStringLiteral("Hyprland %1").arg(hyprlandVersion);
     for (auto it = m_reviewed.constBegin(); it != m_reviewed.constEnd(); ++it)
         changed << changedDependencies(it.key());
+    // New 4.6 writers have no 4.5 baseline. Check only the entry points,
+    // so a delegated script cannot independently disable an older command.
+    for (const auto &binaries : m_settingToBinaries)
+        for (const auto &binary : binaries)
+            if (!m_reviewed.contains(binary))
+                changed << changedDependencies(binary);
     changed.removeDuplicates();
     changed.sort();
     return changed;
@@ -172,5 +180,7 @@ void Compat::acceptAll(const QString &hyprlandVersion) {
 }
 
 QString Compat::baseline() const {
-    return QStringLiteral("Omarchy %1, Hyprland %2").arg(supportedVersions(), m_baselineHyprland);
+    QStringList versions{m_baselineHyprland + ".x"};
+    versions << m_reviewedHyprland;
+    return QStringLiteral("Omarchy %1, Hyprland %2").arg(supportedVersions(), versions.join(", "));
 }

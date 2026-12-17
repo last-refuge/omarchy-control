@@ -33,6 +33,7 @@ struct Env {
     // reviewed catalog uses. Values from anywhere else are never expanded.
     QString expand(const QString &path) const;
     QString findExecutable(const QString &name) const;
+    QString edition() const;
     QString sys(const QString &path) const;
     bool hasHyprlandSignature() const;
 

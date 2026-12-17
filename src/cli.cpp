@@ -1,5 +1,6 @@
 #include "cli.h"
 #include "cliapi.h"
+#include "featurecli.h"
 
 #include <QCoreApplication>
 #include <QDir>
@@ -62,12 +63,15 @@ const char Usage[] =
     "  network preview status [token] | keep <token> --yes | revert <token> Inspect or settle an owned preview\n"
     "  display status                       Read outputs, modes, geometry and recovery-check state (API v1)\n"
     "  display layout <json-file> [--dry-run] [--yes]  Preview a full output arrangement\n"
+    "  display migrate [--dry-run] [--yes]  Preview migration of Control display rules to Omarchy 4.6\n"
     "  display check [--dry-run] [--yes]     Test independent display recovery\n"
     "  display preview status [token] | keep <token> --yes | revert <token>\n"
     "  preferences pins|pin|unpin ...        Read and change Control search pins (API v1)\n"
     "  preferences crash-mutes|crash-mute ... Read and set per-program crash muting (API v1)\n"
     "  profile cancel <run-id> [--dry-run]   Request a stop after the current restore operation\n"
     "  system status|machine|battery|storage|hooks   Read system facts\n"
+    "  features models|accounts|camera|mv7plus|rollcall [--json]\n"
+    "  features <section> set <key> <value> [--dry-run] [--yes]\n"
     "  diagnostics export [--dry-run]        Save an awaited private local report\n"
     "  commands [--json]                     Discover the versioned automation API\n"
     "  describe <id> [--live] [--json]       Describe a setting or provider operation\n"
@@ -82,7 +86,7 @@ const char Usage[] =
     "  history [--json]                      Show recorded changes\n"
     "  undo <transaction> [--json]           Undo a recorded change if nothing edited it since\n"
     "  doctor [--json]                       Check compatibility and read every setting\n"
-    "  coverage [--json] [--inventory <f>]   Report coverage; --live re-reads Omarchy's commands\n"
+    "  coverage [--json] [--inventory <f>]   Report coverage; --live checks installed commands and stock menu\n"
     "  compat [accept]                       Show commands changed since testing; resume them\n"
     "  launch <id> [--yes]                   Open a helper route from the catalog\n"
     "  plugin list|status                   Inspect plugins, bar layout and dock pins\n"
@@ -462,7 +466,28 @@ int cmdCoverage(AppCore &core, QStringList args, bool json) {
             err() << command.describe("omarchy") << "\n";
             return 1;
         }
-        result = Coverage::reconcileLive(core.catalog, QJsonDocument::fromJson(command.out).object().value("commands").toArray());
+        const auto commands = QJsonDocument::fromJson(command.out).object().value("commands").toArray();
+        if (commands.isEmpty()) {
+            err() << "No commands returned by omarchy commands\n";
+            return 1;
+        }
+        const QString menuPath = core.env.omarchyPath + "/default/omarchy/omarchy-menu.jsonc";
+        QJsonArray entries;
+        if (QFile::exists(menuPath)) {
+            QByteArray source;
+            FileOps::readFile(menuPath, &source);
+            const auto menu = QJsonDocument::fromJson(FileOps::stripJsonComments(source)).object();
+            if (menu.isEmpty()) {
+                err() << "Cannot read stock menu " << menuPath << "\n";
+                return 1;
+            }
+            for (auto it = menu.begin(); it != menu.end(); ++it) {
+                auto row = it.value().toObject();
+                row.insert("id", it.key());
+                entries.append(row);
+            }
+        }
+        result = Coverage::reconcile(core.catalog, {{"commands", commands}, {"menu_entries", entries}});
     } else if (!inventoryPath.isEmpty()) {
         QByteArray contents;
         if (!FileOps::readFile(inventoryPath, &contents)) {
@@ -746,7 +771,13 @@ int cmdLaunch(AppCore &core, const QString &id, bool yes, bool json) {
         return 1;
     }
     if (!entry->confirm.isEmpty() && !yes) {
-        err() << entry->confirmText << "\nRe-run with --yes to go ahead.\n";
+        QString error;
+        const auto prompt = id == "update.config.dock" ? HelperLauncher::dockResetPreview(core.env, &error) : entry->confirmText;
+        if (!error.isEmpty()) {
+            err() << error << "\n";
+            return 1;
+        }
+        err() << prompt << "\nRe-run with --yes to go ahead.\n";
         return 1;
     }
     HelperLauncher launcher(&core.runner, &core.capabilities);
@@ -1787,7 +1818,7 @@ int cmdProfile(AppCore &core, const QStringList &args, bool yes, bool json) {
 namespace Cli {
 
 bool isCliCommand(const QString &command) {
-    static const QStringList commands{"open", "commands", "describe", "audio", "bluetooth", "network", "preferences", "services", "startup", "mime", "system", "diagnostics", "catalog", "search", "get", "plan", "apply", "reset", "history", "undo", "doctor", "coverage", "compat", "shortcut", "rule", "display", "plugin", "bar", "dock", "widget", "launch", "integrate", "selftest", "skill", "display-watchdog", "icons", "apps", "profile", "update", "help", "--help", "-h", "--version"};
+    static const QStringList commands{"open", "features", "commands", "describe", "audio", "bluetooth", "network", "preferences", "services", "startup", "mime", "system", "diagnostics", "catalog", "search", "get", "plan", "apply", "reset", "history", "undo", "doctor", "coverage", "compat", "shortcut", "rule", "display", "plugin", "bar", "dock", "widget", "launch", "integrate", "selftest", "skill", "display-watchdog", "icons", "apps", "profile", "update", "help", "--help", "-h", "--version"};
     return commands.contains(command);
 }
 
@@ -1833,6 +1864,8 @@ int run(const Env &env, const QStringList &arguments) {
         return cmdUpdate(env, args, yes, json);
 
     AppCore core(env);
+    if (command == QLatin1String("features"))
+        return FeatureCli::run(core, args, yes, json);
     if (command == QLatin1String("catalog"))
         return cmdCatalog(core, json);
     if (command == QLatin1String("search"))

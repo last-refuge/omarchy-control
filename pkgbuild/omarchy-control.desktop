@@ -8,6 +8,6 @@ Comment[ar]=إعدادات وأدوات لهذا الحاسوب.
 Exec=omarchy-control open
 Icon=omarchy-control
 Terminal=false
-Categories=Settings;System;Utility;
+Categories=Settings;
 Keywords=Settings;Control Panel;Preferences;System;Configuration;
 StartupWMClass=omarchy-control

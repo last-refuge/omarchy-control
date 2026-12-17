@@ -14,7 +14,9 @@ ColumnLayout {
     readonly property int count: displays.monitors.length
     readonly property bool multi: count > 1
     readonly property bool unlocked: displays.editingUnlocked
-    readonly property bool conflict: !!displays.layoutConflict
+    readonly property bool migrating: displays.migrationAvailable
+    readonly property bool migrationReady: migrating && !!displays.lastCheck.current && !!displays.lastCheck.passed
+    readonly property bool conflict: !!displays.layoutConflict && !migrating
     readonly property bool checking: displays.checkState === "running"
     readonly property bool canEdit: unlocked && !displays.busy
     readonly property bool narrow: width < theme.fontSize * 50
@@ -22,6 +24,9 @@ ColumnLayout {
     readonly property bool checkFailed: !unlocked && !checking
                                         && (outcome.scope === "check" || (!!displays.lastCheck.current && displays.lastCheck.passed === false))
     readonly property var selectedRow: rowFor(displays.selected)
+    readonly property bool laptop: rows.some(function (row) { return row.internal })
+    readonly property bool external: rows.some(function (row) { return !row.internal && row.enabled })
+    readonly property bool mirrored: rows.some(function (row) { return row.mirrorOf && row.mirrorOf !== "none" })
 
     // Delegates are keyed by name, so a staged edit or a drag never rebuilds them.
     property var names: []
@@ -91,7 +96,7 @@ ColumnLayout {
         objectName: "displaySafety"
         Layout.fillWidth: true
         visible: displays.status === "ok" && root.count > 0
-        readonly property bool compact: root.unlocked && !root.checking
+        readonly property bool compact: (root.unlocked || root.migrationReady) && !root.checking
         padding: compact ? 7 : 11
         RowLayout {
             width: parent.width
@@ -117,6 +122,7 @@ ColumnLayout {
                     text: root.conflict ? qsTr("Arrangement paused")
                         : root.checking ? qsTr("Running the recovery check")
                         : root.checkFailed ? (root.outcome.scope === "check" ? root.outcome.title : qsTr("The recovery check failed"))
+                        : root.migrating ? qsTr("Migrate display settings")
                         : root.unlocked ? qsTr("Safety check passed")
                         : qsTr("Unlock display arrangement")
                 }
@@ -131,6 +137,7 @@ ColumnLayout {
                                            : qsTr("Confirming that the display is back where it was…"))
                         : root.checkFailed ? (root.outcome.scope === "check" ? root.outcome.detail : displays.lastCheck.reason || "")
                                              + " " + qsTr("Arranging stays locked until the check passes.")
+                        : root.migrationReady ? qsTr("Preview the current layout. Keep backs up both files, saves each display by its physical identity and removes only Control’s old monitor rules.")
                         : root.unlocked ? (displays.previewing ? qsTr("A layout preview is running. Keep it or restore the previous one below.")
                                            : root.multi ? qsTr("Select a display to edit. Drag displays to arrange.")
                                            : qsTr("Change the display's settings, then preview them."))
@@ -155,13 +162,49 @@ ColumnLayout {
             }
             AppButton {
                 objectName: "runCheckButton"
-                visible: !root.unlocked && !root.conflict
+                visible: !root.unlocked && !root.conflict && !root.migrationReady
                 Layout.alignment: Qt.AlignVCenter
                 style: "primary"
                 enabled: !displays.busy
                 text: root.checking ? qsTr("Checking…") : root.checkFailed ? qsTr("Run check again") : qsTr("Run check")
                 onClicked: displays.runRecoveryCheck()
             }
+            AppButton {
+                objectName: "previewDisplayMigration"
+                visible: root.migrationReady && !displays.previewing
+                enabled: !displays.busy
+                style: "primary"
+                text: qsTr("Preview migration")
+                onClicked: displays.previewMigration()
+            }
+        }
+    }
+
+    // The stock panel controls the laptop toggle separately from the file
+    // that stores mode, position, scale and rotation by physical identity.
+    GridLayout {
+        Layout.fillWidth: true
+        columns: root.narrow ? 1 : 3
+        visible: displays.physicalLayout && displays.status === "ok" && root.laptop && root.external
+        AppText {
+            Layout.fillWidth: true
+            wrapMode: Text.Wrap
+            secondary: true
+            text: root.mirrored ? qsTr("Mirroring is active. Use Extend in Omarchy before arranging individual displays.")
+                : qsTr("Omarchy manages laptop display power and mirroring separately from the layout preview.")
+        }
+        AppButton {
+            objectName: "openDisplayMirrorPanel"
+            text: qsTr("Mirror or extend")
+            iconName: "external"
+            enabled: !displays.busy && !displays.dirty && root.rows.some(function (row) { return row.internal && row.enabled })
+            onClicked: win.activate(backend.entry("panel.monitor"))
+        }
+        AppButton {
+            objectName: "toggleLaptopDisplay"
+            text: qsTr("Laptop display on or off")
+            enabled: !displays.busy && !displays.dirty && !root.mirrored
+            onClicked: win.activate(backend.entry("trigger.hardware.laptop-display"))
         }
     }
 
@@ -540,7 +583,7 @@ ColumnLayout {
                     Layout.topMargin: 10
                     wrapMode: Text.Wrap
                     secondary: true
-                    text: root.conflict ? qsTr("Use the display panel to manage this output.")
+                    text: displays.physicalLayout ? qsTr("This output is off. Its saved settings stay in place when you arrange the other displays.")
                         : inspector.row ? (root.unlocked ? qsTr("%1 is off. Turn it on to place it in the layout.").arg(inspector.row.output)
                                                          : qsTr("%1 is off. Run the recovery check to turn it back on here.").arg(inspector.row.output)) : ""
                 }
@@ -550,6 +593,19 @@ ColumnLayout {
                     Layout.fillWidth: true
                     Layout.topMargin: 8
                     spacing: 4
+                    AppText {
+                        Layout.fillWidth: true
+                        visible: !!inspector.row && !!inspector.row.mirrorOf && inspector.row.mirrorOf !== "none"
+                        text: inspector.row ? qsTr("Mirrors %1").arg(inspector.row.mirrorOf) : ""
+                        wrapMode: Text.Wrap
+                    }
+                    AppText {
+                        Layout.fillWidth: true
+                        visible: !!inspector.row && inspector.row.vrr === true
+                        text: qsTr("Variable refresh rate is active")
+                        secondary: true
+                        wrapMode: Text.Wrap
+                    }
                     FieldLabel { text: qsTr("Resolution & refresh"); changed: root.pending(inspector.row, "mode") }
                     AppCombo {
                         objectName: "inspectorMode"
@@ -694,7 +750,7 @@ ColumnLayout {
                     AppText {
                         objectName: "displayChangesTitle"
                         font.weight: Font.Medium
-                        text: changes.mode === "preview" ? (displays.previewCanKeep ? qsTr("Keep this layout?") : qsTr("Display recovery is pending")) : qsTr("Changes not applied")
+                        text: changes.mode === "preview" ? (displays.previewCanKeep ? (displays.migrationPreview ? qsTr("Keep and migrate this layout?") : qsTr("Keep this layout?")) : qsTr("Display recovery is pending")) : qsTr("Changes not applied")
                     }
                     Rectangle {
                         visible: !root.narrow
@@ -709,7 +765,9 @@ ColumnLayout {
                         scale_: 0.93
                         readonly property bool problem: changes.mode === "pending" && displays.stageProblem.length > 0
                         color: problem ? theme.dangerText : theme.muted
-                        text: changes.mode === "preview" ? (displays.previewCanKeep ? qsTr("The previous layout comes back in %n second(s) unless you keep this one.", "", displays.previewSeconds)
+                        text: changes.mode === "preview" ? (displays.previewCanKeep ? (displays.migrationPreview
+                            ? qsTr("Keep replaces the old Control monitor rules with Omarchy’s per-display settings. No files change if you wait %n second(s).", "", displays.previewSeconds)
+                            : qsTr("The previous layout comes back in %n second(s) unless you keep this one.", "", displays.previewSeconds))
                             : displays.previewState === "keeping" ? qsTr("Saving the confirmed layout…") : qsTr("Restoration could not be confirmed. Inspect your displays or retry Restore."))
                             : problem ? displays.stageProblem : displays.physicalLayout
                             ? qsTr("Keep saves these settings to each physical display’s Omarchy record.")

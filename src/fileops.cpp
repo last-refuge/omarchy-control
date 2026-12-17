@@ -35,6 +35,39 @@ QString FileOps::emptyMarkerError(const QString &homePath, const QString &path) 
     return {};
 }
 
+QString FileOps::omarchyIconSetError(const QString &home) {
+    // omarchy-icons-set and omarchy-theme-set-icons use HOME directly.
+    // Both truncate the lock. The renderer also truncates the revision
+    // and removes stale SVGs inside the rendered directory.
+    const QString current = home + "/.local/state/omarchy/current/";
+    const auto unsafe = [](const QString &path) {
+        return QCoreApplication::translate("SettingsEngine", "This preference has a custom file or an unsafe path. Review %1 before changing it.").arg(path);
+    };
+    const QString lock = current + ".icons.lock";
+    if (!QDir::isAbsolutePath(home) || !emptyMarkerError(home, lock).isEmpty())
+        return unsafe(lock);
+    for (const QString &leaf : {QStringLiteral("icons"), QStringLiteral("icons.name"), QStringLiteral("icons.revision")}) {
+        const QString path = current + leaf;
+        struct stat info{};
+        if (::lstat(QFile::encodeName(path).constData(), &info)) {
+            if (errno == ENOENT) continue;
+            return unsafe(path);
+        }
+        if (info.st_uid != getuid() || (info.st_mode & 0022)) return unsafe(path);
+        if (leaf == "icons") {
+            if (!S_ISDIR(info.st_mode)) return unsafe(path);
+            continue;
+        }
+        QByteArray contents;
+        if (!S_ISREG(info.st_mode) || info.st_nlink != 1 || info.st_size > 4096 || !readFile(path, &contents))
+            return unsafe(path);
+        const auto pattern = leaf == "icons.name" ? "^[a-z0-9_][a-z0-9._+-]*$" : "^[0-9]+[\\t ][0-9]+$";
+        if (!QRegularExpression(pattern).match(QString::fromLatin1(contents)).hasMatch())
+            return unsafe(path);
+    }
+    return {};
+}
+
 namespace {
 
 QString tr(const char *text) {

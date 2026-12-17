@@ -14,9 +14,134 @@
 #include <algorithm>
 #include <cmath>
 #include <memory>
+#include <sys/stat.h>
+#include <unistd.h>
 
 #include "blur.h"
 #include "fileops.h"
+
+// Only the reviewed helpers write these paths. They can truncate existing
+// files, so do not hand them custom content, links or shared files.
+QString SettingsEngine::ownedPreferenceError(const Env &env, const QString &id) {
+    QString path;
+    if (id == "apps.default.editor")
+        path = env.stateHome + "/omarchy/defaults/editor";
+    else if (id == "system.formats")
+        path = env.process.value("XDG_CONFIG_HOME", env.configHome) + "/uwsm/env.d/51-omarchy-region";
+    else if (id == "appearance.omarchy_icons")
+        return FileOps::omarchyIconSetError(env.home);
+    else if (id == "power.charge_limit")
+        path = env.process.value("OMARCHY_BATTERY_STATE_DIR", env.process.value("XDG_STATE_HOME", env.stateHome) + "/omarchy/battery") + "/top-up-once";
+    else return {};
+
+    const auto error = QCoreApplication::translate("SettingsEngine", "This preference has a custom file or an unsafe path. Review %1 before changing it.").arg(path);
+    if (!QDir::isAbsolutePath(path) || QDir::cleanPath(path) != path) return error;
+    for (QString parent = QFileInfo(path).absolutePath(); parent != "/"; parent = QFileInfo(parent).absolutePath()) {
+        const QFileInfo dir(parent);
+        if (dir.isSymLink() || (dir.exists() && !dir.isDir())) return error;
+    }
+    struct stat info{};
+    if (::lstat(QFile::encodeName(path).constData(), &info) != 0)
+        return errno == ENOENT ? QString() : error;
+    QByteArray contents;
+    if (!S_ISREG(info.st_mode) || info.st_uid != getuid() || info.st_nlink != 1 || info.st_size > 4096
+        || !FileOps::readFile(path, &contents)) return error;
+    if (id == "system.formats") {
+        const auto lines = contents.split('\n');
+        if (lines.size() != 7 || !lines.last().isEmpty()
+            || lines.first() != "# How dates, times, numbers and units are written, set by omarchy-region-formats (Setup > Region > Formats).")
+            return error;
+        const auto locale = lines[1].mid(sizeof("export LC_TIME=") - 1);
+        if (!QRegularExpression("^[A-Za-z0-9_@.-]+$").match(QString::fromLatin1(locale)).hasMatch()) return error;
+        int index = 1;
+        for (const char *category : {"TIME", "NUMERIC", "MONETARY", "MEASUREMENT", "PAPER"})
+            if (lines[index++] != QByteArray("export LC_") + category + "=" + locale) return error;
+        return {};
+    }
+    const auto pattern = id == "power.charge_limit" ? "^[0-9]+$" : "^[a-z0-9_][a-z0-9._+-]*$";
+    return QRegularExpression(pattern).match(QString::fromLatin1(contents)).hasMatch() ? QString() : error;
+}
+
+// On 4.6 both default helpers do more than select a default. Use the same
+// storage/desktop IDs as the helpers and leave extension policy and MIME
+// reassignment to the explicit Omarchy setup workflows.
+static QString browserDesktop(const QString &value) {
+    static const QHash<QString, QString> desktops{
+        {"chromium", "chromium.desktop"}, {"chrome", "google-chrome.desktop"},
+        {"brave", "brave-browser.desktop"}, {"brave-origin", "brave-origin.desktop"},
+        {"edge", "microsoft-edge.desktop"}, {"firefox", "firefox.desktop"},
+        {"zen", "zen.desktop"}, {"ladybird", "org.ladybird.Ladybird.desktop"}
+    };
+    return desktops.value(value);
+}
+
+static bool choiceApplies(const QJsonObject &choice, const Capabilities &caps, const Env &env) {
+    if (choice.value("requiresBatteryService").toBool() && (!caps.has("shell") || !caps.has("batteryservice"))) return false;
+    if (!choice.contains("omarchySeries") && !choice.contains("edition")) return true;
+    const bool modern = Compat::isOmarchy46(caps.versions().value("omarchy").toString());
+    if (choice.value("omarchySeries") == "4.6" && !modern) return false;
+    return !modern || !choice.contains("edition") || choice.value("edition").toString() == env.edition();
+}
+
+// The gesture flag is consumed *before* the normal Control Lua module
+// loads. Only insert/remove our own line immediately above the stock import.
+// We never evaluate Lua and never remove a user's own assignment.
+struct GestureConfig {
+    QByteArray original;
+    QByteArray inherited;
+    static constexpr auto anchor = "require(\"default.hypr.omarchy\")";
+    static constexpr auto disabled = "omarchy_default_gestures = false -- omarchy-control\n";
+
+    ReadResult inspect(const Env &env) {
+        const QString path = env.configHome + "/hypr/hyprland.lua";
+        const QFileInfo file(path);
+        ReadResult result;
+        result.source = path;
+        result.status = "unavailable";
+        result.reason = QCoreApplication::translate("SettingsEngine", "The gesture setting needs Omarchy’s stock import. Review hyprland.lua under Advanced.");
+        if (!file.isFile() || file.isSymLink() || file.size() > 1024 * 1024
+            || !FileOps::readFile(path, &original) || original.contains('\0') || original.count(anchor) != 1)
+            return result;
+        const auto pos = original.indexOf(anchor);
+        if (pos > 0 && original[pos - 1] != '\n') return result;
+        const bool managed = original.left(pos).endsWith(disabled);
+        inherited = original;
+        if (managed) inherited.remove(pos - qstrlen(disabled), qstrlen(disabled));
+        bool loaded = false;
+        for (const auto &raw : inherited.split('\n')) {
+            const auto line = raw.trimmed();
+            if (line.isEmpty() || line.startsWith("--")) {
+                if (!loaded && line.startsWith("--[")) return result;
+                continue;
+            }
+            if (line == anchor) {
+                loaded = true;
+                continue;
+            }
+            if (line.contains("omarchy_default_gestures")) {
+                result.status = "custom";
+                result.reason = QCoreApplication::translate("SettingsEngine", "Your hyprland.lua controls the default gestures.");
+                if (!loaded && !managed && (line == "omarchy_default_gestures = false" || line == "omarchy_default_gestures = true"))
+                    result.value = line.endsWith("false") ? "false" : "true";
+                return result;
+            }
+            if (!loaded && !line.startsWith("dofile(") && !line.startsWith("omarchy_default_bindings = ")
+                && !line.startsWith("omarchy_preinstalled_bindings = ")) return result;
+        }
+        if (!loaded) return result;
+        result.status = "ok";
+        result.reason.clear();
+        result.value = managed ? "false" : "true";
+        result.isOverride = managed;
+        return result;
+    }
+
+    QByteArray render(bool enabled) const {
+        auto result = inherited;
+        if (!enabled) result.insert(inherited.indexOf(anchor), disabled);
+        return result;
+    }
+};
 
 // Some upstream preferences are empty marker files. Refuse redirected or
 // non-marker content before invoking a helper that can touch or remove one.
@@ -321,6 +446,37 @@ void SettingsEngine::readFiles(const CatalogEntry &entry, ReadCallback callback)
     callback(result);
 }
 
+// "bar get" exits 1 when the clock inherits an option. Confirm that the
+// option really is absent in the same file the helper reads. A malformed
+// layout, a missing widget or an explicit value must not mask a failed read.
+static QString inheritedClockFormat(const Env &env, const QString &id) {
+    const QString local = env.configHome + "/omarchy/shell.json";
+    const QString path = QFileInfo(local).size() > 0 ? local : env.omarchyPath + "/config/omarchy/shell.json";
+    QByteArray contents;
+    if (!FileOps::readFile(path, &contents))
+        return {};
+    const auto layout = QJsonDocument::fromJson(contents).object().value("bar").toObject().value("layout").toObject();
+    const bool vertical = id == "desktop.clock.vertical";
+    const QString key = vertical ? "verticalFormat" : "format";
+    int clocks = 0;
+    for (auto it = layout.begin(); it != layout.end(); ++it) {
+        if (!it.value().isArray())
+            return {};
+        for (const auto &row : it.value().toArray()) {
+            const auto widget = row.toObject();
+            if (row.toString() != "omarchy.clock" && widget.value("id").toString() != "omarchy.clock")
+                continue;
+            if (widget.contains(key))
+                return {};
+            ++clocks;
+        }
+    }
+    if (clocks != 1)
+        return {};
+    // Defaults from the stock clock's BarWidget.qml on 4.5 and 4.6.
+    return vertical ? QStringLiteral("HH\n—\nmm") : QStringLiteral("dddd HH:mm");
+}
+
 void SettingsEngine::read(const QString &id, ReadCallback callback) {
     const CatalogEntry *entry = m_catalog->find(id);
     if (!entry || entry->read.isEmpty()) {
@@ -378,6 +534,10 @@ void SettingsEngine::read(const QString &id, ReadCallback callback) {
         return;
     }
     const QString kind = entry->read.value("kind").toString();
+    if (kind == "gestures") {
+        callback(GestureConfig().inspect(m_runner->env()));
+        return;
+    }
     if (kind == QLatin1String("automatic-timezone")) {
         readAutomaticTimezone(std::move(callback));
         return;
@@ -454,10 +614,57 @@ void SettingsEngine::read(const QString &id, ReadCallback callback) {
         CommandOptions options;
         options.timeoutMs = entry->read.value("timeout").toInt(8000);
         const QJsonObject spec = entry->read;
-        m_runner->run(expandArgv(argv), options, this, [callback, spec, argv, target, entry](const CommandResult &command) {
+        m_runner->run(expandArgv(argv), options, this, [this, callback, spec, argv, target, entry](const CommandResult &command) {
             ReadResult result;
             bool ok = false;
             const QString value = SettingsEngine::parseOutput(command, spec, &ok);
+            if (!ok && (entry->id == "desktop.clock.format" || entry->id == "desktop.clock.vertical")
+                && command.failure == CommandResult::None && command.exitCode == 1 && !command.truncated
+                && command.out.isEmpty() && command.err.isEmpty()
+                && Compat::supportsOmarchy(m_capabilities->versions().value("omarchy").toString())) {
+                result.value = inheritedClockFormat(m_runner->env(), entry->id);
+                if (!result.value.isEmpty()) {
+                    result.status = "ok";
+                    result.source = tr("Omarchy default");
+                    callback(result);
+                    return;
+                }
+            }
+            if (entry->id == "power.charge_limit") {
+                if (ok && !command.truncated && value == "unsupported") {
+                    // The helper also says unsupported when UPower was unreachable.
+                    m_runner->run({"busctl", "--no-pager", "tree", "--list", "org.freedesktop.UPower"},
+                                  CommandOptions{3000}, this, [callback](const CommandResult &bus) {
+                        ReadResult state;
+                        if (bus.ok() && !bus.truncated && bus.out.contains("/org/freedesktop/UPower/devices/battery_")) {
+                            state.status = "unavailable";
+                            state.reason = tr("Omarchy reported no battery with charge limit support.");
+                        } else {
+                            state.reason = tr("UPower could not confirm the available batteries.");
+                        }
+                        callback(state);
+                    });
+                    return;
+                } else if (ok && !command.truncated && value == "mixed") {
+                    result.status = "custom";
+                    result.reason = tr("The batteries use different limits. Review each battery before changing them together.");
+                } else if (ok && !command.truncated && (value == "on" || value == "off" || value == "once")) {
+                    result.status = "ok";
+                    result.value = value;
+                } else {
+                    result.reason = tr("The battery charge limit could not be confirmed.");
+                }
+                callback(result);
+                return;
+            }
+            if (entry->id == "system.formats" || entry->id == "appearance.omarchy_icons") {
+                if (!ok || command.truncated || !QRegularExpression(entry->pattern).match(value).hasMatch()) {
+                    result.reason = tr("The current selection could not be confirmed.");
+                    callback(result);
+                    return;
+                }
+                result.isOverride = value != "default";
+            }
             if (ok && entry->id.startsWith(QLatin1String("desktop.dock."))) {
                 // Both generations use fixed vocabularies. A partial response or
                 // new mode must never become the baseline for a change or undo.
@@ -497,6 +704,8 @@ void SettingsEngine::readChoices(const QString &id, ChoicesCallback callback) {
     QVariantList choices;
     for (const auto &value : entry->choices) {
         const auto o = value.toObject();
+        if (!choiceApplies(o, *m_capabilities, m_runner->env()))
+            continue;
         // A default-app setter installs whatever is missing, so a missing app is
         // not a choice here; installing stays a separate, explicit action.
         if (o.contains("requiresCommand") && !m_capabilities->hasCommand(o.value("requiresCommand").toString()))
@@ -534,11 +743,22 @@ void SettingsEngine::readChoices(const QString &id, ChoicesCallback callback) {
         for (const auto &part : entry->choicesFrom.value("argv").toArray())
             argv << part.toString();
         const QJsonObject labels = entry->choicesFrom.value("labels").toObject();
-        m_runner->run(argv, CommandOptions{5000}, this, [callback, choices, labels](const CommandResult &result) mutable {
-            if (result.ok()) {
+        const bool region = entry->choicesFrom.value("format") == "region";
+        const QString pattern = entry->pattern;
+        m_runner->run(argv, CommandOptions{5000}, this, [callback, choices, labels, region, pattern](const CommandResult &result) mutable {
+            if (result.ok() && !result.truncated) {
+                const QRegularExpression allowed(pattern);
                 for (const auto &line : QString::fromUtf8(result.out).split('\n', Qt::SkipEmptyParts)) {
-                    const QString value = line.trimmed();
-                    choices << QVariantMap{{"value", value}, {"label", labels.value(value).toString(value)}};
+                    const auto fields = line.split('\t');
+                    const QString value = region ? fields.first() : line.trimmed();
+                    if (!pattern.isEmpty() && !allowed.match(value).hasMatch()) continue;
+                    QString label = labels.value(value).toString(value);
+                    if (region) {
+                        if (fields.size() != 3 || fields[1].trimmed().isEmpty() || value == "default" || value == "list") continue;
+                        label = fields[1];
+                        if (!fields[2].isEmpty()) label += " · " + fields[2];
+                    }
+                    choices << QVariantMap{{"value", value}, {"label", label}};
                 }
             }
             callback(choices);
@@ -610,7 +830,9 @@ ChangePlan SettingsEngine::plan(const QString &id, const QString &rawValue, cons
         }
     }
 
-    const QString guardError = emptyFlagError(m_runner->env(), *entry);
+    const bool modern = Compat::isOmarchy46(m_capabilities->versions().value("omarchy").toString());
+    const QString guardError = emptyFlagError(m_runner->env(), *entry)
+        + (id != "apps.default.editor" || modern ? ownedPreferenceError(m_runner->env(), id) : QString());
     if (!guardError.isEmpty()) {
         plan.errorCode = "ownership_conflict";
         plan.error = guardError;
@@ -658,6 +880,13 @@ ChangePlan SettingsEngine::plan(const QString &id, const QString &rawValue, cons
             const auto object = choice.toObject();
             if (object.value("value").toString() != value)
                 continue;
+            if (!choiceApplies(object, *m_capabilities, m_runner->env())) {
+                plan.errorCode = "choice_unavailable";
+                plan.error = object.value("requiresBatteryService").toBool()
+                    ? tr("A one-time top-up needs the Omarchy shell and its battery service.")
+                    : tr("This choice is unavailable in this Omarchy version or edition.");
+                return plan;
+            }
             // A default-app setter opens an installer when the app is missing, so it
             // is refused here for the CLI and for an undo, not just hidden in the list.
             if (object.contains("requiresCommand") && !m_capabilities->hasCommand(object.value("requiresCommand").toString())) {
@@ -705,6 +934,14 @@ ChangePlan SettingsEngine::plan(const QString &id, const QString &rawValue, cons
     }
 
     plan.normalized = value;
+    if (id == "input.gestures") {
+        const auto state = GestureConfig().inspect(m_runner->env());
+        if (state.status != "ok") {
+            plan.errorCode = "ownership_conflict";
+            plan.error = state.reason;
+            return plan;
+        }
+    }
     plan.effects = entry->effects;
     plan.recovery = entry->recovery;
     plan.restart = entry->restart;
@@ -720,8 +957,19 @@ ChangePlan SettingsEngine::plan(const QString &id, const QString &rawValue, cons
     else if (entry->confirmWhen.contains(value))
         plan.confirmText = entry->confirmWhen.value(value).toString();
 
+    if (modern && id == "apps.default.browser") {
+        if (browserDesktop(value).isEmpty()) {
+            plan.error = tr("Choose a supported browser.");
+            return plan;
+        }
+        plan.effects << tr("Changes the XDG browser without installing extensions.");
+    }
+    if (modern && id == "apps.default.editor") {
+        plan.files << m_runner->env().stateHome + "/omarchy/defaults/editor";
+        plan.effects << tr("Changes the Omarchy editor and leaves existing file associations alone.");
+    }
     if (id == QLatin1String("displays.scale")) {
-        if (DisplayPreview::physicalStore(m_runner->env())) {
+        if (modern || DisplayPreview::physicalStore(m_runner->env())) {
             plan.errorCode = "configuration_conflict";
             plan.error = tr("Preview scale changes under Arrangement so the whole layout can be restored.");
             return plan;
@@ -999,7 +1247,32 @@ void SettingsEngine::applyCommand(const CatalogEntry &entry, const QJsonObject &
     CommandOptions options;
     options.timeoutMs = write.value("timeout").toInt(15000);
     options.mutation = true;
-    const QStringList command = substitute(argv, mappedValue, &entry, target);
+    QStringList command = substitute(argv, mappedValue, &entry, target);
+    const bool modern = Compat::isOmarchy46(m_capabilities->versions().value("omarchy").toString());
+    if (entry.id == "apps.default.editor" || entry.id == "apps.default.browser") {
+        const bool browser = entry.id == "apps.default.browser";
+        const QString helper = browser ? "omarchy-default-browser" : "omarchy-default-editor";
+        // Never send a value to the compound 4.6 helper, even if a version
+        // probe failed or the package changed since the previous scan.
+        if (modern || (m_compat && m_compat->matches46(helper))) {
+            if (browser) {
+                const QString desktop = browserDesktop(value);
+                if (desktop.isEmpty()) {
+                    done(false, tr("Choose a supported browser."));
+                    return;
+                }
+                command = {"env", "-u", "BROWSER", "XDG_CURRENT_DESKTOP=", "xdg-settings", "set", "default-web-browser", desktop};
+            } else {
+                const auto &env = m_runner->env();
+                QString error = ownedPreferenceError(env, entry.id);
+                const QString editor = value == "zed" ? "zeditor" : value == "sublime_text" ? "subl" : value;
+                const bool ok = error.isEmpty() && FileOps::atomicWrite(env.stateHome + "/omarchy/defaults/editor",
+                                                                      editor.toUtf8() + '\n', &error);
+                done(ok, error);
+                return;
+            }
+        }
+    }
     const QJsonArray after = write.value("after").toArray();
     const QString label = entry.label;
     m_runner->run(command, options, this, [this, done, after, command](const CommandResult &result) {
@@ -1163,13 +1436,19 @@ void SettingsEngine::apply(const QString &id, const QString &value, ApplyCallbac
         read(id, [this, id, entry, plan, callback, kind, runId](const ReadResult &current) {
             const bool known = current.status == QLatin1String("ok") || current.status == QLatin1String("custom");
             const QString writeKind = entry->write.value("kind").toString();
-            if (id.startsWith(QLatin1String("desktop.dock.")) && current.status != QLatin1String("ok")) {
+            const bool guarded = (id == "apps.default.editor" && Compat::isOmarchy46(m_capabilities->versions().value("omarchy").toString()))
+                || id == "power.charge_limit" || id == "system.formats" || id == "appearance.omarchy_icons";
+            if ((id.startsWith(QLatin1String("desktop.dock.")) || guarded) && current.status != QLatin1String("ok")) {
                 Transaction failed;
                 failed.settingId = id;
                 failed.label = entry->label;
                 failed.phase = "failed";
                 failed.message = current.reason;
                 callback(failed);
+                return;
+            }
+            if (writeKind == "gestures") {
+                submitGestures(*entry, current, plan.normalized, kind, callback, runId);
                 return;
             }
             if (writeKind == QLatin1String("automatic-timezone")) {
@@ -1205,6 +1484,16 @@ void SettingsEngine::apply(const QString &id, const QString &value, ApplyCallbac
             request.runId = runId;
             for (const auto &file : plan.files)
                 request.files << file;
+            if (guarded) {
+                request.preflight = [this, id, current](auto done) {
+                    read(id, [this, id, current, done](const ReadResult &now) {
+                        QString error = ownedPreferenceError(m_runner->env(), id);
+                        if (error.isEmpty() && (now.status != "ok" || now.value != current.value))
+                            error = tr("The setting changed. Refresh it before applying this choice.");
+                        done(error.isEmpty(), error);
+                    });
+                };
+            }
             if (entry->write.value("guard") == QLatin1String("empty-flag")) {
                 const QString path = m_runner->env().expand(entry->read.value("file").toString());
                 const bool existed = (current.value == "true") != entry->read.value("invert").toBool();
@@ -1229,7 +1518,8 @@ void SettingsEngine::apply(const QString &id, const QString &value, ApplyCallbac
                 applyCommand(*e, write, value, before, Catalog::targetOf(id), [this, id, e, value, before, done](bool ok, const QString &error) {
                     // A dock setter can save the value and then fail to sync
                     // Hyprland. Let the coordinator roll back that partial write.
-                    if (ok || valuesMatch(*e, before, value) || id.startsWith(QLatin1String("desktop.dock."))) {
+                    if (ok || valuesMatch(*e, before, value) || id.startsWith(QLatin1String("desktop.dock."))
+                        || id == "power.charge_limit" || id == "appearance.omarchy_icons" || id == "system.formats") {
                         done(ok, error);
                         return;
                     }
@@ -1247,6 +1537,11 @@ void SettingsEngine::apply(const QString &id, const QString &value, ApplyCallbac
                     // Look first: the failed attempt may not have changed anything, and
                     // a toggle-only command would then flip it the wrong way.
                     read(id, [this, id, e, write, before, done](const ReadResult &now) {
+                        const QString conflict = ownedPreferenceError(m_runner->env(), id);
+                        if (!conflict.isEmpty()) {
+                            done(false, conflict);
+                            return;
+                        }
                         if (now.status == QLatin1String("ok") && valuesMatch(*e, now.value, before)) {
                             done(true, {});
                             return;
@@ -1422,6 +1717,62 @@ void SettingsEngine::reloadHyprland(ChangeCoordinator::Done done, const QStringL
     });
 }
 
+void SettingsEngine::submitGestures(const CatalogEntry &entry, const ReadResult &before, const QString &value,
+                                    const QString &kind, ApplyCallback callback, const QString &runId) {
+    GestureConfig config;
+    const auto state = config.inspect(m_runner->env());
+    if (state.status != "ok" || state.value != before.value) {
+        Transaction failed;
+        failed.settingId = entry.id;
+        failed.label = entry.label;
+        failed.phase = "failed";
+        failed.message = tr("The gestures configuration changed. Refresh it before continuing.");
+        callback(failed);
+        return;
+    }
+    const auto path = state.source;
+    const auto contents = config.render(value == "true");
+    ChangeCoordinator::Request request;
+    request.settingId = entry.id;
+    request.label = entry.label;
+    request.kind = kind;
+    request.before = before.value;
+    request.after = value;
+    request.recovery = entry.recovery;
+    request.runId = runId;
+    request.files << path;
+    request.expectedFingerprints.insert(path, FileOps::fingerprintBytes(config.original));
+    request.writtenFingerprints = [path, contents] {
+        return QHash<QString, QString>{{path, FileOps::fingerprintBytes(contents)}};
+    };
+    const auto clean = [this](ChangeCoordinator::Done done) {
+        m_runner->run(m_runner->env().hyprctl({"-j", "configerrors"}), CommandOptions{3000}, this, [done](const CommandResult &errors) {
+            const auto output = QJsonDocument::fromJson(errors.out);
+            bool ok = errors.ok() && !errors.truncated && output.isArray();
+            for (const auto &error : output.array())
+                ok &= error.isString() && error.toString().trimmed().isEmpty();
+            done(ok, ok ? QString() : tr("A clean Hyprland configuration could not be confirmed."));
+        });
+    };
+    request.preflight = clean;
+    request.apply = [this, path, contents](ChangeCoordinator::Done done) {
+        QString error;
+        if (QFileInfo(path).isSymLink() || !FileOps::atomicWrite(path, contents, &error)) {
+            done(false, error);
+            return;
+        }
+        reloadHyprland(done, {}, true);
+    };
+    request.verify = [clean, path, contents](ChangeCoordinator::Done done) {
+        if (FileOps::fingerprint(path) != FileOps::fingerprintBytes(contents))
+            done(false, tr("The gestures configuration changed during reload."));
+        else
+            clean(done);
+    };
+    request.rollback = [this](ChangeCoordinator::Done done) { reloadHyprland(done, {}, false); };
+    m_coordinator->submit(std::move(request), std::move(callback));
+}
+
 void SettingsEngine::submitHypr(const CatalogEntry &entry, const QString &value, const QString &before, bool beforeWasDefault, bool remove,
                                 const QString &kind, ApplyCallback callback, const QString &runId) {
     const QList<HyprEdit> edits = hyprEdits(entry, value, remove);
@@ -1534,6 +1885,10 @@ void SettingsEngine::reset(const QString &id, ApplyCallback callback, const QStr
         return;
     }
     const QString writeKind = entry->write.value("kind").toString();
+    if (id == "system.formats") {
+        apply(id, "default", std::move(callback), "reset", runId);
+        return;
+    }
     if (writeKind == QLatin1String("icons")) {
         apply(id, QString::fromLatin1(IconThemeProvider::FollowTheme), std::move(callback), QStringLiteral("reset"), runId);
         return;

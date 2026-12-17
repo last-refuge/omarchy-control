@@ -7,11 +7,14 @@
 # environment, and it writes to the real database. The real value is checked before and
 # after, and this fails loudly if it moved.
 #
-# Usage: tools/icons-check.sh [path to omarchy-control]
+# Usage: [OMARCHY_BIN=/path/to/omarchy/bin] tools/icons-check.sh [path to omarchy-control]
 set -u
 HERE="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
 BIN="${1:-$HERE/../build/omarchy-control}"
-OMARCHY_BIN="${OMARCHY_BIN:-/usr/bin}"
+if [[ -z ${OMARCHY_BIN:-} ]]; then
+  helper=$(type -P omarchy-theme-set-gnome) || { echo "needs omarchy-theme-set-gnome"; exit 2; }
+  OMARCHY_BIN=$(dirname "$helper")
+fi
 for tool in gsettings "$OMARCHY_BIN/omarchy-hook" "$OMARCHY_BIN/omarchy-theme-set-gnome"; do
   command -v "$tool" >/dev/null || { echo "needs $tool"; exit 2; }
 done
@@ -45,7 +48,30 @@ pack() {
   printf '[Icon Theme]\nName=%s\nDirectories=scalable/apps\n[scalable/apps]\nSize=48\nMinSize=8\nMaxSize=512\nType=Scalable\n' "$1" >"$ROOT/share/icons/$1/index.theme"
   printf '<svg xmlns="http://www.w3.org/2000/svg"/>' >"$ROOT/share/icons/$1/scalable/apps/folder.svg"
 }
-pack Yaru-blue; pack ThemeOne; pack ThemeTwo; pack Chosen
+pack Yaru-blue; pack Adwaita; pack ThemeOne; pack ThemeTwo; pack Chosen
+# The reviewed 4.6 GNOME helper always selects Adwaita. 4.5 reads
+# icons.theme and falls back to Yaru-blue when that file is absent.
+helper_hash=$(sha256sum "$OMARCHY_BIN/omarchy-theme-set-gnome" | cut -d' ' -f1)
+policy=$(python3 - "$HERE/../src/data/compat.json" "$helper_hash" <<'PYTHON'
+import json, sys
+with open(sys.argv[1]) as f:
+    pins = json.load(f)
+helper = "omarchy-theme-set-gnome"
+if sys.argv[2] in pins["reviewed46"][helper]:
+    print("4.6")
+elif sys.argv[2] == pins["commands"][helper]:
+    print("4.5")
+else:
+    sys.exit("Unreviewed omarchy-theme-set-gnome helper")
+PYTHON
+) || exit 2
+if [ "$policy" = "4.6" ]; then
+  expected_theme=Adwaita
+  fallback=Adwaita
+else
+  expected_theme=ThemeOne
+  fallback=Yaru-blue
+fi
 now() { gsettings get org.gnome.desktop.interface icon-theme | tr -d "'"; }
 # What a theme change does, in order, using Omarchy's own two scripts.
 #
@@ -72,11 +98,11 @@ switch_theme() {
 }
 
 switch_theme ThemeOne
-same "with no choice made, Omarchy's value stands" ThemeOne "$(now)"
-"$BIN" get appearance.icons >/dev/null
-same "reading changes nothing" ThemeOne "$(now)"
+same "with no choice made, Omarchy's value stands" "$expected_theme" "$(now)"
+"$BIN" get appearance.icons >/dev/null || exit 1
+same "reading changes nothing" "$expected_theme" "$(now)"
 
-TX="$("$BIN" apply appearance.icons Chosen --json | python3 -c 'import json,sys; print(json.load(sys.stdin)["id"])')"
+"$BIN" apply appearance.icons Chosen >/dev/null || exit 1
 same "choosing a pack applies it" Chosen "$(now)"
 HOOK="$HOME/.config/omarchy/hooks/theme-set.d/90-omarchy-control-icons"
 [ -f "$HOOK" ] && pass "the hook is in place" || fail "the hook is in place" present missing
@@ -88,25 +114,25 @@ for i in 1 2 3 4 5 6; do switch_theme "ThemeOne" & switch_theme "ThemeTwo" & don
 wait
 same "and survives rapid overlapping switches" Chosen "$(now)"
 
-"$BIN" apply appearance.icons follow-theme >/dev/null
+"$BIN" apply appearance.icons follow-theme >/dev/null || exit 1
 switch_theme ThemeOne
-same "following keeps up with the theme" ThemeOne "$(now)"
+same "following keeps up with the theme" "$expected_theme" "$(now)"
 
-"$BIN" apply appearance.icons Chosen >/dev/null
-"$BIN" reset appearance.icons >/dev/null
-same "returning to following uses the current theme's pack" ThemeOne "$(now)"
+"$BIN" apply appearance.icons Chosen >/dev/null || exit 1
+"$BIN" reset appearance.icons >/dev/null || exit 1
+same "returning to following uses the current theme's pack" "$expected_theme" "$(now)"
 
 rm -f "$THEME/icons.theme"
 "$OMARCHY_BIN/omarchy-theme-set-gnome" 2>/dev/null
-same "a theme with no pack gets Omarchy's fallback" Yaru-blue "$(now)"
+same "a theme with no pack gets Omarchy's fallback" "$fallback" "$(now)"
 same "and the app agrees on what that fallback is" "follow-theme" "$("$BIN" get appearance.icons --json | python3 -c 'import json,sys; print(json.load(sys.stdin)["value"])')"
 
-"$BIN" icons remove-integration >/dev/null
+"$BIN" icons remove-integration >/dev/null || exit 1
 printf 'ThemeTwo\n' >"$THEME/icons.theme"
-"$BIN" apply appearance.icons Chosen >/dev/null
+"$BIN" apply appearance.icons Chosen >/dev/null || exit 1
 TX2="$("$BIN" history --json | python3 -c 'import json,sys; rows=json.load(sys.stdin); rows=rows if isinstance(rows,list) else rows.get("history",rows); print(rows[0]["id"])')"
-"$BIN" undo "$TX2" >/dev/null
-same "undo goes back to the value before" Yaru-blue "$(now)"
+"$BIN" undo "$TX2" >/dev/null || exit 1
+same "undo goes back to the value before" "$fallback" "$(now)"
 [ ! -f "$HOOK" ] && pass "and removes the hook it added" || fail "and removes the hook it added" absent present
 
 if [ "$(env -u GSETTINGS_BACKEND HOME="${REAL_HOME:-$(getent passwd "$(id -u)" | cut -d: -f6)}" XDG_CONFIG_HOME= XDG_DATA_DIRS=/usr/share DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/$(id -u)/bus" /usr/bin/gsettings get org.gnome.desktop.interface icon-theme 2>/dev/null)" = "$REAL_BEFORE" ]; then

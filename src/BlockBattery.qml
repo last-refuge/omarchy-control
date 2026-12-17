@@ -8,6 +8,7 @@ ColumnLayout {
     readonly property var battery: backend.system.battery
     readonly property int chargePercent: battery.percent === undefined ? -1 : battery.percent
     readonly property bool chargeKnown: chargePercent >= 0 && chargePercent <= 100
+    readonly property var history: battery.history || []
     // Charge colors keep their meaning even when a theme maps its green to an accent.
     readonly property color chargeColor: chargePercent <= 20 ? "#e05252"
                                         : chargePercent <= 50 ? "#aa8200" : "#32945d"
@@ -24,7 +25,10 @@ ColumnLayout {
         interval: 30000
         repeat: true
         running: root.visible && win.active
-        onTriggered: backend.system.refresh()
+        onTriggered: {
+            backend.system.refresh()
+            backend.refresh("power.charge_limit")
+        }
     }
 
     PanelHeading {
@@ -122,13 +126,81 @@ ColumnLayout {
             }
             AppText {
                 id: cycles
-                visible: !!root.battery.cycles
+                visible: !!root.battery.cyclesKnown
                 Layout.fillWidth: batteryLayout.compact
                 Layout.columnSpan: batteryLayout.compact ? 2 : 1
                 secondary: true
                 text: qsTr("%n charge cycle(s)", "", root.battery.cycles || 0)
                 wrapMode: Text.Wrap
                 Layout.rightMargin: 4
+            }
+            AppText {
+                Layout.fillWidth: true
+                Layout.columnSpan: batteryLayout.columns
+                secondary: true
+                wrapMode: Text.Wrap
+                visible: text.length > 0
+                text: {
+                    var parts = []
+                    if (root.battery.healthPercent !== undefined)
+                        parts.push(qsTr("Health %1%").arg(root.battery.healthPercent))
+                    if (root.battery.fullWh !== undefined)
+                        parts.push(qsTr("Full capacity %1 Wh").arg(Number(root.battery.fullWh).toLocaleString(Qt.locale(), "f", 1)))
+                    if (root.battery.chargeLimitPercent !== undefined)
+                        parts.push(qsTr("Charge limit %1%").arg(root.battery.chargeLimitPercent))
+                    if (root.battery.lastSleepDrain !== undefined)
+                        parts.push(qsTr("Last sleep used %1% in %2 min").arg(root.battery.lastSleepDrain).arg(Math.round(root.battery.lastSleepSeconds / 60)))
+                    return parts.join("  ·  ")
+                }
+            }
+            AppText {
+                visible: root.history.length > 0 || root.battery.screenOnSeconds !== undefined
+                Layout.fillWidth: true
+                Layout.columnSpan: batteryLayout.columns
+                wrapMode: Text.Wrap
+                text: {
+                    var label = qsTr("Last 24 hours")
+                    if (root.battery.screenOnSeconds !== undefined) {
+                        var minutes = Math.round(root.battery.screenOnSeconds / 60)
+                        label += "  ·  " + qsTr("Screen on for %1 h %2 min across %n recorded hour(s)", "", root.battery.screenHoursRecorded)
+                            .arg(Math.floor(minutes / 60)).arg(minutes % 60)
+                    }
+                    return label
+                }
+            }
+            Row {
+                visible: root.history.length > 0
+                Layout.columnSpan: batteryLayout.columns
+                Layout.fillWidth: true
+                Layout.preferredHeight: theme.fontSize * 3
+                LayoutMirroring.enabled: false
+                spacing: 3
+                Repeater {
+                    model: root.history
+                    delegate: Item {
+                        required property var modelData
+                        readonly property bool known: modelData.level !== undefined
+                        width: Math.max(1, (parent.width - parent.spacing * 23) / 24)
+                        height: parent.height
+                        Accessible.role: Accessible.StaticText
+                        Accessible.name: Qt.formatTime(new Date(modelData.start * 1000), "hh:mm") + " · "
+                            + (known ? qsTr("%1%").arg(modelData.level) : qsTr("No reading"))
+                        Rectangle {
+                            anchors.bottom: parent.bottom
+                            width: parent.width
+                            height: parent.known ? Math.max(2, parent.height * parent.modelData.level / 100) : 1
+                            color: parent.known ? theme.accent : theme.hairline
+                        }
+                    }
+                }
+            }
+            AppText {
+                visible: root.history.length > 0
+                Layout.columnSpan: batteryLayout.columns
+                Layout.fillWidth: true
+                secondary: true
+                wrapMode: Text.Wrap
+                text: qsTr("Hourly charge, oldest to newest. Gaps indicate missing readings.")
             }
         }
     }

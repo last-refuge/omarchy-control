@@ -2,6 +2,14 @@
 
 December 13, 2026 · [Implementation plan](OMARCHY-4.6-PLAN.md) · [Control v0.7.0](https://github.com/last-refuge/omarchy-control/tree/v0.7.0/src/data)
 
+## December 16 reconciliation
+
+The [4.6.1 installed inventory](inventory-4.6.1.json) includes 483 commands and 415 actionable stock menu IDs. It retains only command names, routes, menu IDs and action/provider presence. Control routes 345 commands and all 415 menu IDs. The remaining 138 commands have [explicit exclusions](../src/data/coverage-exclusions.json), including the four agent development preview commands, the Hex recording shortcut and Control itself. The [ledger](coverage-ledger.json) distinguishes native features from stock handoffs. Tests check individual choices for Plain, Ladybird and AliDNS, and distinguish Omarchy artwork from desktop icon themes.
+
+The original missing-route lists below describe v0.7.0. Check the [support plan](OMARCHY-4.6-PLAN.md) for implementation status and the [live record](LIVE-CHECKS.md) for remaining hardware checks.
+
+## Original source comparison
+
 This is a static comparison of the [4.5.0](https://github.com/omacom/omarchy/tree/v4.5.0), [4.6.0](https://github.com/omacom/omarchy/tree/v4.6.0) and [4.6.1](https://github.com/omacom/omarchy/tree/v4.6.1) source archives. The counts come from source inspection. The source trees do not include every separately packaged command, installed plugin or local override. See the [v0.7.1 implementation status](OMARCHY-4.6-PLAN.md#v071-implementation-status) for subsequent tests.
 
 | Source tag | Files in bin | Visible routes | Unclassified routes | Menu rows | Unclassified rows | Changed pins out of 52 |
@@ -139,7 +147,7 @@ Other removed file names include `omarchy-boot-direct`, `omarchy-hw-dell-xps13-d
 
 ## Control v0.7.1 command review
 
-The counts above compare the original v0.7.0 catalog. Control v0.7.1 retains all 52 base hashes and recognizes 25 of the 28 changed entry points by exact SHA-256. The two 4.6 tags differ on `theme-set`, where 4.6.1 suppresses a Hyprland diagnostic. Both variants are recorded. Names below omit the `omarchy-` prefix.
+The counts above compare the original v0.7.0 catalog. Control v0.7.1 retains all 52 base hashes and recognizes 27 of the 28 changed entry points by exact SHA-256. The two 4.6 tags differ on `theme-set`, where 4.6.1 suppresses a Hyprland diagnostic. Both variants are recorded. Names below omit the `omarchy-` prefix.
 
 | Entry points | Reason for accepting the 4.6 versions |
 |---|---|
@@ -151,9 +159,8 @@ The counts above compare the original v0.7.0 catalog. Control v0.7.1 retains all
 | `toggle-touchpad`, `toggle-touchscreen` | The wrappers delegate to device-specific helpers and a shared input toggle. Check both before allowing the corresponding change. |
 | `dns`, `language`, `weather-location` | Existing DNS choices remain valid alongside AliDNS. Language delegates session and initial font setup. Weather accepts the existing coordinate form with stricter validation and optional country. |
 | `debug` | Even print mode publishes a second raw copy. Private export requires reviewed source and battery helper bytes, redirects the log, removes the shared copy step and strips the menu including its upload code. |
+| `default-browser`, `default-editor` | Use the reviewed helpers for detection. Control sets only the browser through XDG settings and writes only the editor preference. Full setup, including managed browser extensions and editor MIME associations, requires a separate guided action. |
 
-Three 4.6 hashes stay unapproved. `default-browser` can install managed extensions with elevated privileges. `default-editor` also changes MIME associations. `hyprland-monitor-scaling` can reposition adjacent outputs without checking physical persistence. Keep scaling in the protected display layout flow.
-
-The v0.7.1 Arch build ran `compat --json` with each tag's actual helper files on PATH, a simulated version response and no running compositor. The 4.5.0 result had no changed helpers. Both 4.6.0 and 4.6.1 reported exactly the three above. This exercises the packaged comparison logic without performing the writes.
+The `hyprland-monitor-scaling` hash stays unapproved. It can reposition adjacent outputs without checking physical persistence. Control routes 4.6 scaling through the whole-layout preview even after a manual compatibility acceptance. The live 4.6.1 check reports this one changed command.
 
 To verify [the recorded hashes](../src/data/compat.json), unpack the three source archives under `build/omarchy-audit/omarchy-<version>/bin` preserving LF bytes and run `python tools/gen-compat.py --sources build/omarchy-audit --check`. The [generator](../tools/gen-compat.py) lists delegated helpers separately so 4.5 commands do not require the newer scripts. This check verifies source identity. Live device behavior still needs a desktop smoke test.

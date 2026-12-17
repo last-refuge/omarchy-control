@@ -1,15 +1,16 @@
 # CLI and agent integration readiness
 
-The current source retains the CLI and skill integration shipped in 0.6.0. The Omarchy UI integration moves live styling to QML and keeps preview and contrast helpers in the UI-only group. The CLI contract is unchanged.
+The current source retains the CLI and skill integration shipped in 0.6.0. The Omarchy UI integration moves live styling to QML and keeps preview and contrast helpers in the UI-only group. The [unversioned features commands](FEATURES.md) and display migration extend the existing CLI.
 The helper audit added explicit background-introduction, Power widget percentage
 and per-program crash-mute operations, with the passing evidence below. Physical
 Omarchy desktop acceptance for the CLI and skill integration remains open.
 
 ## Supported contract
 
-The independent inventory accounts for 119 GUI methods in 92 groups: 60 API v1
-groups, 24 documented legacy CLI groups, eight UI-only groups and no native CLI
-gaps. The catalog has 93 typed entries and 427 workflow destinations. New/unclassified GUI
+The independent inventory accounts for 122 GUI methods in 95 groups.
+Of these, 61 use API v1, 26 have documented unversioned CLI commands and eight
+are UI-only. Every operation has a classification. The catalog has 99 typed
+entries and 537 workflow destinations. New/unclassified GUI
 methods, unknown catalog backends, duplicate IDs and stale operation mappings
 fail checks.
 
@@ -23,11 +24,11 @@ Launcher/icon maintenance, updates and most profile operations retain their
 existing unversioned interfaces; their descriptions state effects, recovery and
 output limits. See the [CLI contract](CLI-API.md).
 
-Catalog destinations have explicit scope: 30 native pages, 21 config editors,
-13 documentation links, 17 app/panel handoffs and 344 external workflows.
+The workflow catalog contains 33 native pages, 21 config editors,
+13 documentation links, 21 app/panel handoffs and 449 external workflows.
 `launch <id>` opens the catalog's static invocation. It does not accept arbitrary
 upstream helper parameters or establish that a helper completed its changes.
-Eleven script destinations advertise native alternatives; 333 retain explicit
+Eleven script destinations advertise native alternatives. Another 438 retain explicit
 content, productivity, lifecycle, administration or interaction boundaries. Some
 upstream helpers accept parameters; their static launch is not a native
 read/plan/change/readback adapter. Pairing, secrets and administration that needs
@@ -36,11 +37,21 @@ file bypass.
 
 ## Verified evidence
 
-Current 0.6.0 evidence and checksummed packages are under
+The [current checks](LIVE-CHECKS.md) cover the 0.7.1 development build.
+The December 16, 2026 Arch x86_64 rehearsal ran agent discovery in disposable homes
+using Codex 0.178.0, Pi 1.10.0 and Claude Code 2.1.348. Both skill names appeared
+in all six Codex cases, all five Pi cases and four Claude cases. The generic
+`~/.agents/skills` directory alone remained invisible to Claude. Its own skill
+directory worked. This exercise included opt-out, opt-in, conflict handling and
+removal. The harnesses received no model prompts.
+
+### 0.6.0 baseline
+
+Historical 0.6.0 evidence and checksummed packages are under
 `build/cli-release-0.6.0/`. Earlier helper, systemd and harness artifacts remain
 under `build/cli-workflows/` and `build/cli-completion/`. These are generated local
 artifacts, not committed test results. Published 0.5.0 predates this integration.
-The current source snapshot is recorded in
+The 0.6.0 source snapshot is recorded in
 `build/cli-release-0.6.0/verification.json`.
 
 | Check | Result | Practical scope |
@@ -107,9 +118,10 @@ claim. Registration cannot refresh instructions already cached in a conversation
 
 ## Remaining acceptance gates
 
-- Run the new integration on a disposable Omarchy 4.5 / Hyprland 0.56 desktop:
-  install as a logged-in user, start a fresh supported harness, update/relink
-  upstream skills, and verify removal/reinstall with actual session environment.
+- Test a logged-in user on clean Omarchy 4.6.1 and after upgrading from 4.5.
+  Install Control, start a fresh supported harness, update and relink upstream
+  skills, and verify removal and reinstallation. Keep 4.5 compatibility
+  checks on a separate 4.5 desktop.
 - Verify display recovery and usability on physical outputs, including timeout,
   originating-process death and the human-confirmed Keep path. Fixtures establish
   reported-state recovery, not a usable picture, hotplug behavior or driver health.
@@ -121,7 +133,7 @@ claim. Registration cannot refresh instructions already cached in a conversation
   [its checklist](MY-OMARCHY.md), and expand account-dependent model tasks if those
   harnesses are to be advertised beyond metadata discovery.
 
-The attempted software-only desktop here reached Weston but could not start
+The earlier Arch ARM desktop check reached Weston but could not start
 Hyprland: its client requested `wl_compositor` version 6 while that parent accepted
 at most 5. Logs are in `archarm/desktop-probe*.log`. This does not close the desktop
 gate. Deferred cleanup also depends on its retained runtime's Python/Qt libraries;

@@ -939,7 +939,7 @@
       {
         "name": "token",
         "type": "string",
-        "source": "data.receipt.token returned by display layout or display preview status"
+        "source": "data.receipt.token returned by display layout, display migrate or display preview status"
       }
     ],
     "discovery": [
@@ -3082,5 +3082,108 @@
     "recovery": "no-undo",
     "verificationScope": "owned-crash-notification-marker-only; watcher behavior unverified",
     "reason": "Explicit idempotent per-program preference writer with empty-marker path guards, coordinator preflight and readback. Custom, redirected or shared paths are refused. Unconfirmed external writes retain backups without automatic rollback. This controls notification muting, not crash capture."
+  },
+  {
+    "id": "features.inspect",
+    "guiMethods": [
+      "FeatureProvider.refresh"
+    ],
+    "classification": "legacy-cli",
+    "invocations": [
+      [
+        "features",
+        "models"
+      ],
+      [
+        "features",
+        "accounts"
+      ],
+      [
+        "features",
+        "camera"
+      ],
+      [
+        "features",
+        "mv7plus"
+      ],
+      [
+        "features",
+        "rollcall"
+      ]
+    ],
+    "reason": "Explicit refresh and guarded writes use the shared feature provider. Rollcall is read-only.",
+    "apiVersions": [],
+    "mutation": false
+  },
+  {
+    "id": "features.change",
+    "guiMethods": [
+      "FeatureProvider.change"
+    ],
+    "classification": "legacy-cli",
+    "invocations": [
+      [
+        "features",
+        "models",
+        "set",
+        "<key>",
+        "<value>"
+      ],
+      [
+        "features",
+        "accounts",
+        "set",
+        "<key>",
+        "<value>"
+      ],
+      [
+        "features",
+        "camera",
+        "set",
+        "<key>",
+        "<value>"
+      ],
+      [
+        "features",
+        "mv7plus",
+        "set",
+        "<key>",
+        "<value>"
+      ]
+    ],
+    "reason": "Explicit refresh and guarded writes use the shared feature provider. Rollcall is read-only.",
+    "apiVersions": [],
+    "mutation": true
+  },
+  {
+    "id": "display.migrate",
+    "guiMethods": [
+      "DisplayProvider.previewMigration"
+    ],
+    "classification": "api-cli",
+    "invocations": [
+      [
+        "display",
+        "migrate"
+      ]
+    ],
+    "reason": "Explicitly preview migration of matching connector rules to Omarchy 4.6 physical monitor settings. Keep is a separate user-confirmed action.",
+    "apiVersions": [
+      1
+    ],
+    "mutation": true,
+    "options": [
+      "--dry-run",
+      "--yes"
+    ],
+    "parameters": [],
+    "recovery": "detached-watchdog-and-explicit-token-revert",
+    "verificationScope": "reported-output-geometry-and-physical-monitor-settings",
+    "confirmation": "Use --yes to start the timed preview. Only use display preview keep <token> --yes after the person confirms both usability and migration of the backed-up connector rules.",
+    "limitations": [
+      "Requires eligible legacy rules and an unambiguous running extended layout.",
+      "Requires the recovery check for the running Hyprland version.",
+      "No automatic undo after Keep."
+    ]
   }
 ]

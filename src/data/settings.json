@@ -191,7 +191,7 @@
   "type": "choice",
   "domain": "C01",
   "integration": "native",
-  "description": "Icons for apps, folders, and files, in apps and in Omarchy's launcher and dock.",
+  "description": "Desktop icon theme for apps, folders and files. Launcher integration and individual app overrides can take precedence over Omarchy’s recolored icons.",
   "keywords": [
    "icon theme",
    "icon set",
@@ -206,8 +206,7 @@
   "sources": [
    "gsettings get org.gnome.desktop.interface icon-theme",
    "gsettings set org.gnome.desktop.interface icon-theme",
-   "omarchy-theme-set-gnome",
-   "appearance.icons"
+   "omarchy-theme-set-gnome"
   ],
   "read": {
    "kind": "icons"
@@ -239,6 +238,66 @@
    "portability": "later",
    "category": "appearance",
    "reason": "Icon packs are folders or packages, so they are restored with assets in a later version."
+  }
+ },
+ {
+  "id": "appearance.omarchy_icons",
+  "omarchySeries": "4.6",
+  "page": "appearance",
+  "section": "Icons",
+  "label": "Omarchy icon set",
+  "type": "choice",
+  "domain": "C01",
+  "integration": "native",
+  "description": "Recolor supported app icons with the current theme. Original uses each app’s own icon. Your desktop icon pack and app overrides stay in place.",
+  "keywords": [
+   "Papercraft",
+   "Original",
+   "recolor",
+   "app icons"
+  ],
+  "sources": [
+   "appearance.icons",
+   "omarchy icons current",
+   "omarchy icons set",
+   "omarchy icons list"
+  ],
+  "read": {
+   "kind": "cmd",
+   "argv": [
+    "omarchy-icons-current"
+   ]
+  },
+  "write": {
+   "kind": "cmd",
+   "argv": [
+    "omarchy-icons-set",
+    "{value}"
+   ],
+   "timeout": 30000
+  },
+  "choicesFrom": {
+   "kind": "cmd",
+   "argv": [
+    "omarchy-icons-list"
+   ]
+  },
+  "pattern": "^[A-Za-z0-9_][A-Za-z0-9 ._+-]*$",
+  "requiresCommands": [
+   "omarchy-icons-current",
+   "omarchy-icons-set",
+   "omarchy-icons-list",
+   "omarchy-theme-set-icons"
+  ],
+  "recovery": "auto-undo",
+  "scope": "per-user",
+  "effects": [
+   "Sets the Omarchy icon set and redraws its application icons."
+  ],
+  "profile": {
+   "portability": "later",
+   "category": "appearance",
+   "reason": "User icon sets must be installed separately."
   }
  },
  {
@@ -2512,7 +2571,7 @@
    "hyprland"
   ],
   "effects": [
-   "Saves a rule for this monitor in monitors.lua."
+   "On Omarchy 4.6, use Arrangement to preview scale and save it with the physical monitor layout."
   ],
   "scope": "device",
   "pattern": "^[0-9]+(\\.[0-9]+)?$",
@@ -2704,6 +2763,41 @@
    "activation": [
     "reloads-hyprland"
    ]
+  }
+ },
+ {
+  "id": "input.keyboard.toprow",
+  "omarchySeries": "4.6",
+  "page": "input",
+  "section": "Keyboard",
+  "label": "Keyboard top row",
+  "type": "status",
+  "domain": "C05",
+  "integration": "native",
+  "description": "The default action of the function keys. Some keyboards manage Fn lock in firmware.",
+  "keywords": [
+   "F1",
+   "F12",
+   "Fn lock",
+   "media keys"
+  ],
+  "sources": [
+   "omarchy device keyboard toprow"
+  ],
+  "read": {
+   "kind": "cmd",
+   "argv": [
+    "omarchy-device-keyboard-toprow"
+   ]
+  },
+  "requiresCommands": [
+   "omarchy-device-keyboard-toprow"
+  ],
+  "map": {
+   "fnkeys": "Function keys",
+   "mediakeys": "Media keys",
+   "unsupported": "Hardware controlled",
+   "unset": "Unknown"
   }
  },
  {
@@ -3198,7 +3292,8 @@
   ],
   "sources": [
    "omarchy toggle touchpad",
-   "trigger.hardware.touchpad-*"
+   "trigger.hardware.touchpad-*",
+   "omarchy device touchpad"
   ],
   "read": {
    "kind": "exists",
@@ -3236,6 +3331,51 @@
   }
  },
  {
+  "id": "input.gestures",
+  "omarchySeries": "4.6",
+  "page": "input",
+  "section": "Touchpad",
+  "label": "Default touchpad gestures",
+  "type": "toggle",
+  "domain": "C05",
+  "integration": "native",
+  "description": "Load Omarchy’s three- and four-finger gestures. Your own gestures in input.lua are left in place.",
+  "keywords": [
+   "swipe",
+   "trackpad",
+   "gestures"
+  ],
+  "sources": [
+   "omarchy_default_gestures"
+  ],
+  "read": {
+   "kind": "gestures"
+  },
+  "write": {
+   "kind": "gestures"
+  },
+  "requiresHardware": [
+   "touchpad"
+  ],
+  "requiresCaps": [
+   "hyprland"
+  ],
+  "files": [
+   "~/.config/hypr/hyprland.lua"
+  ],
+  "recovery": "auto-undo",
+  "scope": "per-user",
+  "effects": [
+   "Reloads Hyprland after changing the default gestures flag."
+  ],
+  "confirmAlways": "Change the default gestures flag before Omarchy loads in hyprland.lua and reload Hyprland?",
+  "profile": {
+   "portability": "machine",
+   "category": "input",
+   "reason": "Depends on the local touchpad and the layout of hyprland.lua."
+  }
+ },
+ {
   "id": "input.touchscreen",
   "page": "input",
   "section": "Touchscreen",
@@ -3249,7 +3389,8 @@
   ],
   "sources": [
    "omarchy toggle touchscreen",
-   "trigger.hardware.touchscreen-*"
+   "trigger.hardware.touchscreen-*",
+   "omarchy device touchscreen"
   ],
   "read": {
    "kind": "exists",
@@ -3620,7 +3761,9 @@
    "cloudflare",
    "google dns",
    "1.1.1.1",
-   "8.8.8.8"
+   "8.8.8.8",
+   "AliDNS",
+   "223.5.5.5"
   ],
   "sources": [
    "omarchy dns",
@@ -3650,11 +3793,19 @@
    },
    {
     "value": "Cloudflare",
-    "label": "Cloudflare"
+    "label": "Cloudflare",
+    "edition": "global"
    },
    {
     "value": "Google",
-    "label": "Google"
+    "label": "Google",
+    "edition": "global"
+   },
+   {
+    "value": "AliDNS",
+    "label": "AliDNS",
+    "omarchySeries": "4.6",
+    "edition": "cn"
    }
   ],
   "recovery": "auto-undo",
@@ -3799,6 +3950,72 @@
    "portability": "runtime",
    "category": "power",
    "reason": "The active power profile follows the power source."
+  }
+ },
+ {
+  "id": "power.charge_limit",
+  "omarchySeries": "4.6",
+  "page": "power",
+  "section": "Power",
+  "label": "Battery charge limit",
+  "type": "choice",
+  "domain": "C12",
+  "integration": "native",
+  "description": "Use the hardware limit on supported batteries, allow full charging, or charge fully once and let Omarchy restore the limit.",
+  "keywords": [
+   "charge cap",
+   "battery threshold",
+   "top up",
+   "top-up once"
+  ],
+  "sources": [
+   "omarchy battery limit"
+  ],
+  "read": {
+   "kind": "cmd",
+   "argv": [
+    "omarchy-battery-limit",
+    "status"
+   ]
+  },
+  "write": {
+   "kind": "cmd",
+   "argv": [
+    "omarchy-battery-limit",
+    "{value}"
+   ],
+   "timeout": 60000
+  },
+  "choices": [
+   {
+    "value": "on",
+    "label": "Use hardware limit"
+   },
+   {
+    "value": "off",
+    "label": "Allow full charging"
+   },
+   {
+    "value": "once",
+    "label": "Charge fully once",
+    "requiresBatteryService": true
+   }
+  ],
+  "requiresHardware": [
+   "battery"
+  ],
+  "requiresCommands": [
+   "omarchy-battery-limit"
+  ],
+  "scope": "device",
+  "recovery": "no-undo",
+  "confirmWhen": {
+   "once": "Omarchy’s battery service must stay active to restore the charge limit after this top-up."
+  },
+  "profile": {
+   "portability": "runtime",
+   "category": "power",
+   "reason": "Hardware limits and one-time top-ups stay on this device."
   }
  },
  {
@@ -4279,7 +4496,8 @@
    "chrome",
    "firefox",
    "default browser",
-   "open links"
+   "open links",
+   "ladybird"
   ],
   "sources": [
    "omarchy default browser",
@@ -4382,6 +4600,18 @@
     ],
     "package": "zen-browser-bin",
     "packageSource": "aur"
+   },
+   {
+    "value": "ladybird",
+    "label": "Ladybird",
+    "requiresCommand": "ladybird",
+    "icons": [
+     "org.ladybird.Ladybird",
+     "ladybird",
+     "web-browser"
+    ],
+    "package": "ladybird-bin",
+    "omarchySeries": "4.6"
    }
   ],
   "recovery": "auto-undo",
@@ -4490,7 +4720,8 @@
   "keywords": [
    "default editor",
    "vscode",
-   "neovim"
+   "neovim",
+   "plain"
   ],
   "sources": [
    "omarchy default editor",
@@ -4604,6 +4835,17 @@
     ],
     "package": "omarchy-emacs",
     "packageSource": "aur"
+   },
+   {
+    "value": "plain",
+    "label": "Plain",
+    "requiresCommand": "plain",
+    "icons": [
+     "plain",
+     "accessories-text-editor"
+    ],
+    "package": "plain",
+    "omarchySeries": "4.6"
    }
   ],
   "recovery": "auto-undo",
@@ -4612,7 +4854,8 @@
   "profile": {
    "portability": "portable",
    "category": "defaults",
-   "stock": "nvim"
+   "stock": "nvim",
+   "stock46": "plain"
   }
  },
  {
@@ -4881,7 +5124,8 @@
   ],
   "sources": [
    "omarchy language",
-   "setup.language"
+   "setup.language",
+   "setup.region.language"
   ],
   "read": {
    "kind": "filetext",
@@ -4915,6 +5159,108 @@
     "authentication",
     "restarts-shell"
    ]
+  }
+ },
+ {
+  "id": "system.formats",
+  "omarchySeries": "4.6",
+  "page": "system",
+  "section": "Language and time",
+  "label": "Regional formats",
+  "type": "choice",
+  "domain": "C15",
+  "integration": "native",
+  "description": "Date, number, currency, paper and measurement formats for new apps. Language and time zone stay the same.",
+  "keywords": [
+   "locale",
+   "region",
+   "date format",
+   "units",
+   "currency"
+  ],
+  "sources": [
+   "omarchy region formats",
+   "setup.region.formats"
+  ],
+  "read": {
+   "kind": "cmd",
+   "argv": [
+    "omarchy-region-formats"
+   ]
+  },
+  "write": {
+   "kind": "cmd",
+   "argv": [
+    "omarchy-region-formats",
+    "{value}"
+   ],
+   "timeout": 120000
+  },
+  "choicesFrom": {
+   "kind": "cmd",
+   "argv": [
+    "omarchy-region-formats",
+    "list"
+   ],
+   "format": "region"
+  },
+  "choices": [
+   {
+    "value": "default",
+    "label": "Follow language"
+   }
+  ],
+  "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+  "reset": [
+   "omarchy-region-formats",
+   "default"
+  ],
+  "requiresCommands": [
+   "omarchy-region-formats",
+   "omarchy-locale-session"
+  ],
+  "scope": "per-user",
+  "recovery": "auto-undo",
+  "confirmAlways": "Apply regional formats for new apps and restart the Omarchy shell? Omarchy may ask to generate a locale.",
+  "restart": "Open apps keep their formats until reopened.",
+  "effects": [
+   "Updates the session format categories and restarts the Omarchy shell."
+  ],
+  "profile": {
+   "portability": "later",
+   "category": "language",
+   "reason": "Regional formats depend on the target’s locale registry."
+  }
+ },
+ {
+  "id": "system.edition",
+  "omarchySeries": "4.6",
+  "page": "system",
+  "section": "Language and time",
+  "label": "Omarchy edition",
+  "type": "status",
+  "domain": "C15",
+  "integration": "native",
+  "description": "The edition sets regional defaults and which services are offered.",
+  "keywords": [
+   "global",
+   "China"
+  ],
+  "sources": [
+   "omarchy region"
+  ],
+  "read": {
+   "kind": "cmd",
+   "argv": [
+    "omarchy-region"
+   ]
+  },
+  "requiresCommands": [
+   "omarchy-region"
+  ],
+  "map": {
+   "cn": "China",
+   "global": "Global"
   }
  },
  {

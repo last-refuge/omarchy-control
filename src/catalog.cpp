@@ -206,6 +206,7 @@ void Catalog::load(const QString &path) {
         e.type = o.value("type").toString();
         e.domain = o.value("domain").toString();
         e.integration = o.value("integration").toString();
+        e.edition = o.value("edition").toString();
         e.omarchySeries = o.value("omarchySeries").toString();
         e.keywords = toStrings(o.value("keywords"));
         e.sources = toStrings(o.value("sources"));

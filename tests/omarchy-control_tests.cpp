@@ -40,6 +40,7 @@
 #include "backend.h"
 #include "bluetoothprovider.h"
 #include "catalog.h"
+#include "featurecli.h"
 #include "changecoordinator.h"
 #include "cli.h"
 #include "cliapi.h"
@@ -1245,8 +1246,10 @@ private slots:
         const auto variants = pins.value("reviewed46").toObject();
         const auto delegates = pins.value("delegates46").toObject();
         QCOMPARE(variants.value("omarchy-theme-set").toArray().size(), 2);
-        for (const auto &command : {"omarchy-default-browser", "omarchy-default-editor", "omarchy-hyprland-monitor-scaling"})
-            QVERIFY(!variants.contains(command));
+        for (const auto &command : {"omarchy-default-browser", "omarchy-default-editor", "omarchy-icons-set",
+                                   "omarchy-region-formats", "omarchy-battery-limit", "omarchy-camera", "omarchy-audio-mv7plus"})
+            QVERIFY(variants.contains(command));
+        QVERIFY(!variants.contains("omarchy-hyprland-monitor-scaling"));
         for (const QString &name : delegates.keys()) {
             QVERIFY(variants.contains(name));
             for (const auto &dep : delegates.value(name).toArray())
@@ -1420,6 +1423,513 @@ esac
         QCOMPARE(readAll(module.hyprlandPath()), originalImport);
         QVERIFY(!QFile::exists(module.path()));
     }
+
+    void displayLegacyMigration_data() {
+        QTest::addColumn<QString>("scenario");
+        QTest::newRow("commit and preserve other settings") << QString("commit");
+        QTest::newRow("revert") << QString("revert");
+        QTest::newRow("changed legacy module") << QString("edit");
+        QTest::newRow("saved rule on another port") << QString("unplugged");
+        QTest::newRow("saved geometry differs") << QString("mismatch");
+        QTest::newRow("manual module edit") << QString("custom");
+        QTest::newRow("CLI preview then separate Keep") << QString("cli");
+    }
+
+    void displayLegacyMigration() {
+        QFETCH(QString, scenario);
+        DisplayDesk desk;
+        QByteArray compositor(kStatefulCompositor);
+        compositor.replace("\"name\":\"eDP-1\"", "\"name\":\"eDP-1\",\"description\":\"Panel\"");
+        compositor.replace("  eval)", "  eval)\n    [[ \"$*\" == *update_gdk_scale* ]] && exit 0");
+        desk.s.command("hyprctl", compositor);
+        writeFile(desk.env.omarchyPath + "/default/hypr/monitor-settings.lua", "-- loader\n");
+        writeFile(DisplayPreview::workspacePath(desk.env), "0\teDP-1\tPanel\n1\t\tOther\n");
+        const auto settings = DisplayPreview::settingsPath(desk.env);
+        const QByteArray original("1920x1080@60\t0x0\t1\t0\tOther\n");
+        writeFile(settings, original);
+        HyprModule module(desk.env);
+        module.setOption({"input", "repeat_rate"}, 41);
+        module.setMonitors({QJsonObject{{"output", scenario == "unplugged" ? "DP-1" : "eDP-1"},
+            {"mode", "1920x1200@60.00"}, {"scale", 1}, {"position", scenario == "mismatch" ? "50x0" : "0x0"}, {"transform", 0}}});
+        QVERIFY(module.save());
+        QVERIFY(module.installImport());
+        const auto before = readAll(module.path()), imported = readAll(module.hyprlandPath());
+        if (scenario == "custom") writeFile(module.path(), before + "-- hand edit\n");
+        AppCore core(desk.env);
+        DisplayProvider displays(&core.runner, &core.coordinator);
+        displays.refresh();
+        QTRY_COMPARE(displays.status(), QString("ok"));
+        QTRY_COMPARE(displays.snapshot().value("versionStatus").toString(), QString("ok"));
+        QVERIFY(!displays.editingUnlocked());
+        QVERIFY(!desk.api({"display", "layout", desk.layout(40), "--dry-run"}).value("ok").toBool());
+        if (scenario == "unplugged" || scenario == "mismatch" || scenario == "custom") {
+            QVERIFY(!displays.migrationAvailable());
+            QVERIFY(!desk.api({"display", "migrate", "--yes"}).value("ok").toBool());
+            displays.previewMigration();
+            QVERIFY(!displays.busy());
+            QCOMPARE(readAll(settings), original);
+            return;
+        }
+        QVERIFY(displays.migrationAvailable());
+        if (scenario == "cli") {
+            QVERIFY(CliApi::requested({"display", "migrate", "--dry-run"}));
+            QVERIFY(!desk.api({"display", "migrate", desk.layout(10), "--yes"}).value("ok").toBool());
+            QVERIFY(QFile::remove(displays.recoveryCheckPath()));
+            const auto dry = desk.api({"display", "migrate", "--dry-run"});
+            QCOMPARE(dry.value("outcome").toString(), QString("planned"));
+            const auto files = QJsonArray{settings, module.path()};
+            QCOMPARE(dry.value("data").toObject().value("filesOnKeep").toArray(), files);
+            QVERIFY(!dry.value("data").toObject().value("migrationReady").toBool());
+            QCOMPARE(desk.api({"display", "migrate", "--yes"}).value("error").toObject().value("code").toString(), QString("recovery_check_required"));
+            QVERIFY(desk.api({"display", "check", "--dry-run"}).value("ok").toBool());
+            writeFile(displays.recoveryCheckPath(), R"({"passed":true,"hyprland":"0.56.2"})");
+            QCOMPARE(desk.api({"display", "migrate"}).value("error").toObject().value("code").toString(), QString("confirmation_required"));
+            const auto preview = desk.api({"display", "migrate", "--yes"});
+            QCOMPARE(preview.value("outcome").toString(), QString("preview"));
+            const auto receipt = preview.value("data").toObject().value("receipt").toObject();
+            const auto token = receipt.value("token").toString();
+            QCOMPARE(receipt.value("filesOnKeep").toArray(), files);
+            QCOMPARE(readAll(settings), original);
+            QCOMPARE(readAll(module.path()), before);
+            QVERIFY(!desk.api({"display", "preview", "keep", token}).value("ok").toBool());
+            QVERIFY(desk.api({"display", "preview", "keep", token, "--yes"}).value("ok").toBool());
+            QCOMPARE(readAll(settings), original + "1920x1200@60.00\t0x0\t1\t0\tPanel\n");
+            module.setMonitors({});
+            QCOMPARE(readAll(module.path()), module.render());
+            QCOMPARE(readAll(module.hyprlandPath()), imported);
+            QVERIFY(!desk.api({"display", "migrate", "--dry-run"}).value("ok").toBool());
+            return;
+        }
+        displays.previewMigration();
+        QTRY_VERIFY_WITH_TIMEOUT(displays.previewCanKeep(), 5000);
+        const auto token = displays.previewToken();
+        QVERIFY(displays.previewReceipt().value("migrateLayout").toBool());
+        QCOMPARE(readAll(module.path()), before);
+        QCOMPARE(readAll(settings), original);
+        if (scenario == "edit") writeFile(module.path(), before + "-- hand edit\n");
+        if (scenario == "revert") displays.revert();
+        else displays.keep();
+        QTRY_VERIFY_WITH_TIMEOUT(DisplayPreview::terminal(DisplayPreview::load(desk.env, token)), 10000);
+        QTRY_VERIFY_WITH_TIMEOUT(!displays.busy(), 5000);
+        QCOMPARE(readAll(module.hyprlandPath()), imported);
+        const auto receipt = DisplayPreview::load(desk.env, token);
+        if (scenario == "commit") {
+            QCOMPARE(receipt.value("phase").toString(), QString("kept"));
+            QCOMPARE(readAll(settings), original + "1920x1200@60.00\t0x0\t1\t0\tPanel\n");
+            module.setMonitors({});
+            QCOMPARE(readAll(module.path()), module.render());
+            QCOMPARE(readAll(desk.env.appStateDir + "/display-previews/" + token + ".before-module"), before);
+            QString error;
+            QVERIFY2(DisplayPreview::restorePersistence(desk.env, receipt, &error), qPrintable(error));
+            QCOMPARE(readAll(settings), original);
+            QCOMPARE(readAll(module.path()), before);
+        } else {
+            QCOMPARE(receipt.value("phase").toString(), QString("reverted"));
+            QCOMPARE(readAll(settings), original);
+            QCOMPARE(readAll(module.path()), scenario == "edit" ? before + "-- hand edit\n" : before);
+        }
+    }
+
+    void displayPhysicalDisabledPanelAndMirrorDiscovery() {
+        DisplayDesk desk;
+        writeFile(desk.env.omarchyPath + "/default/hypr/monitor-settings.lua", "-- loader\n");
+        writeFile(DisplayPreview::workspacePath(desk.env), "0\t\tLaptop\n1\tDP-1\tExternal\n");
+        writeFile(DisplayPreview::settingsPath(desk.env), "\t\t1.25\tLaptop\n");
+        const QVariantMap external{{"output", "DP-1"}, {"description", "External"}, {"enabled", true},
+            {"mode", "1920x1080@60.00"}, {"scale", 1}, {"x", 0}, {"y", 0}, {"transform", 0}};
+        const QVariantMap off{{"output", "eDP-1"}, {"enabled", false}};
+        QByteArray planned;
+        const QVariantList rows{off, external};
+        QVERIFY(DisplayPreview::planSettings(desk.env, rows, rows, &planned).isEmpty());
+        QCOMPARE(planned, QByteArray("\t\t1.25\tLaptop\n1920x1080@60.00\t0x0\t1\t0\tExternal\n"));
+        auto disabled = external;
+        disabled["enabled"] = false;
+        QVERIFY(!DisplayPreview::planSettings(desk.env, rows, {off, disabled}).isEmpty());
+        const auto mirrored = DisplayProvider::parseMonitors(R"([{"id":0,"name":"eDP-1"},{"id":1,"name":"DP-1","mirrorOf":0},{"id":2,"name":"DP-2","mirrorOf":"0"}])");
+        QCOMPARE(mirrored.at(1).toMap().value("mirrorOf").toString(), QString("eDP-1"));
+        QCOMPARE(mirrored.at(2).toMap().value("mirrorOf").toString(), QString("eDP-1"));
+    }
+
+    void everyday46SelectionsAndGuards() {
+        Sandbox s;
+        s.omarchy("case $1 in version) cat \"$HOME/version\";; *) exit 1;; esac");
+        writeFile(s.env.home + "/version", "4.6.1-1");
+        s.command("omarchy-icons-list", "printf 'Original\\nPapercraft\\nBlue Sky\\n../bad\\n'");
+        s.command("omarchy-icons-current", "cat \"$HOME/icons\"");
+        s.command("omarchy-icons-set", "test $# = 1 && printf '%s' \"$1\" > \"$HOME/icons\"");
+        s.command("omarchy-theme-set-icons", "true");
+        s.command("omarchy-locale-session", "true");
+        s.command("omarchy-region-formats", R"SH(
+case "$1" in
+  "") cat "$HOME/format";;
+  list) printf 'en-DK\tEnglish (Denmark)\t24/12\nbad row\n';;
+  *) printf '%s' "$1" > "$HOME/format";;
+esac
+)SH");
+        s.command("ladybird", "true");
+        s.command("plain", "true");
+        writeFile(s.env.home + "/icons", "Papercraft");
+        writeFile(s.env.home + "/format", "default");
+        AppCore core(s.env);
+        core.capabilities.scanServicesBlocking();
+        const QString icons = "appearance.omarchy_icons", formats = "system.formats";
+        QCOMPARE(applySetting(core.engine, icons, "../bad").phase, QString("failed"));
+        const auto changed = applySetting(core.engine, icons, "Blue Sky");
+        QCOMPARE(changed.phase, QString("committed"));
+        QCOMPARE(readSetting(core.engine, icons).value, QString("Blue Sky"));
+        QCOMPARE(undoTx(core.engine, changed.id).phase, QString("committed"));
+        QCOMPARE(readSetting(core.engine, icons).value, QString("Papercraft"));
+        QCOMPARE(applySetting(core.engine, icons, "Original").phase, QString("committed"));
+        QCOMPARE(applySetting(core.engine, formats, "list").phase, QString("failed"));
+        const auto regional = applySetting(core.engine, formats, "en-DK");
+        QCOMPARE(regional.phase, QString("committed"));
+        QVERIFY(readSetting(core.engine, formats).isOverride);
+        QCOMPARE(undoTx(core.engine, regional.id).phase, QString("committed"));
+        QCOMPARE(readSetting(core.engine, formats).value, QString("default"));
+        writeFile(s.env.configHome + "/uwsm/env.d/51-omarchy-region", "export LC_TIME=custom\n");
+        QCOMPARE(core.engine.plan(formats, "default").errorCode, QString("ownership_conflict"));
+
+        QVERIFY(core.engine.plan("network.dns", "Google").ok);
+        QVERIFY(!core.engine.plan("network.dns", "AliDNS").ok);
+        writeFile(s.env.sys("/etc/omarchy/region"), "cn\n");
+        QVERIFY(core.engine.plan("network.dns", "AliDNS").ok);
+        QVERIFY(!core.engine.plan("network.dns", "Cloudflare").ok);
+        QVERIFY(core.engine.plan("network.dns", "DHCP").ok);
+        QVERIFY(core.engine.plan("apps.default.browser", "ladybird").ok);
+        QVERIFY(core.engine.plan("apps.default.editor", "plain").ok);
+        writeFile(s.env.home + "/version", "4.5.0-1");
+        core.capabilities.scanServicesBlocking();
+        QVERIFY(!core.engine.plan("apps.default.browser", "ladybird").ok);
+        QVERIFY(!core.engine.plan("apps.default.editor", "plain").ok);
+        QVERIFY(!core.engine.plan("network.dns", "AliDNS").ok);
+        QCOMPARE(readSetting(core.engine, icons).status, QString("unavailable"));
+    }
+
+    void iconSetWritersRefuseRedirectedState() {
+        Sandbox s;
+        s.omarchy("echo 4.6.1");
+        for (const auto *name : {"omarchy-icons-list", "omarchy-icons-current", "omarchy-icons-set", "omarchy-theme-set-icons",
+                                 "omarchy-icons-switcher", "omarchy-icons-install", "omarchy-icons-remove", "omarchy-icons-update", "omarchy-menu-region-formats"})
+            s.command(name, "echo Original");
+        const QString current = s.env.stateHome + "/omarchy/current/";
+        const QString custom = s.env.home + "/custom";
+        writeFile(custom + "/keep.svg", "keep");
+        writeFile(current + "icons.name", "original\n");
+        writeFile(current + "icons.revision", "123\t0\n");
+        writeFile(current + ".icons.lock", "");
+        QVERIFY(FileOps::omarchyIconSetError(s.env.home).isEmpty());
+        AppCore core(s.env);
+        core.capabilities.scanServicesBlocking();
+        HelperLauncher launcher(&core.runner, &core.capabilities);
+        const auto checkRefusal = [&](const QString &id, const QString &path) {
+            const auto *entry = core.catalog.find(id);
+            QVERIFY2(entry && core.capabilities.availability(*entry).available, qPrintable(id));
+            HelperLauncher::Outcome outcome;
+            launcher.launch(*entry, [&](const HelperLauncher::Outcome &result) { outcome = result; });
+            QVERIFY(!outcome.opened);
+            QVERIFY2(outcome.message.contains(path), qPrintable(outcome.message));
+        };
+        for (const auto *leaf : {"icons", ".icons.lock", "icons.revision", "icons.name"}) {
+            const QString path = current + leaf;
+            if (QFileInfo::exists(path))
+                QVERIFY(QFile::remove(path));
+            const bool directory = path == current + "icons";
+            const auto target = directory ? custom : custom + "/keep.svg";
+            for (bool hardLink : {false, true}) {
+                if (hardLink && directory) continue;
+                if (hardLink)
+                    QCOMPARE(::link(QFile::encodeName(target).constData(), QFile::encodeName(path).constData()), 0);
+                else
+                    QVERIFY(QFile::link(target, path));
+                QCOMPARE(core.engine.plan("appearance.omarchy_icons", "Original").errorCode, QString("ownership_conflict"));
+                for (const auto *route : {"appearance.icons.picker", "install.style.icons", "remove.icons", "update.icons"})
+                    checkRefusal(route, path);
+                QVERIFY(QFile::remove(path));
+            }
+        }
+        const QString region = s.env.configHome + "/uwsm/env.d/51-omarchy-region";
+        QVERIFY(QDir().mkpath(QFileInfo(region).absolutePath()));
+        QVERIFY(QFile::link(custom + "/keep.svg", region));
+        checkRefusal("setup.region.picker", region);
+        QCOMPARE(readAll(custom + "/keep.svg"), QByteArray("keep"));
+        QVERIFY(s.calls().filter("omarchy-icons-switcher").isEmpty());
+        QVERIFY(s.calls().filter("omarchy-icons-set").isEmpty());
+    }
+
+    void everyday46GesturesRespectUserLua() {
+        Sandbox s;
+        s.omarchy("echo 4.6.1-1");
+        s.minimalHyprland();
+        const auto path = s.env.configHome + "/hypr/hyprland.lua";
+        const auto initial = readAll(path);
+        const QString id = "input.gestures";
+        AppCore core(s.env);
+        core.capabilities.scanServicesBlocking();
+        QCOMPARE(readSetting(core.engine, id).value, QString("true"));
+        const auto disabled = applySetting(core.engine, id, "false");
+        QCOMPARE(disabled.phase, QString("committed"));
+        QVERIFY(readAll(path).contains("omarchy_default_gestures = false -- omarchy-control\nrequire(\"default.hypr.omarchy\")"));
+        QVERIFY(readSetting(core.engine, id).isOverride);
+        QCOMPARE(undoTx(core.engine, disabled.id).phase, QString("committed"));
+        QCOMPARE(readAll(path), initial);
+        const QByteArray custom = "omarchy_default_gestures = false\n" + initial;
+        writeFile(path, custom);
+        QCOMPARE(readSetting(core.engine, id).status, QString("custom"));
+        QCOMPARE(applySetting(core.engine, id, "true").phase, QString("failed"));
+        QCOMPARE(readAll(path), custom);
+    }
+
+    void everyday46BatteryTelemetryAndLimit() {
+        FactsDesk desk;
+        auto &s = desk.s;
+        desk.battery("BAT0", "62");
+        const auto base = s.env.sys("/sys/class/power_supply/BAT0/");
+        writeFile(base + "energy_full", "42000000");
+        writeFile(base + "energy_full_design", "60000000");
+        writeFile(base + "charge_control_end_threshold", "85");
+        writeFile(s.env.sys("/run/omarchy/last-sleep"), "duration_s\t1200\nac_plugged\t0\ndelta_pct\t1.2\n");
+        const auto hour = QDateTime::currentSecsSinceEpoch() / 3600 * 3600;
+        writeFile(s.env.stateHome + "/omarchy/battery/usage.json", QJsonDocument(QJsonObject{
+            {QString::number(hour), QJsonObject{{"level", 62}, {"screen", 900}}},
+            {QString::number(hour - 3600), QJsonObject{{"level", -1}, {"screen", 4200}}}
+        }).toJson());
+        const auto battery = CliApi::execute(s.env, {"system", "battery"}).body.value("data").toObject().value("battery").toObject();
+        QCOMPARE(battery.value("history").toArray().size(), 24);
+        QCOMPARE(battery.value("screenOnSeconds").toInt(), 900);
+        QCOMPARE(battery.value("screenHoursRecorded").toInt(), 1);
+        QCOMPARE(battery.value("lastSleepDrain").toDouble(), 1.2);
+        QCOMPARE(battery.value("chargeLimitPercent").toInt(), 85);
+        QCOMPARE(battery.value("healthPercent").toInt(), 70);
+        QCOMPARE(battery.value("fullWh").toDouble(), 42.0);
+        s.omarchy("echo 4.6.1-1");
+        s.command("omarchy-battery-limit", R"SH(
+case "$1" in
+  status) cat "$HOME/limit";;
+  on|off|once) echo "$1" > "$HOME/limit";;
+  *) exit 1;;
+esac
+)SH");
+        AppCore core(s.env);
+        core.capabilities.scanServicesBlocking();
+        const QString id = "power.charge_limit";
+        writeFile(s.env.home + "/limit", "unsupported");
+        QCOMPARE(readSetting(core.engine, id).status, QString("unknown"));
+        s.command("busctl", "echo /org/freedesktop/UPower/devices/battery_BAT0");
+        QCOMPARE(readSetting(core.engine, id).status, QString("unavailable"));
+        writeFile(s.env.home + "/limit", "unknown");
+        QCOMPARE(applySetting(core.engine, id, "on").phase, QString("failed"));
+        writeFile(s.env.home + "/limit", "mixed");
+        QCOMPARE(readSetting(core.engine, id).status, QString("custom"));
+        QCOMPARE(applySetting(core.engine, id, "once").phase, QString("failed"));
+        writeFile(s.env.home + "/limit", "off");
+        for (const auto &choice : {QString("on"), QString("once"), QString("off")}) {
+            const auto tx = applySetting(core.engine, id, choice);
+            QCOMPARE(tx.phase, QString("committed"));
+            QVERIFY(!tx.undoable());
+            QCOMPARE(readSetting(core.engine, id).value, choice);
+        }
+        writeFile(s.env.configHome + "/omarchy/shell.json", "{\"disabledPlugins\":[\"omarchy.battery\"]}");
+        core.capabilities.scanFiles();
+        QVERIFY(!core.engine.plan(id, "once").ok);
+        writeFile(base + "scope", "Device");
+        core.capabilities.scanFiles();
+        QVERIFY(!core.capabilities.has("battery"));
+        QCOMPARE(readSetting(core.engine, id).status, QString("unavailable"));
+    }
+
+    void featuresCliRequiresReviewedCameraWriteAndConfirmsReadback() {
+        Sandbox s;
+        s.command("omarchy-camera", R"SH(
+case "$*" in
+    "status --json") printf '{"installed":true,"label":"Test","tuning":"test","values":{"gamma":%s}}' "$(cat "$HOME/gamma")";;
+    "gamma 1.75") echo 1.75 > "$HOME/gamma";;
+    *) exit 2;;
+esac
+)SH");
+        writeFile(s.env.home + "/gamma", "1.25");
+        AppCore core(s.env);
+        const QStringList args{"features", "camera", "set", "gamma", "1.75"};
+        const auto plan = FeatureCli::execute(core, args + QStringList{"--dry-run"}, false);
+        QCOMPARE(plan.value("outcome").toString(), QString("planned"));
+        QVERIFY(plan.value("data").toObject().value("requiresConfirmation").toBool());
+        const auto blocked = FeatureCli::execute(core, args, false);
+        QCOMPARE(blocked.value("error").toObject().value("code").toString(), QString("confirmation_required"));
+        QVERIFY(!s.calls().contains("omarchy-camera gamma 1.75"));
+        QVERIFY(core.coordinator.history().isEmpty());
+        const auto commit = FeatureCli::execute(core, args, true);
+        QVERIFY2(commit.value("verified").toBool(), qPrintable(QJsonDocument(commit).toJson()));
+        QCOMPARE(commit.value("data").toObject().value("values").toObject().value("gamma").toDouble(), 1.75);
+        QCOMPARE(FeatureCli::execute(core, args, false).value("outcome").toString(), QString("unchanged"));
+        QCOMPARE(s.calls().count("omarchy-camera gamma 1.75"), 1);
+        s.env.enforceCompat = true;
+        AppCore changed(s.env);
+        const auto unreviewed = FeatureCli::execute(changed, {"features", "camera", "set", "gamma", "1.5"}, true);
+        QVERIFY(!unreviewed.value("ok").toBool());
+        QVERIFY(!s.calls().contains("omarchy-camera gamma 1.5"));
+        const auto invalid = FeatureCli::execute(core, {"features", "rollcall", "set", "wifi", "1"}, true);
+        QCOMPARE(invalid.value("error").toObject().value("code").toString(), QString("usage"));
+    }
+
+    void featuresMv7PresetChecksEveryExpectedValueAndRequiresConsent() {
+        Sandbox s;
+        s.command("omarchy-audio-mv7plus", R"SH(
+if [[ "$*" == "preset neutral" ]]; then
+    touch "$HOME/neutral"
+elif [[ "$*" == "status --json" ]]; then
+    level=1; [[ -f "$HOME/neutral" ]] && level=0
+    printf '{"connected":true,"device":"/dev/hidraw1","state":{"auto_level":%s,"gain_db":12.5,"mute":0,"hpf":0,"limiter":0,"compressor":0,"denoiser":0,"popper_stopper":0,"tone_pct":0,"reverb_output":0,"reverb_type":0,"reverb_intensity":0,"reverb_monitor":0,"mic_level":100,"playback_level":100}}' "$level"
+else exit 2; fi
+)SH");
+        AppCore core(s.env);
+        const QStringList args{"features", "mv7plus", "set", "preset", "neutral"};
+        const auto blocked = FeatureCli::execute(core, args, false);
+        QCOMPARE(blocked.value("error").toObject().value("code").toString(), QString("confirmation_required"));
+        QVERIFY(!QFile::exists(s.env.home + "/neutral"));
+        const auto commit = FeatureCli::execute(core, args, true);
+        QVERIFY2(commit.value("verified").toBool(), qPrintable(QJsonDocument(commit).toJson()));
+        const auto refused = FeatureCli::execute(core, {"features", "mv7plus", "set", "gain_db", "12.25"}, true);
+        QCOMPARE(refused.value("error").toObject().value("code").toString(), QString("refused"));
+        QVERIFY(!s.calls().contains("omarchy-audio-mv7plus gain 12.25"));
+    }
+
+    void featuresRequireExplicitRefreshAndKeepFailedRollcallChecks() {
+        Sandbox s;
+        s.command("omarchy-rollcall", R"SH(
+[[ "$*" == "--json" ]] || exit 2
+echo '{"version":1,"checks":[{"id":"wifi","result":"fail","detail":"No driver"},{"id":"panel","result":"skip","detail":"Desktop"},{"id":"touchpad","result":"skip","detail":"Desktop"},{"id":"graphics","result":"pass","detail":"GPU"},{"id":"battery","result":"skip","detail":"Desktop"},{"id":"audio-input","result":"pass","detail":"Connected"},{"id":"audio-output","result":"pass","detail":"Connected"},{"id":"services","result":"pass","detail":"OK"},{"id":"bluetooth","result":"pass","detail":"Powered"},{"id":"backlight","result":"skip","detail":"Desktop"}]}'
+exit 1
+)SH");
+        AppCore core(s.env);
+        FeatureProvider features(&core.runner, &core.coordinator, &core.compat);
+        QVERIFY(!QFile::exists(s.log()));
+        auto report = [&] { return features.reports().value("rollcall").toMap(); };
+        features.refresh("rollcall");
+        QTRY_VERIFY(!report().value("busy").toBool());
+        QCOMPARE(report().value("failed").toInt(), 1);
+        QCOMPARE(report().value("passed").toInt(), 5);
+        QCOMPARE(report().value("skipped").toInt(), 4);
+        s.command("omarchy-rollcall", "echo '{\"version\":1,\"checks\":[]}'");
+        features.refresh("rollcall");
+        QTRY_VERIFY(report().contains("error"));
+        QVERIFY(!report().contains("checks"));
+    }
+
+    void featuresMv7RejectsAutomaticGainAndStaleDevice() {
+        Sandbox s;
+        s.command("omarchy-audio-mv7plus", R"SH(
+if [[ "$*" == "status --json" ]]; then
+    mode=1; [[ -f "$HOME/manual" ]] && mode=0
+    printf '{"connected":true,"device":"%s","state":{"auto_level":%s,"gain_db":10,"limiter":null}}' "$(cat "$HOME/device")" "$mode"
+elif [[ "$*" == "mode 0" ]]; then touch "$HOME/manual"
+else exit 2; fi
+)SH");
+        writeFile(s.env.home + "/device", "/dev/hidraw1");
+        AppCore core(s.env);
+        FeatureProvider features(&core.runner, &core.coordinator, &core.compat);
+        auto report = [&] { return features.reports().value("mv7plus").toMap(); };
+        features.refresh("mv7plus");
+        QTRY_VERIFY(report().contains("controls"));
+        QCOMPARE(report().value("controls").toList().size(), 1);
+        QVERIFY(report().value("partial").toBool());
+        features.change("mv7plus", "gain_db", "12");
+        QVERIFY(report().contains("error"));
+        features.refresh("mv7plus");
+        QTRY_VERIFY(report().contains("controls"));
+        features.change("mv7plus", "auto_level", "0");
+        QTRY_VERIFY(report().contains("message"));
+        QCOMPARE(report().value("controls").toList().size(), 2);
+        writeFile(s.env.home + "/device", "/dev/hidraw2");
+        features.change("mv7plus", "gain_db", "12");
+        QTRY_VERIFY(report().contains("error"));
+        QVERIFY(!s.calls().contains("omarchy-audio-mv7plus gain 12"));
+    }
+
+    void featuresThresholdsAreScopedAndVerified() {
+        Sandbox s;
+        s.command("omarchy-agent-account-state", R"SH(
+[[ "$*" == list ]] || exit 2
+printf '[{"provider":"codex","threshold":%s,"accounts":[{"email":"private@example.test"}]}]' "$(cat "$HOME/threshold")"
+)SH");
+        s.command("omarchy-agent-account-threshold", R"SH(
+[[ "$*" == "codex 85" ]] && echo 85 > "$HOME/threshold"
+exit 0
+)SH");
+        writeFile(s.env.home + "/threshold", "95");
+        AppCore core(s.env);
+        FeatureProvider features(&core.runner, &core.coordinator, &core.compat);
+        auto report = [&] { return features.reports().value("accounts").toMap(); };
+        features.refresh("accounts");
+        QTRY_VERIFY(report().contains("controls"));
+        QVERIFY(!QJsonDocument::fromVariant(report()).toJson().contains("private@example.test"));
+        features.change("accounts", "codex", "49");
+        QVERIFY(report().contains("error"));
+        QVERIFY(!s.calls().contains("omarchy-agent-account-threshold codex 49"));
+        features.refresh("accounts");
+        QTRY_VERIFY(report().contains("controls"));
+        features.change("accounts", "codex", "85");
+        QTRY_VERIFY(report().contains("message"));
+        QCOMPARE(report().value("values").toMap().value("codex").toInt(), 85);
+        features.change("accounts", "codex", "90");
+        QTRY_VERIFY(report().contains("error"));
+        QCOMPARE(core.coordinator.history().first().phase, QString("partial"));
+        QVERIFY(!readAll(core.coordinator.journalPath()).contains("private@example.test"));
+    }
+
+    void featuresLocalDefaultsNeverInstallOrScan() {
+        Sandbox s;
+        s.command("omarchy-models", R"SH(
+case "$*" in
+  "status --json") echo '{"models":{"tiny":{"unit":"active","recipe":"tiny","fits":true},"huge":{"unit":"inactive","recipe":"huge","fits":false}}}';;
+  "list --json") echo '[{"id":"candidate","available":true,"installed":false}]';;
+  *) touch "$HOME/unexpected"; exit 2;;
+esac
+)SH");
+        s.command("omarchy-default-agent", R"SH(
+[[ "$*" == "--select local tiny" ]] || { touch "$HOME/unexpected"; exit 2; }
+mkdir -p "$HOME/.config/omarchy/defaults"
+echo local > "$HOME/.config/omarchy/defaults/agent"
+echo "$3" > "$HOME/.config/omarchy/defaults/local-model"
+)SH");
+        writeFile(s.env.stateHome + "/omarchy/agent-local/network.json",
+                  R"({"models":{"host/a":{"host":"host","recipe":"a","fits":true,"unit":"active","paired":true},"host/b":{"host":"host","recipe":"b","fits":true,"unit":"inactive","paired":true,"offline":"unreachable"}}})");
+        AppCore core(s.env);
+        FeatureProvider features(&core.runner, &core.coordinator, &core.compat);
+        auto report = [&] { return features.reports().value("models").toMap(); };
+        QVERIFY(!QFile::exists(s.log()));
+        features.refresh("models");
+        QTRY_VERIFY(report().contains("rows"));
+        QCOMPARE(report().value("selectable").toStringList(), QStringList({"tiny", "host/a"}));
+        features.change("models", "default", "tiny");
+        QTRY_VERIFY(report().contains("message"));
+        QCOMPARE(report().value("pin").toString(), QString("tiny"));
+        features.change("models", "default", "candidate");
+        QVERIFY(report().contains("error"));
+        QVERIFY(!QFile::exists(s.env.home + "/unexpected"));
+    }
+
+    void featuresCameraReadsOnlyStatusAndRejectsInvalidChanges() {
+        Sandbox s;
+        s.command("omarchy-camera", R"SH(
+[[ "$*" == "status --json" ]] || { touch "$HOME/unexpected"; exit 2; }
+echo '{"installed":true,"label":"Test","values":{"gamma":1.25,"saturation":1}}'
+)SH");
+        AppCore core(s.env);
+        FeatureProvider features(&core.runner, &core.coordinator, &core.compat);
+        auto report = [&] { return features.reports().value("camera").toMap(); };
+        features.refresh("camera");
+        QTRY_VERIFY(report().contains("controls"));
+        features.change("camera", "gamma", "3.1");
+        QVERIFY(report().contains("error"));
+        features.refresh("camera");
+        QTRY_VERIFY(report().contains("controls"));
+        writeFile(s.env.home + "/custom", "custom");
+        QDir().mkpath(s.env.configHome + "/omarchy");
+        QVERIFY(QFile::link(s.env.home + "/custom", s.env.configHome + "/omarchy/camera.conf"));
+        features.change("camera", "gamma", "1.5");
+        QVERIFY(report().contains("error"));
+        QVERIFY(!QFile::exists(s.env.home + "/unexpected"));
+    }
+
 
     void displayPhysicalLayoutNeedsUnambiguousOwnership() {
         DisplayDesk desk;
@@ -1645,6 +2155,30 @@ esac
         }
         QTest::qWait(500);
         QVERIFY(!called);
+    }
+    void runnerSkipsQueuedReadsAfterTheirOwnerCloses() {
+        Sandbox s;
+        CommandRunner runner(s.env);
+        // Missing executables finish on the next event loop turn. Fill all
+        // read slots first so that the following read cannot have started.
+        for (int i = 0; i < 8; ++i)
+            runner.run({"missing-command"}, nullptr, {});
+        s.command("stale", "touch \"$HOME/stale-read\"");
+        bool called = false, drained = false;
+        {
+            QObject page;
+            runner.run({"stale"}, &page, [&](const CommandResult &) { called = true; });
+        }
+        runner.run({"missing-command"}, nullptr, [&](const CommandResult &) { drained = true; });
+        QTRY_VERIFY(drained && runner.activeCount() == 0);
+        QVERIFY(!called);
+        QVERIFY(!QFileInfo::exists(s.env.home + "/stale-read"));
+    }
+    void runnerCanBeReleasedByItsCompletionCallback() {
+        Sandbox s;
+        auto runner = std::make_unique<CommandRunner>(s.env);
+        runner->run({"missing-command"}, nullptr, [&](const CommandResult &) { runner.reset(); });
+        QTRY_VERIFY(!runner);
     }
 
     // ---- Theme and language ---------------------------------------------------
@@ -3059,6 +3593,92 @@ esac
         QCOMPARE(result.claimedCommands + result.excludedCommands, 433);
         QVERIFY(result.claimedMenu > 300);
     }
+    void inventory46CoversNewDestinationsAndChoices() {
+        const auto inventory = QJsonDocument::fromJson(readAll(PROJECT_ROOT "/docs/inventory-4.6.1.json")).object();
+        Catalog catalog;
+        const auto result = Coverage::reconcile(catalog, inventory);
+        QVERIFY2(result.unclassifiedCommands.isEmpty(), qPrintable(result.unclassifiedCommands.join(", ")));
+        QVERIFY2(result.unclassifiedMenu.isEmpty(), qPrintable(result.unclassifiedMenu.join(", ")));
+        QCOMPARE(result.claimedCommands + result.excludedCommands, 483);
+        QCOMPARE(result.claimedMenu, 415);
+        QVERIFY(catalog.find("appearance.omarchy_icons")->sources.contains("appearance.icons"));
+        QVERIFY(!catalog.find("appearance.icons")->sources.contains("appearance.icons"));
+        for (const auto &id : {"install.ai.cli.codex", "remove.ai.cli.codex", "setup.security.passwordless-login",
+                               "setup.security.secure-boot", "system.firmware", "setup.region.edition.cn",
+                               "update.config.dock", "setup.default.dictation.hex", "setup.boot.switch"}) {
+            const auto *entry = catalog.find(id);
+            QVERIFY2(entry && !entry->confirmText.isEmpty() && entry->omarchySeries == "4.6", id);
+        }
+        Sandbox s;
+        s.omarchy("echo 4.6.1");
+        s.command("omarchy-install-and-launch", "true");
+        AppCore core(s.env);
+        core.capabilities.scanServicesBlocking();
+        auto available = [&](const QString &id) { return core.capabilities.availability(*catalog.find(id)); };
+        QCOMPARE(available("install.service.dingtalk").kind, QString("edition"));
+        writeFile(s.env.sys("/etc/omarchy/region"), "cn\n");
+        QCOMPARE(available("install.service.slack").kind, QString("edition"));
+        QVERIFY(!available("setup.default.agent.kiro-cli").available);
+        QVERIFY(s.calls().filter("omarchy-install-and-launch").isEmpty());
+    }
+    void narrow46DefaultsAvoidInstallerAndMimeSetup() {
+        Sandbox s;
+        s.omarchy(R"SH(
+case "$*" in
+ version) echo 4.6.1;;
+ "default browser") cat "$HOME/browser";;
+ "default editor") cat "$HOME/.local/state/omarchy/defaults/editor";;
+ *) touch "$HOME/unexpected"; exit 1;;
+esac
+)SH");
+        s.command("xdg-settings", R"SH(
+[[ -z $BROWSER && -z $XDG_CURRENT_DESKTOP && $1 == set && $2 == default-web-browser ]] || exit 1
+case "$3" in
+ org.ladybird.Ladybird.desktop) echo ladybird > "$HOME/browser";;
+ firefox.desktop) echo firefox > "$HOME/browser";;
+ *) exit 1;;
+esac
+)SH");
+        for (const auto &name : {"firefox", "ladybird", "plain", "zeditor"})
+            s.command(name, "exit 1");
+        const QString file = s.env.stateHome + "/omarchy/defaults/editor";
+        writeFile(file, "zeditor\n");
+        writeFile(s.env.home + "/browser", "firefox\n");
+        writeFile(s.env.configHome + "/mimeapps.list", "keep me");
+        AppCore core(s.env);
+        core.capabilities.scanServicesBlocking();
+        const auto browser = applySetting(core.engine, "apps.default.browser", "ladybird");
+        QCOMPARE(browser.phase, QString("committed"));
+        QCOMPARE(undoTx(core.engine, browser.id).phase, QString("committed"));
+        QCOMPARE(readAll(s.env.home + "/browser"), QByteArray("firefox\n"));
+        const auto editor = applySetting(core.engine, "apps.default.editor", "plain");
+        QCOMPARE(editor.phase, QString("committed"));
+        QCOMPARE(readAll(file), QByteArray("plain\n"));
+        QCOMPARE(undoTx(core.engine, editor.id).phase, QString("committed"));
+        QCOMPARE(readAll(file), QByteArray("zeditor\n"));
+        QCOMPARE(readAll(s.env.configHome + "/mimeapps.list"), QByteArray("keep me"));
+        QVERIFY(!s.calls().contains("omarchy default editor plain"));
+        QVERIFY(!s.calls().contains("omarchy default browser ladybird"));
+        QVERIFY(QFile::remove(file));
+        QVERIFY(QFile::link(s.env.configHome + "/mimeapps.list", file));
+        QCOMPARE(core.engine.plan("apps.default.editor", "plain").errorCode, QString("ownership_conflict"));
+    }
+    void dockResetPreviewsPinsAndRespectsBarEdge() {
+        Sandbox s;
+        const auto local = s.env.configHome + "/omarchy/shell.json";
+        writeFile(s.env.omarchyPath + "/config/omarchy/shell.json", R"({"dock":{"position":"bottom","pinned":["folio","omarchy-agent"]}})");
+        writeFile(local, R"({"bar":{"position":"top"},"dock":{"position":"left","pinned":["mine"]}})");
+        const auto before = readAll(local);
+        QString error;
+        const auto preview = HelperLauncher::dockResetPreview(s.env, &error);
+        QVERIFY(error.isEmpty());
+        QVERIFY(preview.contains("folio") && preview.contains("left") && preview.contains("bottom"));
+        QCOMPARE(readAll(local), before);
+        writeFile(local, R"({"bar":{"position":"bottom"}})");
+        QVERIFY(HelperLauncher::dockResetPreview(s.env, &error).isEmpty());
+        QVERIFY(!error.isEmpty());
+        QVERIFY(s.calls().isEmpty());
+    }
     void aNewCommandFailsCoverage() {
         Catalog catalog;
         const QJsonArray commands{QJsonObject{{"route", "omarchy brand new feature"}, {"binary", "omarchy-brand-new-feature"}, {"hidden", false}}};
@@ -3246,11 +3866,11 @@ esac)SH");
                         placed << id.toString();
                 }
         placed.sort();
-        QStringList tools{"audio.tuning", "helper.printer", "install.camera", "install.video.decode", "panel.audio", "panel.bluetooth", "restart.audio", "restart.bluetooth"};
+        QStringList tools{"audio.tuning", "helper.printer", "install.camera", "install.video.decode", "panel.audio", "panel.bluetooth", "panel.camera", "panel.mv7plus", "restart.audio", "restart.bluetooth"};
         QCOMPARE(placed, tools);
-        QCOMPARE(blocks, QStringList({"output", "microphone", "appAudio", "bluetooth"}));
+        QCOMPARE(blocks, QStringList({"output", "microphone", "appAudio", "bluetooth", "tuning"}));
         // Search lands on each native section by name, and each is on the page.
-        const QHash<QString, QString> destinations{{"native.audio.output", "block.output"}, {"native.audio.input", "block.microphone"}, {"native.audio.apps", "block.appAudio"}, {"native.bluetooth", "block.bluetooth"}};
+        const QHash<QString, QString> destinations{{"native.audio.output", "block.output"}, {"native.audio.input", "block.microphone"}, {"native.audio.apps", "block.appAudio"}, {"native.bluetooth", "block.bluetooth"}, {"native.tuning", "block.tuning"}};
         for (auto it = destinations.cbegin(); it != destinations.cend(); ++it) {
             const CatalogEntry *entry = catalog.find(it.key());
             QVERIFY(entry);
@@ -4030,8 +4650,8 @@ esac)SH");
                             wifiRows << id.toString();
                     }
                 }
-        QCOMPARE(placed.size(), 18);
-        QCOMPARE(QSet<QString>(placed.begin(), placed.end()).size(), 18);
+        QCOMPARE(placed.size(), 20);
+        QCOMPARE(QSet<QString>(placed.begin(), placed.end()).size(), 20);
         QStringList expected;
         for (const auto *entry : catalog.entriesForPage("network"))
             if (entry->id != QLatin1String("native.wifi"))
@@ -4064,18 +4684,18 @@ esac)SH");
         for (const auto *entry : catalog.entriesForPage("power"))
             if (entry->id != QLatin1String("native.battery"))
                 expected << entry->id;
-        // Twenty entries: the battery summary stands for Battery status, the rest are placed once.
-        QCOMPARE(expected.size() + 1, 20);
+        // The battery summary stands for Battery status, the rest are placed once.
+        QCOMPARE(expected.size() + 1, 22);
         QStringList sorted = placed, sortedExpected = expected;
         sorted.sort();
         sortedExpected.sort();
         QCOMPARE(sorted, sortedExpected);
         QCOMPARE(blocks, QStringList{"battery"});
         QCOMPARE(catalog.find("native.battery")->launch.value("focus").toString(), QString("block.battery"));
-        QCOMPARE(byPanel.value("Power").size(), 4);
+        QCOMPARE(byPanel.value("Power").size(), 5);
         QCOMPARE(byPanel.value("Lock and screensaver").size(), 4);
         QCOMPARE(byPanel.value("Session").size(), 8);
-        QCOMPARE(byPanel.value("Hibernation"), QStringList({"power.hibernation", "hibernation.setup", "hibernation.remove"}));
+        QCOMPARE(byPanel.value("Hibernation"), QStringList({"power.hibernation", "hibernation.setup", "hibernation.remove", "hibernation.encrypted"}));
         // The seven session actions are the panel's tiles.
         int tiles = 0;
         for (const auto &id : byPanel.value("Session"))
@@ -4105,7 +4725,7 @@ esac)SH");
                         for (const auto &item : group.toObject().value("items").toArray())
                             library.insert(group.toObject().value("heading").toString() + "/" + item.toObject().value("section").toString(), item.toObject().value("rows").toArray().size());
                 }
-        // Two native destinations stand for their sections; everything else is a control,
+        // Native destinations stand for their sections; everything else is a control,
         // a row in a closed panel, or a row in a library group, each exactly once.
         QStringList expected, natives;
         for (const auto *entry : catalog.entriesForPage("apps")) {
@@ -4114,7 +4734,7 @@ esac)SH");
             else
                 expected << entry->id;
         }
-        QCOMPARE(expected.size() + natives.size(), 196);
+        QCOMPARE(expected.size() + natives.size(), 281);
         QVERIFY(placed.contains("panel.agents"));
         QCOMPARE(placed.size(), QSet<QString>(placed.begin(), placed.end()).size());
         placed.sort();
@@ -4122,16 +4742,16 @@ esac)SH");
         QCOMPARE(placed, expected);
         natives.sort();
         // Installed apps is reached both as the list and as where launchers are changed.
-        QCOMPARE(natives, QStringList({"block.associations", "block.installedApps", "block.installedApps"}));
-        QCOMPARE(blocks, QStringList({"associations", "installedApps"}));
-        QCOMPARE(agents, 26);
+        QCOMPARE(natives, QStringList({"block.associations", "block.installedApps", "block.installedApps", "block.models"}));
+        QCOMPARE(blocks, QStringList({"models", "associations", "installedApps"}));
+        QCOMPARE(agents, 34);
         QVERIFY(agentsCollapsible);
         // Sixteen categories, counted from the catalog.
         QCOMPARE(library.size(), 16);
         QCOMPARE(library.value("/Packages"), 8);
-        QCOMPARE(library.value("/Web apps and TUIs"), 5);
-        QCOMPARE(library.value("Install/Install development tools"), 21);
-        QCOMPARE(library.value("Remove/Remove dictation"), 2);
+        QCOMPARE(library.value("/Web apps and TUIs"), 7);
+        QCOMPARE(library.value("Install/Install development tools"), 26);
+        QCOMPARE(library.value("Remove/Remove dictation"), 3);
         // Two entries that run one command stay two.
         QVERIFY(placed.contains("install.package") && placed.contains("install.app.generic"));
     }
@@ -4166,12 +4786,12 @@ esac)SH");
         QStringList expected;
         for (const auto *entry : catalog.entriesForPage("accounts"))
             expected << entry->id;
-        QCOMPARE(expected.size(), 21);
+        QCOMPARE(expected.size(), 23);
         placed.sort();
         expected.sort();
         QCOMPARE(placed, expected);
         QCOMPARE(byPanel.value("Security status"), QStringList({"accounts.sshd", "accounts.firewall"}));
-        QCOMPARE(byPanel.value("Password and sign-in").size(), 7);
+        QCOMPARE(byPanel.value("Password and sign-in").size(), 9);
         QVERIFY(byPanel.value("Password and sign-in").contains("update.password.combined"));
         QCOMPARE(byPanel.value("Remote login"), QStringList({"setup.security.sshd", "setup.security.ssh-agent", "remove.security.sshd"}));
         QCOMPARE(byPanel.value("Firewall"), QStringList({"firewall.status", "firewall.enable", "firewall.disable", "firewall.allow", "firewall.delete"}));
@@ -4209,8 +4829,8 @@ esac)SH");
             else
                 expected << entry->id;
         }
-        QCOMPARE(expected.size() + natives.size(), 68);
-        QCOMPARE(expected.size(), 65);
+        QCOMPARE(expected.size() + natives.size(), 77);
+        QCOMPARE(expected.size(), 74);
         QCOMPARE(placed.size(), QSet<QString>(placed.begin(), placed.end()).size());
         placed.sort();
         expected.sort();
@@ -4222,10 +4842,10 @@ esac)SH");
         QCOMPARE(library.size(), 7);
         QCOMPARE(library.value("This computer"), 6);
         QCOMPARE(library.value("Updates"), 13);
-        QCOMPARE(library.value("Language and time"), 8);
-        QCOMPARE(library.value("Snapshots and recovery"), 6);
-        QCOMPARE(library.value("Boot and firmware"), 6);
-        QCOMPARE(library.value("Restart components"), 10);
+        QCOMPARE(library.value("Language and time"), 13);
+        QCOMPARE(library.value("Snapshots and recovery"), 7);
+        QCOMPARE(library.value("Boot and firmware"), 8);
+        QCOMPARE(library.value("Restart components"), 11);
         QCOMPARE(library.value("Reset to defaults"), 16);
         QCOMPARE(cautionGroup, QString("Reset to defaults"));
         // The jump links, in reading order.
@@ -4257,14 +4877,14 @@ esac)SH");
             else
                 expected << entry->id;
         }
-        QCOMPARE(expected.size() + natives.size(), 42);
+        QCOMPARE(expected.size() + natives.size(), 43);
         QCOMPARE(placed.size(), QSet<QString>(placed.begin(), placed.end()).size());
         placed.sort();
         expected.sort();
         QCOMPARE(placed, expected);
         natives.sort();
-        QCOMPARE(natives, QStringList({"block.diagnostics", "block.history", "block.hooks"}));
-        QCOMPARE(blocks, QStringList({"history", "diagnostics", "hooks"}));
+        QCOMPARE(natives, QStringList({"block.diagnostics", "block.history", "block.hooks", "block.rollcall"}));
+        QCOMPARE(blocks, QStringList({"history", "diagnostics", "rollcall", "hooks"}));
         QCOMPARE(bySection.value("Config files").size(), 20);
         QCOMPARE(bySection.value("Developer environment").size(), 9);
         QCOMPARE(bySection.value("Learn").size(), 10);
@@ -5607,6 +6227,8 @@ esac
         Catalog catalog;
         const auto *entry = catalog.find("input.repeat_rate");
         QVERIFY(compat.changedFor(*entry, "0.56.2").isEmpty());
+        QVERIFY(compat.changedFor(*entry, "0.57.2").isEmpty());
+        QVERIFY(!compat.changedFor(*entry, "0.57.3").isEmpty());
         QVERIFY(!compat.changedFor(*entry, "0.57.0").isEmpty());
         compat.acceptAll("0.57.0");
         QVERIFY(compat.changedFor(*entry, "0.57.0").isEmpty());
@@ -5669,6 +6291,25 @@ esac
         writeFile(s.env.sys("/usr/lib/modules/") + QSysInfo::kernelVersion() + "/modules.builtin", "");
         core.capabilities.scanFiles();
         QVERIFY(!core.capabilities.has("reboot.needed"));
+    }
+    void missingClockOptionsInheritOnlyFromAnUnambiguousClock() {
+        Sandbox s;
+        s.omarchy("case \"$*\" in version) echo 4.6.1;; 'shell shell ping') echo ok;; *) exit 1;; esac");
+        const QString path = s.env.configHome + "/omarchy/shell.json";
+        writeFile(path, R"({"bar":{"layout":{"center":[{"id":"omarchy.clock","format":"dddd HH:mm"}]}}})");
+        AppCore core(s.env);
+        core.capabilities.scanServicesBlocking();
+        const auto vertical = readSetting(core.engine, "desktop.clock.vertical");
+        QCOMPARE(vertical.status, QString("ok"));
+        QCOMPARE(vertical.value, QString("HH\n—\nmm"));
+        QCOMPARE(vertical.source, QString("Omarchy default"));
+        QCOMPARE(readSetting(core.engine, "desktop.clock.format").status, QString("unknown"));
+        writeFile(path, R"({"bar":{"layout":{"left":["omarchy.clock"]}}})");
+        QCOMPARE(readSetting(core.engine, "desktop.clock.format").value, QString("dddd HH:mm"));
+        writeFile(path, R"({"bar":{"layout":{"left":["omarchy.clock","omarchy.clock"]}}})");
+        QCOMPARE(readSetting(core.engine, "desktop.clock.vertical").status, QString("unknown"));
+        writeFile(path, "malformed");
+        QCOMPARE(readSetting(core.engine, "desktop.clock.vertical").status, QString("unknown"));
     }
     void theClockFormatsNeedTheClockOnTheBar() {
         Sandbox s;
@@ -9530,6 +10171,46 @@ private:
     }
 
 private slots:
+    void featuresPanelsRefreshOnlyWhenRequested() {
+        Sandbox s;
+        desktopFixture(s);
+        s.command("omarchy-models", R"SH(
+if [[ $1 == status ]]; then echo '{"models":{}}'
+else echo '[{"id":"small","name":"Small","available":true,"kind":"text"}]'; fi
+)SH");
+        s.command("omarchy-agent-account-state", "echo '[{\"provider\":\"codex\",\"threshold\":95}]'");
+        s.command("omarchy-camera", "echo '{\"installed\":true,\"label\":\"Test\",\"values\":{\"gamma\":1.25}}'");
+        s.command("omarchy-audio-mv7plus", "echo '{\"connected\":true,\"device\":\"/dev/hidraw1\",\"state\":{\"mute\":1}}'");
+        s.command("omarchy-rollcall", "exit 1");
+        DesktopPage page(s);
+        QVERIFY(QTest::qWaitForWindowActive(page.window, 3000));
+        page.open("apps");
+        QTRY_COMPARE(page.named("modelsRefresh").size(), 1);
+        QTRY_COMPARE(page.named("accountsRefresh").size(), 1);
+        QVERIFY(!s.calls().contains("omarchy-models status --json"));
+        QVERIFY(!s.calls().contains("omarchy-agent-account-state list"));
+        auto refresh = [&](const QString &id) {
+            auto button = page.named(id).value(0);
+            return button && QMetaObject::invokeMethod(button, "clicked");
+        };
+        QVERIFY(refresh("modelsRefresh"));
+        QVERIFY(refresh("accountsRefresh"));
+        QTRY_COMPARE(page.named("modelInventory").size(), 1);
+        QTRY_COMPARE(page.named("accountsControl_codex").size(), 1);
+        page.open("sound");
+        QTRY_COMPARE(page.named("cameraRefresh").size(), 1);
+        QTRY_COMPARE(page.named("mv7plusRefresh").size(), 1);
+        QVERIFY(!s.calls().contains("omarchy-camera status --json"));
+        QVERIFY(!s.calls().contains("omarchy-audio-mv7plus status --json"));
+        QVERIFY(refresh("cameraRefresh"));
+        QVERIFY(refresh("mv7plusRefresh"));
+        QTRY_COMPARE(page.named("cameraControl_gamma").size(), 1);
+        QTRY_COMPARE(page.named("mv7plusControl_mute").size(), 1);
+        page.open("advanced");
+        QTRY_COMPARE(page.named("rollcallRun").size(), 1);
+        QVERIFY(!s.calls().contains("omarchy-rollcall --json"));
+    }
+
     void inputPanelsPlaceEveryEntryOnce() {
         Catalog catalog;
         QStringList placed;
@@ -9553,20 +10234,21 @@ private slots:
         QStringList expected;
         for (const auto *entry : catalog.entriesForPage("input"))
             expected << entry->id;
-        QCOMPARE(expected.size(), 36);
+        QCOMPARE(expected.size(), 41);
         QStringList sortedPlaced = placed, sortedExpected = expected;
         sortedPlaced.sort();
         sortedExpected.sort();
         QCOMPARE(sortedPlaced, sortedExpected);
         // The touchpad switch is the Touchpad panel's heading, and counts once there.
         QCOMPARE(header, QString("input.touchpad"));
-        QCOMPARE(byPanel.value("Keyboard").size(), 4);
+        QCOMPARE(byPanel.value("Keyboard").size(), 7);
         QCOMPARE(byPanel.value("Mouse").size(), 4);
-        QCOMPARE(byPanel.value("Touchpad").size(), 8);
+        QCOMPARE(byPanel.value("Touchpad").size(), 9);
         QCOMPARE(byPanel.value("Touchscreen").size(), 1);
         QCOMPARE(byPanel.value("Typing").size(), 3);
         QCOMPARE(byPanel.value("Dictation").size(), 8);
         QCOMPARE(byPanel.value("Voxtype").size(), 4);
+        QCOMPARE(byPanel.value("Hex"), QStringList{"setup.default.dictation.hex"});
         QCOMPARE(byPanel.value("Accessibility").size(), 4);
         QVERIFY(byPanel.value("Dictation").contains("dictation.install.superwhisper"));
         QVERIFY(byPanel.value("Voxtype").contains("setup.default.dictation.voxtype"));
@@ -9596,7 +10278,7 @@ private slots:
         DesktopPage page(s);
         QVERIFY(QTest::qWaitForWindowActive(page.window, 3000));
         page.open("input");
-        QTRY_COMPARE(page.named("sectionPanel").size(), 8);
+        QTRY_COMPARE(page.named("sectionPanel").size(), 9);
         QStringList drawn = page.rowIds();
         QStringList expected;
         const Catalog catalog;
@@ -9669,10 +10351,10 @@ esac)SH");
         // Muted says so in what is read aloud as well.
         QTRY_COMPARE(page.named("deviceMute").size(), 2);
         QVERIFY(page.named("deviceMute").at(1)->property("iconName").toString() == "soundoff");
-        // All eight tools, and the jump links in the page's order.
+        // All tools, and the jump links in the page's order.
         QStringList tools = page.rowIds();
         tools.sort();
-        QCOMPARE(tools, QStringList({"audio.tuning", "helper.printer", "install.camera", "install.video.decode", "panel.audio", "panel.bluetooth", "restart.audio", "restart.bluetooth"}));
+        QCOMPARE(tools, QStringList({"audio.tuning", "helper.printer", "install.camera", "install.video.decode", "panel.audio", "panel.bluetooth", "panel.camera", "panel.mv7plus", "restart.audio", "restart.bluetooth"}));
         QStringList links;
         for (QQuickItem *flow : page.named("sectionLinks"))
             for (QQuickItem *child : flow->childItems())
@@ -9721,8 +10403,8 @@ esac)SH");
         QCOMPARE(page.named("wifiNetwork").first(), originalNetwork.data());
         // Every catalog entry once, the band among them.
         QStringList rows = page.rowIds();
-        QCOMPARE(rows.size(), 18);
-        QCOMPARE(QSet<QString>(rows.begin(), rows.end()).size(), 18);
+        QCOMPARE(rows.size(), 20);
+        QCOMPARE(QSet<QString>(rows.begin(), rows.end()).size(), 20);
         QStringList links;
         for (QQuickItem *flow : page.named("sectionLinks"))
             for (QQuickItem *child : flow->childItems())
@@ -9790,10 +10472,10 @@ exit 0)SH");
         for (QQuickItem *tile : page.named("actionTile"))
             tiles << tile->property("entryId").toString();
         QCOMPARE(tiles, QStringList({"system.screensaver", "system.lock", "system.suspend", "system.hibernate", "system.logout", "system.reboot", "system.shutdown"}));
-        // The rest of the twenty are rows, each once.
+        // The remaining entries are rows, each once.
         QStringList rows = page.rowIds();
-        QCOMPARE(rows.size(), 12);
-        QCOMPARE(QSet<QString>(rows.begin(), rows.end()).size(), 12);
+        QCOMPARE(rows.size(), 14);
+        QCOMPARE(QSet<QString>(rows.begin(), rows.end()).size(), 14);
         QTRY_VERIFY(!page.named("batterySummary").isEmpty());
         // Idle timers paused is said while Stay awake is on, and only then.
         QTRY_COMPARE(page.named("panelNotice").size(), 1);
@@ -9919,8 +10601,8 @@ exit 0)SH");
         page.open("accounts");
         QTRY_VERIFY(page.row("firewall.disable"));
         QStringList rows = page.rowIds();
-        QCOMPARE(rows.size(), 21);
-        QCOMPARE(QSet<QString>(rows.begin(), rows.end()).size(), 21);
+        QCOMPARE(rows.size(), 23);
+        QCOMPARE(QSet<QString>(rows.begin(), rows.end()).size(), 23);
         QVERIFY(rows.contains("update.password.combined"));
         // The readings, each in its tone: SSH off is neutral, the firewall service running is good.
         QTRY_COMPARE(page.row("accounts.sshd")->property("tone").toString(), QString("neutral"));
@@ -11386,6 +12068,27 @@ esac)SH");
         QVERIFY(QFileInfo::exists(launchers.layer + "/apps/text-x-generic.svg"));
     }
 
+    void launcher46KeepsHomeSvgPriority() {
+        Sandbox s;
+        const QString path = s.env.omarchyPath + "/shell/services/AppLibrary.qml";
+        QByteArray source = "function iconSource(icon) {\n"
+            "    function indexedUrl(name) { return root.iconIndex[name] }\n"
+            "    var found = indexedUrl(value)\n"
+            "    if (found) return found\n"
+            "    return Quickshell.iconPath(value, true)\n"
+            "}\n"
+            "dirs=(\"$HOME/.icons\" \"${XDG_DATA_HOME:-$HOME/.local/share}/icons\")\n"
+            "-path \"*/apps/*\"\n"
+            "!length { dir++; next }\n"
+            "else if (!is_png) {\n"
+            "    if (best_png[name] || (dir == best_dir[name] && tier < best_tier[name])) {}\n"
+            "}";
+        writeFile(path, source);
+        QVERIFY(IconLayer::incompatibility(s.env).isEmpty());
+        writeFile(path, source.replace("dir == best_dir", "dir >= best_dir"));
+        QVERIFY(!IconLayer::incompatibility(s.env).isEmpty());
+    }
+
     void aLauncherThatIndexesDifferentlyPausesTheLayer() {
         Sandbox s;
         IconDesk desk(s);
@@ -12773,6 +13476,31 @@ esac)SH");
         forget.forget = {"appearance.theme"};
         const ProfileCapture::Result forgotten = captureProfile(core, &saved.profile, forget);
         QVERIFY(!forgotten.profile.settings.contains("appearance.theme"));
+    }
+    void profileEditorDefaultsFollowTheTargetVersion() {
+        for (const auto &version : {QByteArray("4.5.0-3"), QByteArray("4.6.1-1")}) {
+            Sandbox s;
+            s.omarchy("case \"$*\" in version) echo " + version + ";; \"default editor\") cat \"$HOME/.local/state/omarchy/defaults/editor\";; *) exit 1;; esac");
+            for (const auto *name : {"nvim", "plain", "zeditor"})
+                s.command(name, "exit 0");
+            AppCore core(s.env);
+            core.capabilities.scanServicesBlocking();
+            QTemporaryDir store;
+            const QString id = "apps.default.editor";
+            writeProfile(store.path(), {{id, setTo("zed")}});
+            ProfileCapture::Selection selection;
+            selection.suggested = true;
+            const auto path = s.env.stateHome + "/omarchy/defaults/editor";
+            writeFile(path, "nvim\n");
+            const bool modern = version.startsWith("4.6");
+            QCOMPARE(planned(planProfile(core, store.path()), id).status, modern ? QString("conflict") : QString("ready"));
+            QCOMPARE(captureProfile(core, nullptr, selection).profile.settings.contains(id), modern);
+            if (modern) {
+                writeFile(path, "plain\n");
+                QCOMPARE(planned(planProfile(core, store.path()), id).status, QString("ready"));
+                QVERIFY(!captureProfile(core, nullptr, selection).profile.settings.contains(id));
+            }
+        }
     }
     void profilePlanFindsLocalEdits() {
         ProfileMachine m;

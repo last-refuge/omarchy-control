@@ -133,7 +133,7 @@ user task are separate claims.
 
 ## Release preparation checks
 
-The upcoming release is 0.6.0; published 0.5.0 predates the managed integration.
+Managed integration shipped in 0.6.0. Published 0.5.0 predates it. See the [0.7.1 release checklist](RELEASE-0.7.1-CHECKLIST.md) for current session checks.
 `check-package.py` derives the version from the selected primary recipe and
 checks the exact upgraded version in pacman's database. Its fixture-package mode
 uses the same source version rather than a hard-coded older release.

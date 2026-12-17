@@ -110,6 +110,20 @@ QString Env::findExecutable(const QString &name) const {
     return QStandardPaths::findExecutable(name, process.value("PATH").split(':', Qt::SkipEmptyParts));
 }
 
+QString Env::edition() const {
+    // Match omarchy-region, including its explicit test/config override.
+    const QString path = envOr(process, "OMARCHY_REGION_FILE", sys("/etc/omarchy/region"));
+    QFile file(path);
+    if (!file.exists())
+        return "global";
+    if (!QFileInfo(path).isFile() || !file.open(QIODevice::ReadOnly))
+        return {};
+    const auto region = file.read(64).trimmed();
+    if (region.isEmpty() || region == "global")
+        return "global";
+    return region == "cn" ? QStringLiteral("cn") : QString();
+}
+
 QString Env::sys(const QString &path) const {
     return sysRoot == "/" ? path : sysRoot + path;
 }

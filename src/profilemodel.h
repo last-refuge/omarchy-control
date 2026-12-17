@@ -91,7 +91,7 @@ struct ProfileTraits {
     QList<Overlap> overlaps;
 
     bool portable() const { return portability == QLatin1String("portable"); }
-    static ProfileTraits of(const CatalogEntry &entry);
+    static ProfileTraits of(const CatalogEntry &entry, const QString &omarchyVersion = {});
     // The categories a capture can select, in the order they are shown.
     static QStringList categories();
     static QString describeActivation(const QString &key);

@@ -1,5 +1,39 @@
 # What has and has not been verified
 
+## December 16, 2026 · Control 0.7.1 release rehearsal
+
+See the [manual release checklist](RELEASE-0.7.1-CHECKLIST.md) for acceptance on actual installations. This rehearsal used isolated builds of the working tree. Package tests used temporary roots with activation hooks masked. No package was published or installed on the running system.
+
+| Area | Evidence |
+|---|---|
+| Release workflow | `tools/release-build.sh v0.7.1` passed in a clean source copy. Qt reported 1,013 passes including suite setup and cleanup (588 functions and 1,011 test rows), no failures and no skips. All 12 package and 10 installer checks passed. A wrong tag and a checksum-valid package for the wrong pinned version were refused. |
+| Release artifact | The local x86_64 rehearsal package passed `sha256sum -c SHA256SUMS`. Its extracted executable reported 0.7.1, matched the coverage ledger and accepted 14 offscreen page requests without QML errors. The local digest is `4b1f5f0f8441d8e91e13b6baa34aff83158c9263d1779f86dd29f2645215e6cd`. A later CI build will generate its own checksum. |
+| Other automation | All 41 Python tests passed. CLI accounting found 95 classified provider operations and no unclassified methods. Translation checks passed with English fallback still in use. The three archived source trees matched the compatibility records. |
+| Upgrades | GitHub 0.6.0-1 and 0.7.0-1 packages matched their release checksums. The signed Omarchy repository 0.6.0-2 package matched its repository checksum. All three passed 14 checks each, including upgrading to 0.7.1-1 and preserving user preferences through removal. Invalid desktop metadata, a wrong launch command and a file outside `/usr` each failed the package check. |
+| Command lifetime | Before the fix, the same closed-page callback caused a crash during a full run and incorrectly executed in a focused run. Three regression tests passed in 20 consecutive rounds after the fix. They exercise an active read, a queued read and a callback that releases the runner. |
+| Profiles | 14 disposable pacman checks covered installation and removal during profile restore. The editor fixture distinguishes Neovim on 4.5 from Plain on 4.6 when suggesting changes and detecting conflicts. |
+| Desktop simulation | The pinned Qt kit passed 86 checks including private-socket reconnect. The display watchdog passed 34 checks. Private network tests passed 61 discovery and 92 preview checks, including expiry. |
+| Helpers and artwork | Each of 4.5.0, 4.6.0 and 4.6.1 passed 39 CLI workflow checks and 13 desktop icon checks. The last icon state was correct after overlapping switches, although an intermediate read occasionally warned. The 4.6.1 renderer applied and undid Original, Arcade and a temporary custom set while preserving personal artwork. |
+| Agent discovery | Both skills appeared in 15 of 16 isolated cases. Claude Code required its dedicated directory when generic registration alone was tested. No model turns or live package activation were tested. See [CLI readiness](CLI-AGENT-READINESS.md). |
+| Live reads | An Omarchy clock with no explicit vertical format exposed an inherited-value read failure. The fixed reader passed with the three archived bar helpers. A repeat on 4.6.1-1 with Hyprland 0.57.2 found 97 readable settings, two inapplicable legacy controls, no read failures and only optional Notes missing. Rollcall reported eight passes and two skips. |
+
+## December 16, 2026 · Omarchy 4.6.1 development build
+
+On Arch Linux x86_64 with Omarchy 4.6.1-1, Hyprland 0.57.2 and Qt 6.12.1, the running desktop was used only for reads. No live setting was changed.
+
+| Check | Result |
+|---|---|
+| Automated checks | All 583 Qt test functions (1,006 test rows, excluding per-process setup and cleanup) passed offscreen in five batches. All 41 Python tests passed. CLI accounting found no unclassified operations. The translation check passed with English fallback still in use. |
+| `coverage --live` | 345 routed commands, 138 explained exclusions, all 415 actionable stock menu rows routed. The menu matches tag 4.6.1. |
+| `doctor --json` | 95 readable settings including a custom gesture declaration, four unavailable and zero read failures. The old dock switch, Plymouth and two clock controls were inapplicable. 495 of 496 route checks resolved. The optional Notes app was absent. |
+| `features rollcall --json` | Eight passes, panel and backlight skipped, no failures. |
+| Compatibility | The only changed helper reported is the direct monitor scaling command. The packaged launcher index matched the 4.6.0 and 4.6.1 sources. |
+| Archived commands | With a temporary home, simulated version response and each tag’s actual helper tree on PATH, `compat --json` found no changes on 4.5.0 and only direct scaling on 4.6.0 and 4.6.1. |
+| Default preferences | Using a temporary home, stub app executables and desktop files, real 4.6.1 readers and XDG settings, Control applied and undid Zed → Plain and Firefox → Ladybird. The unrelated plain-text association survived. |
+| Isolated Hyprland | In a separate nested 0.57.2 compositor with a temporary home, minimal Lua configuration, private socket and simulated touchpad presence, 19 distinct input and appearance values changed and returned to their starting values after undo. The blur size check started at its requested value. No configuration errors appeared. This checks parsing, reload and restoration only. |
+
+The [everyday checks](EVERYDAY-46.md) include hardware charge threshold, history, format and icon reads. Use the [display](DISPLAY-PREVIEWS.md) and [device](FEATURES.md) procedures on representative hardware before release. Outstanding tests include actual display recovery, monitor migration across reconnect and logout, dock and launcher visuals, battery reactivation, gestures on hardware, camera and MV7+ changes, paired and offline model behavior, clean and upgraded installations, China edition, ARM, package activation and privileged workflow cancellation. No changes to boot configuration, credentials or managed devices were attempted on the running desktop.
+
 ## Omarchy UI on main
 
 On December 12, 2026, the Qt 6.12.1 build on Arch Linux x86_64 passed 973 Control tests, 41 Python tests and 11 package checks. The pinned kit passed 86 Qt checks including first theme creation, live palette replacement, reduced motion and simulated Hyprland reconnection. The offscreen suite visits every page and checks for QML warnings. The screenshot harness uses fictional data.

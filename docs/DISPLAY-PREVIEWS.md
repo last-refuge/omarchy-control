@@ -10,6 +10,8 @@ omarchy-control display check --dry-run
 omarchy-control display check --yes
 omarchy-control display layout /absolute/layout.json --dry-run
 omarchy-control display layout /absolute/layout.json --yes
+omarchy-control display migrate --dry-run
+omarchy-control display migrate --yes
 omarchy-control display preview status [token]
 omarchy-control display preview revert <token>
 omarchy-control display preview keep <token> --yes
@@ -56,26 +58,58 @@ reuse a reverted or expired token to keep a different layout.
 
 On **Omarchy 4.6**, use **Displays → Arrangement** for mode, position, scale and
 rotation. Scale changes join the preview so the timer can restore the whole
-layout. Control matches each connected output to Omarchy's physical identity
+layout. Control matches each active output to Omarchy's physical identity
 in `$XDG_STATE_HOME/omarchy/monitors/workspaces` (default state root
 `~/.local/state`). It checks the reported description and respects Omarchy's
-numbered suffixes for identical monitors. Keep replaces the connected monitors'
-rows in the adjacent `settings` file in one atomic write. Disconnected rows
+numbered suffixes for identical monitors. Keep replaces the active monitors'
+rows in the adjacent `settings` file in one atomic write. Disconnected and inactive rows
 stay in place. Control then requests a GTK scale refresh for new applications.
-It leaves `monitors.lua`, `hyprland.lua` and the Control module untouched.
+An ordinary layout change leaves `monitors.lua`, `hyprland.lua` and the Control module untouched.
 
 Check `display status` for `physicalLayout` and `layoutConflict`. An ambiguous
 identity, modified Control module, existing Control monitor rules, custom panel
-persistence or unrecognized state pauses saving. Control also pauses for
-disabled or mirrored displays and rejects variable refresh changes in this
-format. Choose **Open panel** to manage displays through Omarchy. When upgrading,
-keep a backup of your Hyprland configuration before reconciling old rules.
-Control does not automatically remove or migrate legacy rules. A changed
+persistence or unrecognized state pauses saving. A changed
 workspace assignment, panel file or Hyprland configuration during preview
 prevents Keep from replacing the newer settings.
 
+On laptops with an active external monitor, **Mirror or extend** opens Omarchy's
+display panel. Use **Laptop display on or off** for the separate laptop toggle.
+These are Omarchy workflows outside the timed preview. Mirrored layouts pause
+arrangement until extended. A disabled laptop panel can remain off while the
+other displays are arranged. Omarchy's 4.6.1 monitor file has no field for
+enablement, mirroring or variable refresh. Control rejects changes to those
+fields in a physical layout and checks reported mirroring and variable refresh
+during preview and recovery. Use **Screen brightness** for the selected display
+where the backlight or DDC/CI helper is available.
+
 On **Omarchy 4.5**, Keep continues to save the layout in Control's Hyprland
 module and can install its marked import. The 4.6 panel state is unused.
+
+## Migrating an existing Control layout
+
+On 4.6, open **Displays → Arrangement** or inspect `display status`. When
+`migrationAvailable` is true, the ordinary editor remains locked until migration.
+Every legacy rule must match an active, extended display's connector, mode,
+position, scale and rotation. Reconnect any missing displays first. Custom
+modules, unresolved identities, conflicting rules, unsupported fields and
+missing or out-of-order imports block migration. Control never executes Lua
+to examine the old configuration.
+
+1. Review `display migrate --dry-run`. It lists the current layout, both
+   destinations in `filesOnKeep` and whether the recovery check has passed in
+   `migrationReady`. If necessary, run the recovery check above.
+2. Select **Preview migration** or use `display migrate --yes`. This previews
+   only the current layout. Restore or timeout leaves both settings files alone.
+3. Confirm the layout is usable and the old connector rules should be replaced.
+   Choose **Keep** or use `display preview keep <token> --yes`. The watchdog
+   captures both files, writes the physical monitor settings first and then
+   removes only the monitor rules in `omarchy-control.lua`. Other choices,
+   bindings, window rules and the module import remain in place.
+
+The receipt records `migrateLayout`, `filesOnKeep` and the transaction. Before
+images of existing files are kept as `<token>.before-module` and
+`<token>.before-settings` alongside the receipt until pruning. The watchdog
+can recover interrupted writes. A committed migration has no automatic undo.
 
 ## Recovery
 
